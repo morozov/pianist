@@ -1,0 +1,56 @@
+[song]
+title = "Right Back"
+artist = "Yuri Kane"
+subtitle = "Piano cover, transcribed from the recording, hands and fingers taken from the performance video"
+video = "https://www.youtube.com/watch?v=82tcVr9NukQ"
+
+[video]
+# The picture runs this many seconds ahead of the sound.
+offset = -0.55
+
+[keyboard]
+# Key unit of each black key, by its index among the dark bars found in the
+# picture from left to right. Unlisted indices are not keys.
+black_keys = { 0 = -1, 2 = 1, 3 = 2, 4 = 4, 5 = 5, 6 = 6, 7 = 8, 8 = 9, 9 = 11, 10 = 12, 11 = 13, 12 = 15, 13 = 16, 14 = 18, 15 = 19, 16 = 20, 18 = 22, 19 = 23, 20 = 25, 21 = 26, 22 = 27, 23 = 29, 24 = 30 }
+
+[score]
+bpm = 130
+key = "Em"
+
+# Notes the transcription got wrong, by time in the audio (seconds) and name.
+[[corrections.drop]]
+note = "C3"
+time = 11.27  # a 10 ms blip with no finger near the key
+
+[[corrections.drop]]
+note = "E3"
+time = 47.75  # not in any repeat of the bar, and no strike visible
+
+[[corrections.merge]]
+note = "E5"
+times = [5.27, 5.414]  # one strike heard as two
+
+[fingering]
+# A finger the video shows is kept when its fingertip is at least this many
+# key units closer to the key than the next fingertip.
+clear_margin = 0.6
+
+# Fingers set by hand, by bar (from 1), eighth within the bar (from 0), hand and note.
+[[fingering.pins]]
+bar = 1
+eighth = 0
+hand = "L"
+note = "E4"
+finger = 3  # before the video starts; the same key and hand shape as the E4 on beat 3
+
+[[fingering.pins]]
+bar = 1
+eighth = 4
+hand = "L"
+note = "E4"
+finger = 3  # middle finger on the key, thumb resting on G4
+
+[player]
+# Seconds from the start of the recording to the first note, so the player
+# stays in step with the recording when one is loaded.
+recording_lead_in = 0.419

@@ -1,0 +1,67 @@
+[project]
+name = "pianist"
+version = "0.1.0"
+description = "Turns a video of a solo piano performance into practice material: a falling-notes player with fingering, MIDI and sheet music."
+requires-python = ">=3.13"
+license = "MIT"
+license-files = ["LICENSE"]
+# Building and serving the site needs nothing beyond the standard library.
+dependencies = []
+
+[project.optional-dependencies]
+# Rebuilding a song from its committed files: `pianist build`.
+rebuild = [
+    "mido==1.3.3",
+    "numpy==2.5.5",
+    "pianoplayer==3.0.2",
+    "pretty_midi==0.2.11.post0",
+]
+# The whole pipeline from the video: download, transcription, hand tracking.
+# These versions made the committed outputs; a different MediaPipe can track
+# the hands differently.
+pipeline = [
+    "pianist[rebuild]",
+    "audioop-lts==0.2.2",
+    "audioread==3.1.0",
+    "librosa==1.0.1",
+    "mediapipe==1.2.3",
+    "opencv-contrib-python==5.1.0.95",
+    "piano-transcription-inference==0.0.6",
+    "pypdf==7.2.0",
+    "yt-dlp==2026.11.23",
+]
+dev = [
+    "mypy==2.4.1",
+    "pre-commit==4.7.0",
+    "pytest==9.2.0",
+    "pytest-cov==7.1.0",
+    "ruff==0.17.6",
+]
+
+[project.scripts]
+pianist = "pianist.cli:main"
+
+[build-system]
+requires = ["setuptools>=80"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["pianist"]
+
+[tool.mypy]
+strict = true
+files = ["pianist", "tests"]
+
+[[tool.mypy.overrides]]
+# These libraries ship no type information.
+module = ["pypdf", "cv2", "mediapipe.*", "mido", "pretty_midi", "piano_transcription_inference", "librosa"]
+ignore_missing_imports = true
+
+[tool.ruff]
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E", "W", "F", "I"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pianist</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+[hidden] { display: none !important; }
+/* Layout: one stage. Controls on top, falling notes in the middle, a lit keyboard at the bottom. */
+:root {
+  --bg: #f3f2ee;
+  --panel: #ffffff;
+  --fg: #1d1f24;
+  --muted: #5d6270;
+  --line: #d9d8d2;
+  --stage: #fbfaf7;
+  --grid: #e7e5de;
+  --left: #2f6fd6;
+  --left-soft: #2f6fd633;
+  --right: #d9662b;
+  --right-soft: #d9662b33;
+  --key-white: #ffffff;
+  --key-black: #22242a;
+  --key-edge: #bdbbb3;
+  --hit: #1d1f24;
+  --loop: #7a52c788;
+  --pedal: #3f8f5a;
+  --font-display: "Bricolage Grotesque", "Avenir Next", system-ui, sans-serif;
+  --font-body: "IBM Plex Sans", "Helvetica Neue", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #15161a; --panel: #1d1f25; --fg: #eceae4; --muted: #a2a5ae; --line: #30333b;
+    --stage: #101115; --grid: #22252c; --left: #5c97f2; --left-soft: #5c97f240; --right: #f08a4f; --right-soft: #f08a4f40;
+    --key-white: #e9e7e1; --key-black: #18191d; --key-edge: #8d8b85; --hit: #eceae4; --loop: #9c7ae088; --pedal: #5fbf7f;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #15161a; --panel: #1d1f25; --fg: #eceae4; --muted: #a2a5ae; --line: #30333b;
+  --stage: #101115; --grid: #22252c; --left: #5c97f2; --left-soft: #5c97f240; --right: #f08a4f; --right-soft: #f08a4f40;
+  --key-white: #e9e7e1; --key-black: #18191d; --key-edge: #8d8b85; --hit: #eceae4; --loop: #9c7ae088; --pedal: #5fbf7f;
+  color-scheme: dark;
+}
+html, body { height: 100%; }
+body {
+  background: var(--bg); color: var(--fg); font-family: var(--font-body);
+  display: flex; flex-direction: column;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 14px;
+  gap: 12px; box-sizing: border-box;
+}
+header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 20px; }
+h1 { font-family: var(--font-display); font-size: 1.55rem; margin: 0; letter-spacing: -0.01em; text-wrap: balance; }
+.sub { color: var(--muted); font-size: 0.9rem; }
+.legend { display: flex; gap: 14px; flex-wrap: wrap; font-size: 0.85rem; color: var(--muted); }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.sw { width: 14px; height: 14px; border-radius: 3px; display: inline-block; }
+.controls {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px;
+  background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px;
+}
+.group { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.label { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin-right: 2px; }
+button, select {
+  font: inherit; font-size: 0.9rem; color: var(--fg); background: var(--bg);
+  border: 1px solid var(--line); border-radius: 7px; padding: 6px 10px; cursor: pointer;
+}
+button:hover, select:hover { border-color: var(--muted); }
+button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px solid var(--fg); outline-offset: 2px; }
+button.primary { background: var(--fg); color: var(--bg); border-color: var(--fg); min-width: 84px; font-weight: 600; }
+button.toggle[aria-pressed="false"] { opacity: 0.45; text-decoration: line-through; }
+button.hand-L { border-color: var(--left); }
+button.hand-R { border-color: var(--right); }
+button.hand-L[aria-pressed="true"] { background: var(--left-soft); }
+button.hand-R[aria-pressed="true"] { background: var(--right-soft); }
+.time { font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-size: 0.9rem; flex: none; white-space: nowrap; }
+/* the position bar gets a row of its own and spans the full width, less the time readout */
+.scrub { flex: 1 1 100%; order: -1; display: flex; align-items: center; gap: 12px; min-width: 0; }
+.scrub input { flex: 1; min-width: 0; accent-color: var(--fg); }
+.file { font-size: 0.85rem; color: var(--muted); }
+.file input { display: none; }
+.file label { cursor: pointer; text-decoration: underline; text-underline-offset: 3px; color: var(--fg); }
+.status { font-size: 0.85rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.status.waiting { color: var(--fg); font-weight: 600; }
+.stage-wrap { flex: 1 1 auto; min-height: 340px; position: relative; border-radius: 10px; overflow: hidden; border: 1px solid var(--line); background: var(--stage); }
+canvas { display: block; width: 100%; height: 100%; touch-action: none; }
+.hint { font-size: 0.8rem; color: var(--muted); }
+.hint kbd { font-family: var(--font-mono); font-size: 0.75rem; border: 1px solid var(--line); border-radius: 4px; padding: 0 4px; background: var(--panel); }
+@media (max-width: 560px) { h1 { font-size: 1.25rem; } }
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <h1 id="title"></h1>
+    <div class="sub" id="subtitle"></div>
+  </div>
+  <div class="legend" id="legendFinger">
+    <canvas id="handIcon" aria-hidden="true" style="width:51px;height:28px;align-self:center"></canvas>
+    <span><i class="sw" style="background:var(--muted);outline:2.5px solid var(--fg);outline-offset:-2.5px"></i>outlined = left hand</span>
+    <span><i class="sw" style="background:var(--pedal)"></i>Pedal down</span>
+  </div>
+</header>
+
+<div class="controls" role="toolbar" aria-label="Playback">
+  <div class="group">
+    <button id="play" class="primary" type="button">Play</button>
+    <button id="restart" type="button" title="Back to start">⏮</button>
+  </div>
+  <div class="scrub">
+    <input id="pos" type="range" min="0" max="61.7" step="0.01" value="0" aria-label="Position">
+    <span class="time" id="time">0:00.0 / 1:01</span>
+  </div>
+  <div class="group">
+    <span class="label">Speed</span>
+    <select id="speed" aria-label="Speed">
+      <option value="0.25">25%</option>
+      <option value="0.5">50%</option>
+      <option value="0.75">75%</option>
+      <option value="1" selected>100%</option>
+    </select>
+  </div>
+  <div class="group">
+    <span class="label">Hands</span>
+    <button id="showL" class="toggle hand-L" type="button" aria-pressed="true">Left</button>
+    <button id="showR" class="toggle hand-R" type="button" aria-pressed="true">Right</button>
+  </div>
+  <div class="group">
+    <span class="label">Loop</span>
+    <button id="setA" type="button">Set A</button>
+    <button id="setB" type="button">Set B</button>
+    <button id="clearLoop" type="button">Clear</button>
+  </div>
+  <div class="group practice">
+    <span class="label">Practice</span>
+    <select id="practice" aria-label="Hand you play on your piano">
+      <option value="">Off</option>
+      <option value="R">Right hand</option>
+      <option value="L">Left hand</option>
+      <option value="RL">Both hands</option>
+    </select>
+    <button id="connect" type="button">Connect piano</button>
+    <span class="status" id="midiStatus" role="status">No piano connected</span>
+  </div>
+  <div class="file" id="fileBox">
+    <input id="file" type="file" accept="audio/*,video/mp4">
+    Sound: <span id="source">built-in piano</span> · <label for="file">use my recording</label>
+  </div>
+</div>
+
+<div class="stage-wrap"><canvas id="roll" aria-label="Falling notes over a piano keyboard"></canvas></div>
+<div class="hint"><kbd>Space</kbd> play/pause · <kbd>←</kbd><kbd>→</kbd> step 2 s · drag the notes area to scrub · with a recording loaded, both hands are heard, since the recording has both.</div>
+<script src="player.js"></script>
+</body>
+</html>
