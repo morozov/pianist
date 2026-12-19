@@ -478,14 +478,41 @@ window.addEventListener("keydown", e => {
   if (e.code === "ArrowLeft") seek(now() - 2);
   if (e.code === "ArrowRight") seek(now() + 2);
 });
-// drag on the roll to scrub: dragging down moves forward, like the notes falling
+// The key under a point on the keyboard, or null. A black key covers the white keys beside it.
+function keyAt(x, y) {
+  const top = H - KB - HANDS;
+  if (y < top || y > top + KB) return null;
+  let white = null;
+  for (let p = LOW; p <= HIGH; p++) {
+    const k = keyX[p];
+    if (x < k.x || x >= k.x + k.w) continue;
+    if (k.black && y < top + KB * 0.62) return p;
+    if (!k.black) white = p;
+  }
+  return white;
+}
+const rollPps = () => (H - KB - HANDS) / Math.max(1.5, (H - KB - HANDS) / PPS);
+// Click a key to hear it. Drag on the roll to scrub: dragging down moves forward, like the notes falling.
 let drag = null;
-canvas.addEventListener("pointerdown", e => { drag = { y: e.clientY, t: now() }; canvas.setPointerCapture(e.pointerId); });
+canvas.addEventListener("pointerdown", e => {
+  const r = canvas.getBoundingClientRect(), key = keyAt(e.clientX - r.left, e.clientY - r.top);
+  if (key != null) {
+    ensureAudio(); ac.resume();
+    voice({ p: key, v: 90 }, ac.currentTime + 0.01, 0.6);
+    return;
+  }
+  drag = { y: e.clientY, t: now() }; canvas.setPointerCapture(e.pointerId);
+});
 canvas.addEventListener("pointermove", e => {
   if (!drag) return;
-  const pps = (H - KB - HANDS) / Math.max(1.5, (H - KB - HANDS) / PPS);
-  seek(drag.t + (e.clientY - drag.y) / pps);
+  seek(drag.t + (e.clientY - drag.y) / rollPps());
 });
+// Scroll on the roll to move through the song, in the same direction as dragging.
+canvas.addEventListener("wheel", e => {
+  e.preventDefault();
+  const px = e.deltaMode === 1 ? e.deltaY * 16 : e.deltaMode === 2 ? e.deltaY * H : e.deltaY;
+  seek(now() - px / rollPps());
+}, { passive: false });
 canvas.addEventListener("pointerup", () => drag = null);
 
 const ro = new ResizeObserver(() => layout()); ro.observe(canvas);
