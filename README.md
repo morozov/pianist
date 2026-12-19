@@ -1,12 +1,15 @@
 # pianist
 
-Pianist turns a video of a solo piano performance into practice material:
+Pianist turns a piano performance into practice material:
 
 - a falling-notes player that shows each hand's position on the keyboard, with one color per finger;
 - MIDI with one track per hand;
 - sheet music as MusicXML and PDF.
 
-The notes come from the recording, through ByteDance's piano transcription model. Each note's hand and finger come from the video, through MediaPipe hand tracking. PianoPlayer fills in the fingers the video does not show clearly.
+The notes come from the recording, through ByteDance's piano transcription model. A song starts from one of two sources:
+
+- a video of a solo piano performance: each note's hand and finger come from the video, through MediaPipe hand tracking, and PianoPlayer fills in the fingers the video does not show clearly;
+- a full studio recording: Demucs separates the piano part from the other instruments, the hands are split by reach, and PianoPlayer chooses every finger.
 
 ## Player
 
@@ -20,15 +23,15 @@ This assembles the site into `_site/` and serves it at http://localhost:8765/. A
 
 ## Songs
 
-Each song is a folder under `songs/`. Its `song.toml` holds the video link, the picture-to-sound offset, the keyboard map, and every correction made by hand: notes to drop or merge, and fingers to pin. Rerunning the pipeline keeps these corrections.
+Each song is a folder under `songs/`. Its `song.toml` holds where the song comes from, the score's grid and key, and every correction made by hand: notes to drop or merge, and fingers to pin. For a video song it also holds the video link, the picture-to-sound offset and the keyboard map. For a recording, it holds the recording's exact tempo and where bar 1 starts. Rerunning the pipeline keeps these corrections.
 
 The folder also holds the files the pipeline made. They are committed so that a song can be rebuilt without the video:
 
 | File | Made by | Holds |
 | --- | --- | --- |
 | `transcription.mid` | `transcribe` | the notes and pedal heard in the recording |
-| `tracking.npz`, `keyboard.json` | `track` | the hands in every frame, and where the keys are in the picture |
-| `<id>.mid`, `<id>-both-hands.mid` | `score` | the music on an eighth-note grid, by hand and in one track |
+| `tracking.npz`, `keyboard.json` | `track` | for a video song: the hands in every frame, and where the keys are in the picture |
+| `<id>.mid`, `<id>-both-hands.mid` | `score` | the music on the song's eighth- or sixteenth-note grid, by hand and in one track |
 | `<id>.musicxml`, `<id>.pdf` | `score` | the sheet music |
 | `fingering.json` | `fingering` | every note's finger, and whether it came from the video, a pin or PianoPlayer |
 | `song.json` | `player` | what the player draws and plays |
@@ -39,6 +42,7 @@ The pipeline needs Python 3.13 or later, FFmpeg, and MuseScore 4 for the PDF. Th
 
 - `rebuild`: enough to rebuild a song from its committed files;
 - `pipeline`: `rebuild` plus download, transcription and hand tracking;
+- `separate`: Demucs, to separate the piano part from a full recording;
 - `dev`: the checks.
 
 ```bash
@@ -61,6 +65,16 @@ To start from the video, run each step in order. `fetch` downloads the video and
 .venv/bin/pianist build right-back
 ```
 
+To start from a full recording, separate its piano part first. Demucs needs Python 3.13, so install it in an environment of its own and put that environment's `bin` on `PATH`. The recording itself stays out of the repository.
+
+```bash
+python3.13 -m venv .venv-demucs
+.venv-demucs/bin/pip install ".[separate]"
+PATH="$PWD/.venv-demucs/bin:$PATH" .venv/bin/pianist separate aleshka recording.mp3
+.venv/bin/pianist transcribe aleshka
+.venv/bin/pianist build aleshka
+```
+
 Guitar Pro drops the sustain pedal when it imports MusicXML. To get a Guitar Pro file with the pedal, import `<id>.musicxml` into Guitar Pro 8, save it as a `.gp` file, and run:
 
 ```bash
@@ -77,4 +91,8 @@ This runs mypy in strict mode, Ruff lint and format checks, and the tests. One t
 
 ## Credits
 
-"Right Back" is by Yuri Kane. The transcription in `songs/right-back/` is made from the piano cover performance at https://www.youtube.com/watch?v=82tcVr9NukQ. The MIT license covers the code, not the songs.
+"Right Back" is by Yuri Kane. The transcription in `songs/right-back/` is made from the piano cover performance at https://www.youtube.com/watch?v=82tcVr9NukQ.
+
+«Алёшка» is by Руки Вверх!. The transcription in `songs/aleshka/` is made from the piano part of the original recording.
+
+The MIT license covers the code, not the songs.

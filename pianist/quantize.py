@@ -1,7 +1,7 @@
-"""Write the two-hand transcription as clean 4/4 MIDI on an eighth-note grid.
+"""Write the two-hand transcription as clean 4/4 MIDI on the song's grid.
 
-Every note starts and ends on an eighth-note grid line and lasts until the same
-hand plays again. Duplicate strikes of one key by one hand on one grid line are
+Every note starts and ends on a grid step: an eighth or a sixteenth, as the
+song's grid sets. Duplicate strikes of one key by one hand on one step are
 merged. The music is written as composed, not as performed: one steady tempo,
 slowed only for a bar the player holds, and one velocity for every note.
 """
@@ -16,18 +16,16 @@ import numpy.typing as npt
 import pretty_midi
 
 from .grid import track
-from .song import Song
+from .song import Song, note_pitch
 
 PPQ = 480
-EIGHTH = PPQ // 2
-BAR = 8
 PEDAL_DELAY = PPQ // 4
 VELOCITY = 80
 HELD_RATIO = 1.3  # a bar this much longer than usual is a held pause
 
 # A performed note: start, end (seconds), pitch, velocity, hand ("L" or "R").
 PerformedNote = tuple[float, float, int, int, str]
-# A note on the grid: first eighth, eighth it stops at, pitch, velocity, hand.
+# A note on the grid: first step, step it stops at, pitch, velocity, hand.
 GridNote = tuple[int, int, int, int, str]
 PedalEvent = tuple[float, bool]  # time in seconds, pedal down
 
@@ -42,21 +40,33 @@ def load(path: str) -> tuple[list[PerformedNote], list[PedalEvent]]:
     return notes, pedal
 
 
-def bar_aligned_grid(
-    onsets: Iterable[float],
-) -> tuple[npt.NDArray[np.float64], npt.NDArray[np.int_], Callable[[npt.NDArray[Any]], npt.NDArray[np.float64]]]:
-    """Grid index per onset, with any held pause rounded to whole bars."""
+Grid = tuple[npt.NDArray[np.float64], npt.NDArray[np.int_], Callable[[npt.NDArray[Any]], npt.NDArray[np.float64]]]
+
+
+def steady_grid(onsets: Iterable[float], start: float, step: float) -> Grid:
+    """Grid index per onset for a recording at one exact tempo: step k starts at start + k * step seconds."""
+    times = np.asarray(sorted(onsets), float)
+    idx = np.round((times - start) / step).astype(int)
+
+    def time_of(k: npt.NDArray[Any]) -> npt.NDArray[np.float64]:
+        return np.asarray(start + np.asarray(k, float) * step, dtype=np.float64)
+
+    return times, idx, time_of
+
+
+def bar_aligned_grid(onsets: Iterable[float], bar: int) -> Grid:
+    """Grid index per onset, tracked through the player's tempo drift, with any held pause rounded to whole bars."""
     times, idx, at = track(onsets)
     shift = np.zeros_like(idx)
     held: list[tuple[Any, Any, Any, Any]] = []
     uniq = np.unique(idx)
     for a, b in zip(uniq[:-1], uniq[1:]):
         gap = b - a
-        if gap > 4:
-            bars = max(1, round(gap / BAR))
-            delta = bars * BAR - gap
+        if gap > bar // 2:
+            bars = max(1, round(gap / bar))
+            delta = bars * bar - gap
             shift[idx >= b] += delta
-            held.append((a + shift[idx == a][0], a + shift[idx == a][0] + bars * BAR, a, b))
+            held.append((a + shift[idx == a][0], a + shift[idx == a][0] + bars * bar, a, b))
     new_idx = idx + shift
 
     def time_of(k: npt.NDArray[Any]) -> npt.NDArray[np.float64]:
@@ -77,9 +87,18 @@ def bar_aligned_grid(
 
 
 def quantize(
-    notes: list[PerformedNote], pedal: list[PedalEvent]
+    notes: list[PerformedNote],
+    pedal: list[PedalEvent],
+    grid: Grid,
+    bar: int,
+    held_hands: str,
+    releases: dict[tuple[int, int], int] | None = None,
 ) -> tuple[list[GridNote], list[list[int]], npt.NDArray[np.float64], int]:
-    onsets, idx, time_of = bar_aligned_grid({round(n[0], 3) for n in notes})
+    """Place the notes and the pedal on the grid.
+
+    `releases` maps a key and the grid step it is struck on to the most steps it sounds.
+    """
+    onsets, idx, time_of = grid
     grid_of = {round(float(t), 3): int(k) for t, k in zip(onsets, idx)}
     first = min(grid_of.values())
     cells: dict[tuple[str, int, int], int] = {}
@@ -91,25 +110,28 @@ def quantize(
     for hand, _, k in cells:
         by_hand[hand].add(k)
     last = max(k for _, _, k in cells)
-    end_bar = (last // BAR + 1) * BAR
-    # Lengths match the score. The right hand is written as struck: one eighth,
-    # or the whole bar when it is the bar's only right-hand note. The left hand
-    # is written as held: until its next note, never past the barline. No note
-    # is held through a later strike of the same key by either hand; the pedal
-    # carries the sound.
+    end_bar = (last // bar + 1) * bar
+    # Lengths match the score. A struck hand's note lasts one step, or the whole
+    # bar when it is the hand's only note in the bar. A held hand's note lasts
+    # until the hand's next note, never past the barline, or as long as a
+    # release in the song sets. No note is held
+    # through a later strike of the same key by either hand; the pedal carries
+    # the sound.
     strikes = defaultdict(set)
     for _, pitch, k in cells:
         strikes[pitch].add(k)
     out = []
     for (hand, pitch, k), vel in sorted(cells.items(), key=lambda c: (c[0][2], c[0][1])):
-        bar_end = (k // BAR + 1) * BAR
-        if hand == "R":
-            alone = not [x for x in by_hand["R"] if x != k and x // BAR == k // BAR]
+        bar_end = (k // bar + 1) * bar
+        if hand not in held_hands:
+            alone = not [x for x in by_hand[hand] if x != k and x // bar == k // bar]
             stop = bar_end if alone else k + 1
         else:
             later = [x for x in by_hand[hand] if x > k]
             stop = min([bar_end] + later)
         stop = min([stop] + [x for x in strikes[pitch] if x > k])
+        if (pitch, k + first) in (releases or {}):
+            stop = min(stop, k + (releases or {})[pitch, k + first])
         out.append((k, stop, pitch, vel, hand))
     grid_times = time_of(np.arange(first, first + end_bar + 1))
 
@@ -142,38 +164,40 @@ def write(
     grid_times: npt.NDArray[np.float64],
     end_bar: int,
     tracks: list[tuple[str, str]],
+    bar: int,
     title: str,
     artist: str,
     key: str,
     bpm: float,
 ) -> None:
-    mid = mido.MidiFile(type=1, ticks_per_beat=PPQ)
+    mid = mido.MidiFile(type=1, ticks_per_beat=PPQ, charset="utf-8")
     conductor = mido.MidiTrack()
     conductor.append(mido.MetaMessage("track_name", name=title, time=0))
     conductor.append(mido.MetaMessage("text", text=f"Composer: {artist}", time=0))
     conductor.append(mido.MetaMessage("time_signature", numerator=4, denominator=4, time=0))
     conductor.append(mido.MetaMessage("key_signature", key=key, time=0))
+    step = PPQ * 4 // bar
     steady = mido.bpm2tempo(bpm)
-    lengths = [grid_times[b + BAR] - grid_times[b] for b in range(0, end_bar, BAR)]
+    lengths = [grid_times[b + bar] - grid_times[b] for b in range(0, end_bar, bar)]
     usual = float(np.median(lengths))
     conductor.append(mido.MetaMessage("set_tempo", tempo=steady, time=0))
     now, current = 0, steady
     for i, seconds in enumerate(lengths):
         wanted = int(round(seconds / 4 * 1e6)) if seconds > HELD_RATIO * usual else steady
         if wanted != current:
-            conductor.append(mido.MetaMessage("set_tempo", tempo=wanted, time=i * BAR * EIGHTH - now))
-            now, current = i * BAR * EIGHTH, wanted
-    conductor.append(mido.MetaMessage("end_of_track", time=end_bar * EIGHTH - now))
+            conductor.append(mido.MetaMessage("set_tempo", tempo=wanted, time=i * bar * step - now))
+            now, current = i * bar * step, wanted
+    conductor.append(mido.MetaMessage("end_of_track", time=end_bar * step - now))
     mid.tracks.append(conductor)
     for channel, (name, hands) in enumerate(tracks):
         events = []
         for k, stop, pitch, vel, hand in notes:
             if hand in hands:
-                events.append((stop * EIGHTH, 0, mido.Message("note_off", note=pitch, velocity=0, channel=channel)))
-                events.append((k * EIGHTH, 2, mido.Message("note_on", note=pitch, velocity=VELOCITY, channel=channel)))
+                events.append((stop * step, 0, mido.Message("note_off", note=pitch, velocity=0, channel=channel)))
+                events.append((k * step, 2, mido.Message("note_on", note=pitch, velocity=VELOCITY, channel=channel)))
         for down, up in pedal:
-            events.append((up * EIGHTH, 1, mido.Message("control_change", control=64, value=0, channel=channel)))
-            tick = down * EIGHTH + (PEDAL_DELAY if any(u == down for _, u in pedal) else 0)
+            events.append((up * step, 1, mido.Message("control_change", control=64, value=0, channel=channel)))
+            tick = down * step + (PEDAL_DELAY if any(u == down for _, u in pedal) else 0)
             events.append((tick, 1, mido.Message("control_change", control=64, value=127, channel=channel)))
         events.sort(key=lambda e: (e[0], e[1]))
         tr = mido.MidiTrack()
@@ -190,8 +214,21 @@ def write(
 def quantize_song(song: Song) -> tuple[int, int, int]:
     """Write <id>.mid (one track per hand) and <id>-both-hands.mid from the performed notes."""
     notes, pedal = load(str(song.performed_mid))
-    qnotes, qpedal, grid_times, end_bar = quantize(notes, pedal)
-    score = (song.title, song.artist, song.config["score"]["key"], song.config["score"]["bpm"])
-    write(str(song.hands_mid), qnotes, qpedal, grid_times, end_bar, [("Right Hand", "R"), ("Left Hand", "L")], *score)
+    onsets = {round(n[0], 3) for n in notes}
+    if song.has_video:
+        grid = bar_aligned_grid(onsets, song.grid)
+    else:
+        recording = song.config["recording"]
+        grid = steady_grid(onsets, recording["start"], 60 / recording["bpm"] / (song.grid // 4))
+    from .hands import sheet_step
+
+    releases = {
+        (note_pitch(r["note"]), sheet_step(song, r)): int(r["sixteenths"]) * song.grid // 16
+        for r in song.config.get("corrections", {}).get("release", [])
+    }
+    qnotes, qpedal, grid_times, end_bar = quantize(notes, pedal, grid, song.grid, song.held_hands, releases)
+    score = (song.grid, song.title, song.artist, song.config["score"]["key"], song.config["score"]["bpm"])
+    hands = [("Right Hand", "R"), ("Left Hand", "L")]
+    write(str(song.hands_mid), qnotes, qpedal, grid_times, end_bar, hands, *score)
     write(str(song.both_hands_mid), qnotes, qpedal, grid_times, end_bar, [("Both Hands", "RL")], *score)
-    return len(qnotes), end_bar // BAR, len(qpedal)
+    return len(qnotes), end_bar // song.grid, len(qpedal)

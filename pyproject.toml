@@ -30,6 +30,12 @@ pipeline = [
     "pypdf==7.2.0",
     "yt-dlp==2026.11.23",
 ]
+# Separating the piano part from a full recording: `pianist separate`. Demucs
+# needs Python 3.13, so it goes in an environment of its own, on PATH.
+separate = [
+    "demucs==4.1.0",
+    "numpy==2.5.5",
+]
 dev = [
     "mypy==2.4.1",
     "pre-commit==4.7.0",

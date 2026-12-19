@@ -26,9 +26,13 @@ function barBeat(t) {
   let beat = 0; for (const b of BEATS) if (b >= BARS[i] - 1e-3 && b <= t + 1e-3) beat++;
   return "Bar " + (i + 1) + " · beat " + Math.max(1, Math.min(4, beat));
 }
-const LOW = 43, HIGH = 88; // G2..E6
 const NAMES = ["C","C#","D","D#","E","F","F#","G","G#","A","A#","B"];
 const isBlack = p => [1,3,6,8,10].includes(p % 12);
+// The keyboard spans G2..E6, widened to a white key past the song's lowest and highest notes.
+const pitches = DATA.notes.map(n => n[2]);
+let LOW = Math.min(43, Math.min(...pitches) - 1), HIGH = Math.max(88, Math.max(...pitches) + 1);
+while (isBlack(LOW)) LOW--;
+while (isBlack(HIGH)) HIGH++;
 const nameOf = p => NAMES[p % 12] + (Math.floor(p / 12) - 1);
 
 const $ = id => document.getElementById(id);

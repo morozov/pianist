@@ -76,14 +76,14 @@ def write(song: Song) -> tuple[int, int]:
     midi = pretty_midi.PrettyMIDI(str(song.hands_mid))
     lead = song.config["player"]["recording_lead_in"]
     fingers = {
-        ((r["bar"] - 1) * 8 + r["eighth"], note_pitch(r["note"]), r["hand"]): r["finger"]
+        ((r["bar"] - 1) * song.grid + r["step"], note_pitch(r["note"]), r["hand"]): r["finger"]
         for r in json.loads(song.fingering.read_text())["notes"]
     }
     notes: list[NoteRow] = []
     for track in midi.instruments:
         hand = track.name[0]
         for n in track.notes:
-            eighth = midi.time_to_tick(n.start) // (midi.resolution // 2)
+            step = midi.time_to_tick(n.start) // (midi.resolution * 4 // song.grid)
             notes.append(
                 (
                     round(n.start + lead, 3),
@@ -91,7 +91,7 @@ def write(song: Song) -> tuple[int, int]:
                     n.pitch,
                     n.velocity,
                     hand,
-                    fingers[(eighth, n.pitch, hand)],
+                    fingers[(step, n.pitch, hand)],
                 )
             )
     notes.sort()

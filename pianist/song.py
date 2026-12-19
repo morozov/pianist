@@ -37,6 +37,21 @@ class Song:
     def artist(self) -> str:
         return str(self.config["song"]["artist"])
 
+    @property
+    def has_video(self) -> bool:
+        """True for a song taken from a performance video, False for one taken from a recording alone."""
+        return "video" in self.config
+
+    @property
+    def grid(self) -> int:
+        """Grid steps per 4/4 bar: 8 for an eighth-note grid, 16 for a sixteenth-note grid."""
+        return int(self.config["score"].get("grid", 8))
+
+    @property
+    def held_hands(self) -> str:
+        """The hands written as held, each note lasting until the hand plays again; the others as struck."""
+        return "".join(self.config["score"].get("held", ["L"]))
+
     @classmethod
     def load(cls, folder: str | Path) -> "Song":
         path = Path(folder)

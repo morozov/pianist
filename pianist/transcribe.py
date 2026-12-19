@@ -17,7 +17,7 @@ def transcribe(song: Song) -> None:
 
 def label(song: Song) -> None:
     """Put the song's title and composer at the start of transcription.mid's first track."""
-    midi = mido.MidiFile(str(song.transcription))
+    midi = mido.MidiFile(str(song.transcription), charset="utf-8")
     first = midi.tracks[0]
     kept = [m for m in first if not (m.is_meta and m.type in ("track_name", "text") and m.time == 0)]
     first[:] = [

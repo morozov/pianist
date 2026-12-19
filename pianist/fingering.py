@@ -1,4 +1,4 @@
-"""Fingering: the fingers the video shows clearly, the song's pins, and PianoPlayer for the rest.
+"""Fingering: the fingers a performance video shows clearly, the song's pins, and PianoPlayer for the rest.
 
 PianoPlayer keeps every finger already written in the score and fills in the
 other notes so the fingering stays playable around them.
@@ -21,20 +21,28 @@ import pretty_midi
 from . import video
 from .song import Song, note_name, note_pitch
 
-EIGHTH = 240
-BAR = 8
 READ_FRAMES = 3  # frames from the onset on in which to read the finger
 _STEP = {"C": 0, "D": 2, "E": 4, "F": 5, "G": 7, "A": 9, "B": 11}
 _CIRCLED = str.maketrans("①②③④⑤", "12345")
+# PianoPlayer's command line, made to write its fingers on chords of every size.
+# On its own it leaves every chord of four or more notes unfingered.
+PIANOPLAYER = """
+import pianoplayer.core as core
+from pianoplayer.cli import main
 
-NoteKey = tuple[int, int, str]  # eighth from the start, pitch, hand
+annotate = core.annotate_part_with_fingering
+core.annotate_part_with_fingering = lambda *a, **k: annotate(*a, **{**k, "skip_chords_with": 6})
+main()
+"""
+
+NoteKey = tuple[int, int, str]  # grid step from the start, pitch, hand
 
 
 class FingeringRow(TypedDict):
     """One note in fingering.json."""
 
     bar: int
-    eighth: int
+    step: int
     hand: str
     note: str
     finger: int
@@ -49,24 +57,29 @@ def _text(element: ET.Element, path: str) -> str:
 
 
 def grid_notes(song: Song) -> list[NoteKey]:
-    """(eighth, pitch, hand) of every note in <id>.mid, in time order."""
+    """(step, pitch, hand) of every note in <id>.mid, in time order."""
+    midi = mido.MidiFile(str(song.hands_mid))
+    step = midi.ticks_per_beat * 4 // song.grid
     notes: list[NoteKey] = []
-    for track in mido.MidiFile(str(song.hands_mid)).tracks:
+    for track in midi.tracks:
         if track.name not in ("Right Hand", "Left Hand"):
             continue
         now = 0
         for msg in track:
             now += msg.time
             if msg.type == "note_on" and msg.velocity:
-                notes.append((now // EIGHTH, msg.note, track.name[0]))
+                notes.append((now // step, msg.note, track.name[0]))
     return sorted(notes)
 
 
 def video_readings(song: Song) -> dict[NoteKey, tuple[int, float]]:
     """For each grid note: the finger nearest its key at the onset and its margin over the next fingertip.
 
-    Returns {(eighth, pitch, hand): (finger, margin)}; notes before the video starts are left out.
+    Returns {(step, pitch, hand): (finger, margin)}; notes before the video starts are left out,
+    and a song without a video has no readings.
     """
+    if not song.has_video:
+        return {}
     units, fps = video.load(song)
     performed = sorted(
         (n.start, n.pitch, t.name[0])
@@ -78,7 +91,7 @@ def video_readings(song: Song) -> dict[NoteKey, tuple[int, float]]:
         by_note[(pitch, hand)].append(start)
     seen: defaultdict[tuple[int, str], int] = defaultdict(int)
     readings: dict[NoteKey, tuple[int, float]] = {}
-    for eighth, pitch, hand in grid_notes(song):
+    for step, pitch, hand in grid_notes(song):
         start = by_note[(pitch, hand)][seen[(pitch, hand)]]
         seen[(pitch, hand)] += 1
         first = video.frame_at(song, start, fps)
@@ -92,26 +105,26 @@ def video_readings(song: Song) -> dict[NoteKey, tuple[int, float]]:
             if best is None or reading[0] < best[0]:
                 best = reading
         assert best is not None, "a note in the video is read on at least one frame"
-        readings[(eighth, pitch, hand)] = (best[1], float(best[2]))
+        readings[(step, pitch, hand)] = (best[1], float(best[2]))
     return readings
 
 
 def pins(song: Song, readings: dict[NoteKey, tuple[int, float]]) -> dict[NoteKey, int]:
     """Fingers fixed before PianoPlayer runs: clear video readings, then the song's own pins on top."""
-    settings = song.config["fingering"]
+    settings = song.config.get("fingering", {})
     fixed = {key: finger for key, (finger, margin) in readings.items() if margin >= settings["clear_margin"]}
     for pin in settings.get("pins", []):
-        fixed[((pin["bar"] - 1) * BAR + pin["eighth"], note_pitch(pin["note"]), pin["hand"])] = pin["finger"]
+        fixed[((pin["bar"] - 1) * song.grid + pin["step"], note_pitch(pin["note"]), pin["hand"])] = pin["finger"]
     return fixed
 
 
-def _score_notes(root: ET.Element) -> Iterator[tuple[int, int, str, ET.Element]]:
-    """Yield (eighth, pitch, hand, note element) for every struck note of a two-staff score.
+def _score_notes(root: ET.Element, bar: int = 8) -> Iterator[tuple[int, int, str, ET.Element]]:
+    """Yield (step, pitch, hand, note element) for every struck note of a two-staff score with `bar` steps per bar.
 
     A note that continues a tie is not struck, so it is not yielded.
     """
     for measure in root.iter("measure"):
-        bar = int(measure.get("number", "")) - 1
+        number = int(measure.get("number", "")) - 1
         position = {"1": 0, "2": 0}
         last: dict[str, int] = {}
         for note in measure.findall("note"):
@@ -122,24 +135,130 @@ def _score_notes(root: ET.Element) -> Iterator[tuple[int, int, str, ET.Element]]
                     + _STEP[_text(note, "pitch/step")]
                     + int(note.findtext("pitch/alter") or 0)
                 )
-                eighth = last[staff] if chord else bar * BAR + position[staff]
-                last[staff] = eighth
+                step = last[staff] if chord else number * bar + position[staff]
+                last[staff] = step
                 if note.find("tie[@type='stop']") is None:
-                    yield eighth, pitch, "R" if staff == "1" else "L", note
+                    yield step, pitch, "R" if staff == "1" else "L", note
             if not chord:
                 position[staff] += int(_text(note, "duration"))
 
 
+def unfingered_chords(
+    fingers: dict[tuple[int, int, str], int], fixed: set[tuple[int, int, str]]
+) -> set[tuple[int, int, str]]:
+    """The notes to finger by chord: every note, except the fixed ones, of a chord with a note left at finger 0.
+
+    The whole chord is refingered, so no finger plays two of its keys.
+    """
+    partial = {(step, hand) for (step, _, hand), finger in fingers.items() if not finger}
+    return {key for key in fingers if (key[0], key[2]) in partial and key not in fixed}
+
+
+def chord_fingers(
+    notes: set[tuple[int, int, str]], fingered: dict[tuple[int, int, str], int]
+) -> dict[tuple[int, int, str], int]:
+    """Fingers for notes PianoPlayer leaves unfingered, keyed like the notes.
+
+    The notes of one hand on one step are a chord: the thumb takes its note
+    nearest the other hand, the little finger the note farthest from it, and
+    the notes between take fingers by their distance from the thumb's note,
+    each a finger further from the thumb than the note before.
+    A lone note takes the finger of the nearest fingered strike of its pitch
+    in the same hand, or the thumb if there is none.
+    """
+    chords: dict[tuple[int, str], list[int]] = {}
+    for step, pitch, hand in notes:
+        chords.setdefault((step, hand), []).append(pitch)
+    fingers: dict[tuple[int, int, str], int] = {}
+    for (step, hand), pitches in chords.items():
+        pitches.sort(reverse=hand == "L")
+        if len(pitches) == 1:
+            fingers[step, pitches[0], hand] = _nearest(step, pitches[0], hand, fingered)
+            continue
+        span = abs(pitches[-1] - pitches[0]) or 1
+        last = 0
+        for i, pitch in enumerate(pitches):
+            by_reach = 1 + round(4 * abs(pitch - pitches[0]) / span)
+            last = min(max(by_reach, last + 1), 5 - (len(pitches) - 1 - i))
+            fingers[step, pitch, hand] = last
+    return fingers
+
+
+def _nearest(step: int, pitch: int, hand: str, fingered: dict[tuple[int, int, str], int]) -> int:
+    same = [(abs(s - step), f) for (s, p, h), f in fingered.items() if p == pitch and h == hand and f]
+    return min(same)[1] if same else 1
+
+
+def repeat_fingers(
+    fingers: dict[tuple[int, int, str], int], fixed: set[tuple[int, int, str]], grid: int
+) -> dict[tuple[int, int, str], int]:
+    """Fingers that make every repeat of a hand's figure play like its first occurrence, keyed like the notes.
+
+    A hand's figure in a bar is its sequence of chords, with a chord struck again
+    right after itself counted once: so a key the hand strikes again keeps its
+    finger. A later bar repeats an earlier figure when it has as many chords and
+    each shares a note with the earlier one in its place; its shared notes then
+    take the earlier bar's fingers. A note in `fixed` keeps its own finger, and so
+    does a chord the copied fingers would give one finger twice.
+    """
+    bars: dict[tuple[int, str], dict[int, list[int]]] = {}
+    for step, pitch, hand in fingers:
+        bars.setdefault((step // grid, hand), {}).setdefault(step, []).append(pitch)
+    firsts: list[tuple[str, list[tuple[int, ...]], dict[tuple[int, int], int]]] = []
+    out: dict[tuple[int, int, str], int] = {}
+    for (_, hand), chords in sorted(bars.items()):
+        figure: list[tuple[int, ...]] = []
+        place: dict[int, int] = {}
+        for step in sorted(chords):
+            chord = tuple(sorted(chords[step]))
+            if not figure or figure[-1] != chord:
+                figure.append(chord)
+            place[step] = len(figure) - 1
+        own = {
+            (place[step], pitch): fingers[step, pitch, hand]
+            for step in sorted(chords, reverse=True)
+            for pitch in chords[step]
+        }
+        template = next(
+            (
+                t
+                for h, f, t in firsts
+                if h == hand and len(f) == len(figure) and all(set(a) & set(b) for a, b in zip(f, figure))
+            ),
+            None,
+        )
+        if template is None:
+            firsts.append((hand, figure, own))
+            template = own
+        for step, pitches in chords.items():
+            new = {p: template.get((place[step], p), fingers[step, p, hand]) for p in pitches}
+            for p in pitches:
+                if (step, p, hand) in fixed:
+                    new[p] = fingers[step, p, hand]
+            if len(set(new.values())) < len(new):
+                new = {
+                    p: own[place[step], p] if (step, p, hand) not in fixed else fingers[step, p, hand] for p in pitches
+                }
+            for p, f in new.items():
+                if f != fingers[step, p, hand]:
+                    out[step, p, hand] = f
+    return out
+
+
 def fingering(song: Song) -> tuple[int, int, int]:
-    """Write fingering.json: the finger of every note and where it came from (video, pin or PianoPlayer)."""
+    """Write fingering.json: the finger of every note and where it came from.
+
+    The source is the video, a pin, PianoPlayer, the chord rule for notes PianoPlayer leaves
+    unfingered, or "repeat" for a note that plays like the first occurrence of its hand's figure.
+    """
     readings = video_readings(song)
     fixed = pins(song, readings)
     pinned_by_song = {key for key in fixed} - {
         k for k, (f, m) in readings.items() if m >= song.config["fingering"]["clear_margin"]
     }
     tree = ET.parse(song.musicxml)
-    for eighth, pitch, hand, note in _score_notes(tree.getroot()):
-        finger = fixed.get((eighth, pitch, hand))
+    for step, pitch, hand, note in _score_notes(tree.getroot(), song.grid):
+        finger = fixed.get((step, pitch, hand))
         if finger:
             notations = note.find("notations")
             if notations is None:
@@ -153,7 +272,9 @@ def fingering(song: Song) -> tuple[int, int, int]:
         tree.write(pinned, encoding="UTF-8", xml_declaration=True)
         subprocess.run(
             [
-                str(Path(sys.executable).with_name("pianoplayer")),
+                sys.executable,
+                "-c",
+                PIANOPLAYER,
                 str(pinned),
                 "-o",
                 str(filled),
@@ -168,24 +289,42 @@ def fingering(song: Song) -> tuple[int, int, int]:
             capture_output=True,
         )
         result = {
-            (e, p, h): int((n.findall("./notations/technical/fingering")[-1].text or "").translate(_CIRCLED))
-            for e, p, h, n in _score_notes(ET.parse(filled).getroot())
+            (e, p, h): int((marks[-1].text or "").translate(_CIRCLED)) if marks else 0
+            for e, p, h, n in _score_notes(ET.parse(filled).getroot(), song.grid)
+            for marks in [n.findall("./notations/technical/fingering")]
         }
+    unplaced = unfingered_chords(result, set(fixed))
+    result |= chord_fingers(unplaced, result)
+    repeated = repeat_fingers(result, set(fixed), song.grid)
+    result |= repeated
     rows: list[FingeringRow] = []
-    for (eighth, pitch, hand), finger in sorted(result.items()):
-        key = (eighth, pitch, hand)
-        source = "pin" if key in pinned_by_song else "video" if key in fixed else "pianoplayer"
+    for (step, pitch, hand), finger in sorted(result.items()):
+        key = (step, pitch, hand)
+        source = (
+            "pin"
+            if key in pinned_by_song
+            else "video"
+            if key in fixed
+            else "repeat"
+            if key in repeated
+            else "chord"
+            if key in unplaced
+            else "pianoplayer"
+        )
         rows.append(
             {
-                "bar": eighth // BAR + 1,
-                "eighth": eighth % BAR,
+                "bar": step // song.grid + 1,
+                "step": step % song.grid,
                 "hand": hand,
                 "note": note_name(pitch),
                 "finger": finger,
                 "source": source,
             }
         )
-    head = f'{{\n"title": {json.dumps(song.title)},\n"artist": {json.dumps(song.artist)},\n"notes": [\n'
+    head = (
+        f'{{\n"title": {json.dumps(song.title)},\n"artist": {json.dumps(song.artist)},\n'
+        f'"grid": {song.grid},\n"notes": [\n'
+    )
     song.fingering.write_text(head + ",\n".join(json.dumps(r) for r in rows) + "\n]\n}\n")
     kept = sum(1 for key, f in fixed.items() if result.get(key) == f)
     return len(rows), len(fixed), kept

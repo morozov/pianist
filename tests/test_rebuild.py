@@ -9,7 +9,7 @@ from pianist import engrave, fingering, hands, player_data, quantize
 from pianist.song import Song
 
 SONGS = Path(__file__).resolve().parent.parent / "songs"
-INPUTS = ["song.toml", "transcription.mid", "tracking.npz", "keyboard.json"]
+INPUTS = ["song.toml", "transcription.mid", "tracking.npz", "keyboard.json"]  # the last two only for a video song
 
 
 @pytest.mark.parametrize("song_id", sorted(p.name for p in SONGS.iterdir() if (p / "song.toml").exists()))
@@ -18,7 +18,8 @@ def test_rebuild_reproduces_committed_outputs(song_id: str, tmp_path: Path) -> N
     folder = tmp_path / song_id
     folder.mkdir()
     for name in INPUTS:
-        shutil.copy(committed.path(name), folder / name)
+        if committed.path(name).exists():
+            shutil.copy(committed.path(name), folder / name)
     song = Song.load(folder)
 
     hands.assign(song)

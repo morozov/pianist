@@ -81,10 +81,10 @@ STEPS: dict[str, Callable[[Song], None]] = {
     "player": player,
 }
 HELP = {
-    "fetch": "download the video and audio into the song's cache/",
-    "transcribe": "audio -> transcription.mid",
+    "fetch": "download the performance video and its audio into the song's cache/",
+    "transcribe": "cache/audio.wav -> transcription.mid",
     "track": "video -> tracking.npz and keyboard.json",
-    "hands": "transcription and tracking -> cache/performed.mid, one track per hand",
+    "hands": "transcription, and tracking for a video song -> cache/performed.mid, one track per hand",
     "score": "performed notes -> <id>.mid, <id>-both-hands.mid, <id>.musicxml, <id>.pdf",
     "fingering": "video readings, pins and PianoPlayer -> fingering.json",
     "player": "<id>.mid and fingering.json -> song.json",
@@ -98,6 +98,9 @@ def main() -> None:
     sub = parser.add_subparsers(dest="command", required=True)
     for name, step in STEPS.items():
         sub.add_parser(name, help=HELP[name]).add_argument("song", help="folder name under songs/")
+    sep = sub.add_parser("separate", help="a full recording -> its piano part in the song's cache/audio.wav")
+    sep.add_argument("song")
+    sep.add_argument("recording")
     build = sub.add_parser("build", help="steps " + " -> ".join(FROM_COMMITTED) + " for a song")
     build.add_argument("song")
     gp = sub.add_parser("guitarpro", help="write <id>.gp from a .gp Guitar Pro saved after importing <id>.musicxml")
@@ -112,8 +115,17 @@ def main() -> None:
     serve.add_argument("--port", type=int, default=8765)
     args = parser.parse_args()
 
+    if args.command in ("fetch", "track") and not _song(args.song).has_video:
+        parser.error(f"{args.song} has no performance video: it starts from a recording, with separate")
     if args.command in STEPS:
         STEPS[args.command](_song(args.song))
+    elif args.command == "separate":
+        from . import separate
+
+        try:
+            separate.separate(_song(args.song), args.recording)
+        except FileNotFoundError as e:
+            parser.error(str(e))
     elif args.command == "build":
         song = _song(args.song)
         for name in FROM_COMMITTED:
