@@ -69,18 +69,18 @@ def hand_in_bar(grid: Grid, b: int, hand: str) -> dict[int, list[int]]:
 
 
 def pedal_marks(events: list[PedalEvent]) -> dict[int, list[str]]:
-    """Turn pedal up/down events into stop and start marks at eighth positions.
+    """Turn pedal up/down events into start, change and stop marks at eighth positions.
 
-    A quick release and press is written as a stop followed by a start at the
-    same eighth, not as a "change" mark, so every pedal span opens with its own
-    press. A player that loses the pedal across a rest picks it up again.
+    A quick release and press is a "change" mark: a notch in one continuous
+    pedal line, so "Ped." is printed only where the pedal goes down after
+    being up.
     """
     marks: dict[int, list[str]] = {}
     pending_up: int | None = None
     for pos, down in sorted(events):
         if down:
             if pending_up is not None and pos - pending_up <= 1:
-                marks[pending_up] = ["stop", "start"]
+                marks[pending_up] = ["change"]
             else:
                 if pending_up is not None:
                     marks[pending_up] = ["stop"]
@@ -256,7 +256,7 @@ def pedal_xml(kind: str, offset: int) -> str:
     """
     sign = "yes" if kind == "start" else "no"
     at = f"<offset>{offset}</offset>" if offset else ""
-    sound = f'<sound damper-pedal="{"yes" if kind == "start" else "no"}">{at}</sound>'
+    sound = f'<sound damper-pedal="{"no" if kind == "stop" else "yes"}">{at}</sound>'
     return (
         f'<direction placement="below"><direction-type><pedal type="{kind}" line="yes" sign="{sign}"/>'
         f"</direction-type>{at}<staff>2</staff>{sound}</direction>"
