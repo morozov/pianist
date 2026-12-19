@@ -1,0 +1,1312 @@
+[song]
+title = "Алёшка"
+artist = "Руки Вверх!"
+subtitle = "The piano part of the original recording, separated and transcribed. Hands split by reach, fingers from PianoPlayer."
+
+[recording]
+# The studio recording keeps one exact tempo. Bar 1 starts this many seconds
+# into it.
+start = 0.129
+bpm = 69.007
+# A transcribed note is kept only if it is at least this loud and starts at
+# most this many seconds off a grid step.
+min_velocity = 35
+max_offset = 0.06
+
+[score]
+bpm = 69
+key = "Am"
+grid = 16
+held = ["L", "R"]
+
+[corrections]
+# Notes the transcription got wrong, by name and place on the sheet.
+# "The arrangement" is the note-store.ru piano arrangement, used only to confirm
+# notes the recording leaves unclear.
+drop = [
+  { note = "A3", bar = 1, beat = 1, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "B4", bar = 1, beat = 1, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "A3", bar = 1, beat = 2, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "A3", bar = 1, beat = 3, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "F5", bar = 1, beat = 4, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "G3", bar = 2, beat = 1, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "G2", bar = 2, beat = 1, sixteenth = 3 },  # the instrumental's piano part shows no clear strike
+  { note = "B4", bar = 2, beat = 2, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "B3", bar = 2, beat = 2, sixteenth = 3 },  # the piano part can not show it, and only one arrangement has it
+  { note = "B4", bar = 2, beat = 2, sixteenth = 3 },  # the piano part can not show it, and only one arrangement has it
+  { note = "B4", bar = 2, beat = 3, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "D5", bar = 2, beat = 3, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "F5", bar = 2, beat = 4, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "F3", bar = 3, beat = 1, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "F4", bar = 3, beat = 1, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "A4", bar = 3, beat = 1, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "C5", bar = 3, beat = 1, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "A4", bar = 3, beat = 2, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "C5", bar = 3, beat = 2, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "A4", bar = 3, beat = 3, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "C5", bar = 3, beat = 3, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "D5", bar = 3, beat = 3, sixteenth = 1 },  # the instrumental's piano part shows no clear strike
+  { note = "F3", bar = 3, beat = 4, sixteenth = 2 },  # the piano part can not show it, and only one arrangement has it
+  { note = "A4", bar = 3, beat = 4, sixteenth = 2 },  # the piano part can not show it, and only one arrangement has it
+  { note = "F3", bar = 3, beat = 4, sixteenth = 4 },  # the piano part can not show it, and only one arrangement has it
+  { note = "E3", bar = 4, beat = 1, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "G4", bar = 4, beat = 1, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "B4", bar = 4, beat = 1, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "G3", bar = 4, beat = 1, sixteenth = 3 },  # the piano part can not show it, and only one arrangement has it
+  { note = "B3", bar = 4, beat = 1, sixteenth = 3 },  # the piano part can not show it, and only one arrangement has it
+  { note = "B4", bar = 4, beat = 1, sixteenth = 3 },  # the piano part can not show it, and only one arrangement has it
+  { note = "B4", bar = 4, beat = 1, sixteenth = 4 },  # the piano part can not show it, and only one arrangement has it
+  { note = "B4", bar = 4, beat = 2, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "B4", bar = 4, beat = 2, sixteenth = 3 },  # the piano part can not show it, and only one arrangement has it
+  { note = "E3", bar = 4, beat = 2, sixteenth = 4 },  # the piano part can not show it, and only one arrangement has it
+  { note = "G3", bar = 4, beat = 3, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "G4", bar = 4, beat = 3, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "B4", bar = 4, beat = 3, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "D5", bar = 4, beat = 3, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "G3", bar = 4, beat = 3, sixteenth = 3 },  # the piano part can not show it, and only one arrangement has it
+  { note = "C5", bar = 4, beat = 3, sixteenth = 4 },  # the piano part can not show it, and only one arrangement has it
+  { note = "G5", bar = 4, beat = 3, sixteenth = 4 },  # the piano part can not show it, and only one arrangement has it
+  { note = "B4", bar = 4, beat = 4, sixteenth = 2 },  # the piano part can not show it, and only one arrangement has it
+  { note = "F#5", bar = 4, beat = 4, sixteenth = 2 },  # outside the key
+  { note = "B3", bar = 4, beat = 4, sixteenth = 4 },  # the piano part can not show it, and only one arrangement has it
+  { note = "C4", bar = 4, beat = 4, sixteenth = 4 },  # struck in the piano part in this bar alone, and neither arrangement has it
+  { note = "G3", bar = 5, beat = 1, sixteenth = 1 },  # the piano part shows no strike here
+  { note = "A3", bar = 5, beat = 1, sixteenth = 1 },  # not in the verse, A bar with the early ending figure, and not a departure the piano part and both arrangements agree on
+  { note = "B3", bar = 5, beat = 1, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "A3", bar = 5, beat = 2, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "A2", bar = 5, beat = 2, sixteenth = 3 },  # unclear on the record, so the roll decides: bars 5-8 repeat bars 1-4
+  { note = "A2", bar = 5, beat = 3, sixteenth = 1 },  # the instrumental's piano part shows no clear strike
+  { note = "A3", bar = 5, beat = 3, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "F5", bar = 5, beat = 3, sixteenth = 4 },  # the piano part can not show it, and only one arrangement has it
+  { note = "A3", bar = 5, beat = 4, sixteenth = 3 },  # the piano part can not show it, and only one arrangement has it
+  { note = "B4", bar = 5, beat = 4, sixteenth = 4 },  # the piano part can not show it, and only one arrangement has it
+  { note = "B4", bar = 6, beat = 1, sixteenth = 3 },  # the piano part can not show it, and only one arrangement has it
+  { note = "G4", bar = 6, beat = 2, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "B4", bar = 6, beat = 2, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "G4", bar = 6, beat = 3, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "B4", bar = 6, beat = 3, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "G4", bar = 6, beat = 3, sixteenth = 3 },  # struck in the piano part in this bar alone, and neither arrangement has it
+  { note = "B4", bar = 6, beat = 3, sixteenth = 3 },  # the piano part can not show it, and only one arrangement has it
+  { note = "F5", bar = 6, beat = 3, sixteenth = 4 },  # the piano part can not show it, and only one arrangement has it
+  { note = "G4", bar = 6, beat = 4, sixteenth = 2 },  # struck in the piano part in this bar alone, and neither arrangement has it
+  { note = "B4", bar = 6, beat = 4, sixteenth = 2 },  # the piano part can not show it, and only one arrangement has it
+  { note = "E5", bar = 6, beat = 4, sixteenth = 2 },  # the piano part can not show it, and only one arrangement has it
+  { note = "C3", bar = 7, beat = 1, sixteenth = 1 },  # not in the verse, F bar before the run figure, and not a departure the piano part and both arrangements agree on
+  { note = "F4", bar = 7, beat = 1, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "A4", bar = 7, beat = 1, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "A4", bar = 7, beat = 2, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "C5", bar = 7, beat = 2, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "E5", bar = 7, beat = 2, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "F3", bar = 7, beat = 3, sixteenth = 1 },  # the piano part shows no strike here
+  { note = "A4", bar = 7, beat = 3, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "C5", bar = 7, beat = 3, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "E5", bar = 7, beat = 3, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "D4", bar = 7, beat = 4, sixteenth = 1 },  # struck in the piano part in this bar alone, and neither arrangement has it
+  { note = "F3", bar = 7, beat = 4, sixteenth = 2 },  # the piano part shows no strike here
+  { note = "F3", bar = 7, beat = 4, sixteenth = 4 },  # the piano part can not show it, and only one arrangement has it
+  { note = "A3", bar = 7, beat = 4, sixteenth = 4 },  # the piano part can not show it, and only one arrangement has it
+  { note = "E3", bar = 8, beat = 1, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "G4", bar = 8, beat = 1, sixteenth = 1 },  # the instrumental's piano part shows no clear strike
+  { note = "G3", bar = 8, beat = 1, sixteenth = 3 },  # the piano part can not show it, and only one arrangement has it
+  { note = "B3", bar = 8, beat = 2, sixteenth = 1 },  # the piano part shows no strike here
+  { note = "G4", bar = 8, beat = 2, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "B4", bar = 8, beat = 2, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "G4", bar = 8, beat = 3, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "B4", bar = 8, beat = 3, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "E3", bar = 8, beat = 3, sixteenth = 4 },  # the piano part can not show it, and only one arrangement has it
+  { note = "C6", bar = 8, beat = 4, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "B5", bar = 8, beat = 4, sixteenth = 2 },  # the piano part can not show it, and only one arrangement has it
+  { note = "G5", bar = 8, beat = 4, sixteenth = 3 },  # the piano part can not show it, and only one arrangement has it
+  { note = "A4", bar = 9, beat = 1, sixteenth = 3 },  # the piano part can not show it, and only one arrangement has it
+  { note = "A2", bar = 9, beat = 2, sixteenth = 1 },  # struck in the piano part in this bar alone, and neither arrangement has it
+  { note = "B4", bar = 9, beat = 2, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "A4", bar = 9, beat = 2, sixteenth = 3 },  # the piano part can not show it, and only one arrangement has it
+  { note = "A3", bar = 9, beat = 3, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "B4", bar = 9, beat = 3, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "A3", bar = 9, beat = 3, sixteenth = 4 },  # the piano part can not show it, and only one arrangement has it
+  { note = "F5", bar = 9, beat = 4, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "F3", bar = 9, beat = 4, sixteenth = 3 },  # the piano part sounds it 25 dB below its loudest key there
+  { note = "A3", bar = 9, beat = 4, sixteenth = 3 },  # the piano part can not show it, and only one arrangement has it
+  { note = "G3", bar = 10, beat = 1, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "B4", bar = 10, beat = 1, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "G2", bar = 10, beat = 1, sixteenth = 3 },  # the instrumental's piano part shows no clear strike
+  { note = "B3", bar = 10, beat = 1, sixteenth = 3 },  # the piano part shows no strike here
+  { note = "D4", bar = 10, beat = 1, sixteenth = 3 },  # the piano part can not show it, and only one arrangement has it
+  { note = "B4", bar = 10, beat = 2, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "B3", bar = 10, beat = 2, sixteenth = 3 },  # the piano part can not show it, and only one arrangement has it
+  { note = "G4", bar = 10, beat = 2, sixteenth = 3 },  # struck in the piano part in this bar alone, and neither arrangement has it
+  { note = "B4", bar = 10, beat = 2, sixteenth = 3 },  # the piano part can not show it, and only one arrangement has it
+  { note = "B4", bar = 10, beat = 3, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "D5", bar = 10, beat = 3, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "B4", bar = 10, beat = 3, sixteenth = 3 },  # the piano part can not show it, and only one arrangement has it
+  { note = "F5", bar = 10, beat = 4, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "G3", bar = 10, beat = 4, sixteenth = 3 },  # the piano part can not show it, and only one arrangement has it
+  { note = "B3", bar = 10, beat = 4, sixteenth = 3 },  # struck in the piano part in this bar alone, and neither arrangement has it
+  { note = "F3", bar = 11, beat = 1, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "F4", bar = 11, beat = 1, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "A4", bar = 11, beat = 1, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "F2", bar = 11, beat = 1, sixteenth = 3 },  # struck in the piano part in this bar alone, and neither arrangement has it
+  { note = "A3", bar = 11, beat = 1, sixteenth = 3 },  # the piano part can not show it, and only one arrangement has it
+  { note = "C4", bar = 11, beat = 1, sixteenth = 3 },  # the piano part can not show it, and only one arrangement has it
+  { note = "A4", bar = 11, beat = 1, sixteenth = 3 },  # the piano part can not show it, and only one arrangement has it
+  { note = "A4", bar = 11, beat = 2, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "C5", bar = 11, beat = 2, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "A4", bar = 11, beat = 2, sixteenth = 3 },  # the piano part can not show it, and only one arrangement has it
+  { note = "A4", bar = 11, beat = 3, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "C5", bar = 11, beat = 3, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "A3", bar = 11, beat = 3, sixteenth = 3 },  # the piano part shows no strike here
+  { note = "C4", bar = 11, beat = 3, sixteenth = 3 },  # struck in the piano part in this bar alone, and neither arrangement has it
+  { note = "A4", bar = 11, beat = 3, sixteenth = 3 },  # the piano part can not show it, and only one arrangement has it
+  { note = "D5", bar = 11, beat = 3, sixteenth = 4 },  # the piano part can not show it, and only one arrangement has it
+  { note = "F3", bar = 11, beat = 4, sixteenth = 2 },  # the piano part can not show it, and only one arrangement has it
+  { note = "C4", bar = 11, beat = 4, sixteenth = 2 },  # the piano part can not show it, and only one arrangement has it
+  { note = "F3", bar = 11, beat = 4, sixteenth = 4 },  # the piano part can not show it, and only one arrangement has it
+  { note = "E3", bar = 12, beat = 1, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "G4", bar = 12, beat = 1, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "B4", bar = 12, beat = 1, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "G3", bar = 12, beat = 1, sixteenth = 3 },  # the piano part can not show it, and only one arrangement has it
+  { note = "B3", bar = 12, beat = 1, sixteenth = 3 },  # the piano part shows no strike here
+  { note = "B4", bar = 12, beat = 1, sixteenth = 3 },  # the piano part can not show it, and only one arrangement has it
+  { note = "G3", bar = 12, beat = 1, sixteenth = 4 },  # struck in the piano part in this bar alone, and neither arrangement has it
+  { note = "B4", bar = 12, beat = 2, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "E3", bar = 12, beat = 2, sixteenth = 4 },  # the piano part can not show it, and only one arrangement has it
+  { note = "G3", bar = 12, beat = 3, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "G4", bar = 12, beat = 3, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "D5", bar = 12, beat = 3, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "G3", bar = 12, beat = 3, sixteenth = 3 },  # the piano part can not show it, and only one arrangement has it
+  { note = "C5", bar = 12, beat = 3, sixteenth = 4 },  # the piano part can not show it, and only one arrangement has it
+  { note = "G3", bar = 12, beat = 4, sixteenth = 2 },  # struck in the piano part in this bar alone, and neither arrangement has it
+  { note = "B4", bar = 12, beat = 4, sixteenth = 2 },  # the piano part can not show it, and only one arrangement has it
+  { note = "E4", bar = 12, beat = 4, sixteenth = 3 },  # the piano part can not show it, and only one arrangement has it
+  { note = "G3", bar = 12, beat = 4, sixteenth = 4 },  # struck in the piano part in this bar alone, and neither arrangement has it
+  { note = "B3", bar = 12, beat = 4, sixteenth = 4 },  # struck in the piano part in this bar alone, and neither arrangement has it
+  { note = "C4", bar = 12, beat = 4, sixteenth = 4 },  # struck in the piano part in this bar alone, and neither arrangement has it
+  { note = "A1", bar = 13, beat = 1, sixteenth = 1 },  # struck in the piano part in this bar alone, and neither arrangement has it
+  { note = "G3", bar = 13, beat = 1, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "A3", bar = 13, beat = 1, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "B3", bar = 13, beat = 1, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "A4", bar = 13, beat = 1, sixteenth = 3 },  # the piano part can not show it, and only one arrangement has it
+  { note = "A3", bar = 13, beat = 2, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "B4", bar = 13, beat = 2, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "A2", bar = 13, beat = 2, sixteenth = 3 },  # unclear on the record, so the roll decides: bars 5-8 repeat bars 1-4
+  { note = "C4", bar = 13, beat = 2, sixteenth = 3 },  # the piano part can not show it, and only one arrangement has it
+  { note = "A4", bar = 13, beat = 2, sixteenth = 3 },  # the piano part can not show it, and only one arrangement has it
+  { note = "A3", bar = 13, beat = 3, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "B4", bar = 13, beat = 3, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "F5", bar = 13, beat = 3, sixteenth = 4 },  # the piano part can not show it, and only one arrangement has it
+  { note = "A2", bar = 13, beat = 4, sixteenth = 1 },  # struck in the piano part in this bar alone, and neither arrangement has it
+  { note = "A3", bar = 13, beat = 4, sixteenth = 2 },  # the piano part can not show it, and only one arrangement has it
+  { note = "B3", bar = 13, beat = 4, sixteenth = 2 },  # the piano part can not show it, and only one arrangement has it
+  { note = "B4", bar = 13, beat = 4, sixteenth = 4 },  # the piano part can not show it, and only one arrangement has it
+  { note = "B4", bar = 14, beat = 2, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "G4", bar = 14, beat = 3, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "B4", bar = 14, beat = 3, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "F5", bar = 14, beat = 3, sixteenth = 4 },  # the piano part can not show it, and only one arrangement has it
+  { note = "A4", bar = 15, beat = 2, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "C5", bar = 15, beat = 2, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "A4", bar = 15, beat = 3, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "C5", bar = 15, beat = 3, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "A3", bar = 15, beat = 3, sixteenth = 3 },  # the piano part can not show it, and only one arrangement has it
+  { note = "F3", bar = 15, beat = 4, sixteenth = 2 },  # the piano part can not show it, and only one arrangement has it
+  { note = "C4", bar = 15, beat = 4, sixteenth = 2 },  # the piano part can not show it, and only one arrangement has it
+  { note = "F3", bar = 15, beat = 4, sixteenth = 4 },  # the piano part can not show it, and only one arrangement has it
+  { note = "A3", bar = 15, beat = 4, sixteenth = 4 },  # struck in the piano part in this bar alone, and neither arrangement has it
+  { note = "E1", bar = 16, beat = 1, sixteenth = 1 },  # struck in the piano part in this bar alone, and neither arrangement has it
+  { note = "B3", bar = 16, beat = 2, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "G4", bar = 16, beat = 2, sixteenth = 1 },  # struck in the piano part in this bar alone, and neither arrangement has it
+  { note = "B4", bar = 16, beat = 2, sixteenth = 1 },  # struck in the piano part in this bar alone, and neither arrangement has it
+  { note = "B3", bar = 16, beat = 2, sixteenth = 3 },  # struck in the piano part in this bar alone, and neither arrangement has it
+  { note = "G3", bar = 16, beat = 2, sixteenth = 4 },  # struck in the piano part in this bar alone, and neither arrangement has it
+  { note = "A3", bar = 16, beat = 3, sixteenth = 1 },  # struck in the piano part in this bar alone, and neither arrangement has it
+  { note = "E3", bar = 16, beat = 3, sixteenth = 2 },  # the piano part can not show it, and only one arrangement has it
+  { note = "D#3", bar = 16, beat = 3, sixteenth = 3 },  # outside the key
+  { note = "E3", bar = 16, beat = 3, sixteenth = 3 },  # the piano part can not show it, and only one arrangement has it
+  { note = "E1", bar = 16, beat = 3, sixteenth = 4 },  # not in the verse, E bar with the run down figure, and not a departure the piano part and both arrangements agree on
+  { note = "E3", bar = 16, beat = 3, sixteenth = 4 },  # not in the verse, E bar with the run down figure, and not a departure the piano part and both arrangements agree on
+  { note = "C6", bar = 16, beat = 4, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "C7", bar = 16, beat = 4, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "E7", bar = 16, beat = 4, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "E4", bar = 16, beat = 4, sixteenth = 2 },  # the piano part can not show it, and only one arrangement has it
+  { note = "G4", bar = 16, beat = 4, sixteenth = 2 },  # struck in the piano part in this bar alone, and neither arrangement has it
+  { note = "E3", bar = 16, beat = 4, sixteenth = 4 },  # struck in the piano part in this bar alone, and neither arrangement has it
+  { note = "A1", bar = 17, beat = 1, sixteenth = 1 },  # not in the chorus, A bar figure, and not a departure the piano part and both arrangements agree on
+  { note = "A4", bar = 17, beat = 1, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "E4", bar = 17, beat = 1, sixteenth = 2 },  # the piano part can not show it, and only one arrangement has it
+  { note = "B5", bar = 17, beat = 1, sixteenth = 2 },  # the piano part can not show it, and only one arrangement has it
+  { note = "C6", bar = 17, beat = 1, sixteenth = 4 },  # the piano part can not show it, and only one arrangement has it
+  { note = "G6", bar = 17, beat = 1, sixteenth = 4 },  # the piano part can not show it, and only one arrangement has it
+  { note = "C7", bar = 17, beat = 1, sixteenth = 4 },  # the piano part can not show it, and only one arrangement has it
+  { note = "C#5", bar = 17, beat = 2, sixteenth = 1 },  # outside the key
+  { note = "B5", bar = 17, beat = 2, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "B6", bar = 17, beat = 2, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "A3", bar = 17, beat = 2, sixteenth = 2 },  # struck in the piano part in this bar alone, and neither arrangement has it
+  { note = "G6", bar = 17, beat = 2, sixteenth = 3 },  # the piano part can not show it, and only one arrangement has it
+  { note = "C7", bar = 17, beat = 2, sixteenth = 3 },  # the piano part can not show it, and only one arrangement has it
+  { note = "E6", bar = 17, beat = 2, sixteenth = 4 },  # the piano part sounds it 25 dB below its loudest key there
+  { note = "E5", bar = 17, beat = 3, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "C6", bar = 17, beat = 3, sixteenth = 2 },  # the piano part can not show it, and only one arrangement has it
+  { note = "E5", bar = 17, beat = 3, sixteenth = 4 },  # the piano part can not show it, and only one arrangement has it
+  { note = "E4", bar = 17, beat = 4, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "C6", bar = 17, beat = 4, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "A3", bar = 17, beat = 4, sixteenth = 2 },  # the piano part sounds it 25 dB below its loudest key there
+  { note = "B5", bar = 17, beat = 4, sixteenth = 2 },  # the piano part can not show it, and only one arrangement has it
+  { note = "B6", bar = 17, beat = 4, sixteenth = 2 },  # the piano part can not show it, and only one arrangement has it
+  { note = "E4", bar = 17, beat = 4, sixteenth = 3 },  # not in the chorus, A bar figure, and not a departure the piano part and both arrangements agree on
+  { note = "E7", bar = 17, beat = 4, sixteenth = 3 },  # the piano part can not show it, and only one arrangement has it
+  { note = "D6", bar = 17, beat = 4, sixteenth = 4 },  # the piano part can not show it, and only one arrangement has it
+  { note = "D7", bar = 17, beat = 4, sixteenth = 4 },  # the piano part can not show it, and only one arrangement has it
+  { note = "G4", bar = 18, beat = 1, sixteenth = 1 },  # not in the chorus, G bar figure, and not a departure the piano part and both arrangements agree on
+  { note = "D5", bar = 18, beat = 1, sixteenth = 1 },  # on the record (only C5)
+  { note = "D6", bar = 18, beat = 1, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "G6", bar = 18, beat = 1, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "B5", bar = 18, beat = 1, sixteenth = 2 },  # the piano part can not show it, and only one arrangement has it
+  { note = "D4", bar = 18, beat = 1, sixteenth = 3 },  # the instrumental's piano part shows no clear strike
+  { note = "D5", bar = 18, beat = 1, sixteenth = 3 },  # the piano part can not show it, and only one arrangement has it
+  { note = "C6", bar = 18, beat = 1, sixteenth = 4 },  # the piano part can not show it, and only one arrangement has it
+  { note = "G6", bar = 18, beat = 1, sixteenth = 4 },  # the piano part can not show it, and only one arrangement has it
+  { note = "C7", bar = 18, beat = 1, sixteenth = 4 },  # the piano part can not show it, and only one arrangement has it
+  { note = "B4", bar = 18, beat = 2, sixteenth = 2 },  # the piano part can not show it, and only one arrangement has it
+  { note = "D5", bar = 18, beat = 2, sixteenth = 2 },  # the piano part can not show it, and only one arrangement has it
+  { note = "C6", bar = 18, beat = 2, sixteenth = 3 },  # the piano part can not show it, and only one arrangement has it
+  { note = "G6", bar = 18, beat = 2, sixteenth = 3 },  # the piano part can not show it, and only one arrangement has it
+  { note = "C7", bar = 18, beat = 2, sixteenth = 3 },  # the piano part can not show it, and only one arrangement has it
+  { note = "B5", bar = 18, beat = 2, sixteenth = 4 },  # the piano part can not show it, and only one arrangement has it
+  { note = "B6", bar = 18, beat = 2, sixteenth = 4 },  # the piano part can not show it, and only one arrangement has it
+  { note = "B4", bar = 18, beat = 3, sixteenth = 1 },  # struck in the piano part in this bar alone, and neither arrangement has it
+  { note = "C6", bar = 18, beat = 3, sixteenth = 2 },  # the piano part can not show it, and only one arrangement has it
+  { note = "G6", bar = 18, beat = 3, sixteenth = 2 },  # the piano part can not show it, and only one arrangement has it
+  { note = "G4", bar = 18, beat = 3, sixteenth = 3 },  # the piano part sounds it 25 dB below its loudest key there
+  { note = "B5", bar = 18, beat = 3, sixteenth = 3 },  # the piano part can not show it, and only one arrangement has it
+  { note = "B6", bar = 18, beat = 3, sixteenth = 3 },  # the piano part sounds it 25 dB below its loudest key there
+  { note = "G1", bar = 18, beat = 4, sixteenth = 1 },  # struck in the piano part in this bar alone, and neither arrangement has it
+  { note = "G4", bar = 18, beat = 4, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "B5", bar = 18, beat = 4, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "C6", bar = 18, beat = 4, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "D4", bar = 18, beat = 4, sixteenth = 2 },  # the piano part can not show it, and only one arrangement has it
+  { note = "B5", bar = 18, beat = 4, sixteenth = 2 },  # the piano part can not show it, and only one arrangement has it
+  { note = "F#6", bar = 18, beat = 4, sixteenth = 2 },  # outside the key
+  { note = "B6", bar = 18, beat = 4, sixteenth = 2 },  # the piano part can not show it, and only one arrangement has it
+  { note = "G2", bar = 18, beat = 4, sixteenth = 3 },  # struck in the piano part in this bar alone, and neither arrangement has it
+  { note = "G3", bar = 18, beat = 4, sixteenth = 3 },  # the piano part can not show it, and only one arrangement has it
+  { note = "C6", bar = 18, beat = 4, sixteenth = 3 },  # the piano part can not show it, and only one arrangement has it
+  { note = "G6", bar = 18, beat = 4, sixteenth = 3 },  # the piano part can not show it, and only one arrangement has it
+  { note = "C7", bar = 18, beat = 4, sixteenth = 3 },  # the piano part can not show it, and only one arrangement has it
+  { note = "D6", bar = 18, beat = 4, sixteenth = 4 },  # the piano part can not show it, and only one arrangement has it
+  { note = "D7", bar = 18, beat = 4, sixteenth = 4 },  # the piano part can not show it, and only one arrangement has it
+  { note = "A6", bar = 19, beat = 1, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "C7", bar = 19, beat = 1, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "B6", bar = 19, beat = 1, sixteenth = 2 },  # the piano part can not show it, and only one arrangement has it
+  { note = "F3", bar = 19, beat = 1, sixteenth = 3 },  # the piano part can not show it, and only one arrangement has it
+  { note = "F7", bar = 19, beat = 1, sixteenth = 3 },  # the piano part can not show it, and only one arrangement has it
+  { note = "C6", bar = 19, beat = 1, sixteenth = 4 },  # the piano part can not show it, and only one arrangement has it
+  { note = "C7", bar = 19, beat = 1, sixteenth = 4 },  # the piano part can not show it, and only one arrangement has it
+  { note = "B5", bar = 19, beat = 2, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "B6", bar = 19, beat = 2, sixteenth = 1 },  # the piano part sounds it 25 dB below its loudest key there
+  { note = "F7", bar = 19, beat = 2, sixteenth = 2 },  # the piano part can not show it, and only one arrangement has it
+  { note = "G6", bar = 19, beat = 2, sixteenth = 3 },  # the piano part can not show it, and only one arrangement has it
+  { note = "C7", bar = 19, beat = 2, sixteenth = 3 },  # the piano part can not show it, and only one arrangement has it
+  { note = "B5", bar = 19, beat = 2, sixteenth = 4 },  # the piano part can not show it, and only one arrangement has it
+  { note = "B6", bar = 19, beat = 2, sixteenth = 4 },  # the piano part can not show it, and only one arrangement has it
+  { note = "F5", bar = 19, beat = 3, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "C6", bar = 19, beat = 3, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "F6", bar = 19, beat = 3, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "C7", bar = 19, beat = 3, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "F7", bar = 19, beat = 3, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "C6", bar = 19, beat = 3, sixteenth = 2 },  # the piano part can not show it, and only one arrangement has it
+  { note = "C7", bar = 19, beat = 3, sixteenth = 2 },  # the piano part can not show it, and only one arrangement has it
+  { note = "B5", bar = 19, beat = 3, sixteenth = 3 },  # the piano part can not show it, and only one arrangement has it
+  { note = "B6", bar = 19, beat = 3, sixteenth = 3 },  # the piano part can not show it, and only one arrangement has it
+  { note = "F5", bar = 19, beat = 3, sixteenth = 4 },  # the piano part can not show it, and only one arrangement has it
+  { note = "F6", bar = 19, beat = 3, sixteenth = 4 },  # the piano part can not show it, and only one arrangement has it
+  { note = "F1", bar = 19, beat = 4, sixteenth = 1 },  # the instrumental's piano part shows no clear strike
+  { note = "F2", bar = 19, beat = 4, sixteenth = 1 },  # the instrumental's piano part shows no clear strike
+  { note = "A4", bar = 19, beat = 4, sixteenth = 2 },  # struck in the piano part in this bar alone, and neither arrangement has it
+  { note = "B6", bar = 19, beat = 4, sixteenth = 2 },  # the piano part can not show it, and only one arrangement has it
+  { note = "C6", bar = 19, beat = 4, sixteenth = 3 },  # the piano part can not show it, and only one arrangement has it
+  { note = "G6", bar = 19, beat = 4, sixteenth = 3 },  # the piano part can not show it, and only one arrangement has it
+  { note = "C7", bar = 19, beat = 4, sixteenth = 3 },  # the piano part can not show it, and only one arrangement has it
+  { note = "D6", bar = 19, beat = 4, sixteenth = 4 },  # the piano part can not show it, and only one arrangement has it
+  { note = "D7", bar = 19, beat = 4, sixteenth = 4 },  # the piano part can not show it, and only one arrangement has it
+  { note = "C#5", bar = 20, beat = 1, sixteenth = 1 },  # outside the key
+  { note = "A4", bar = 21, beat = 1, sixteenth = 1 },  # struck in the piano part in this bar alone, and neither arrangement has it
+  { note = "E5", bar = 21, beat = 1, sixteenth = 3 },  # the piano part can not show it, and only one arrangement has it
+  { note = "C5", bar = 21, beat = 1, sixteenth = 4 },  # on the record (only B4)
+  { note = "C6", bar = 21, beat = 1, sixteenth = 4 },  # the piano part can not show it, and only one arrangement has it
+  { note = "A3", bar = 21, beat = 2, sixteenth = 1 },  # not in the full chorus, A bar figure, and not a departure the piano part and both arrangements agree on
+  { note = "A3", bar = 21, beat = 2, sixteenth = 2 },  # struck in the piano part in this bar alone, and neither arrangement has it
+  { note = "E5", bar = 21, beat = 2, sixteenth = 2 },  # the piano part can not show it, and only one arrangement has it
+  { note = "A3", bar = 21, beat = 2, sixteenth = 3 },  # struck in the piano part in this bar alone, and neither arrangement has it
+  { note = "A3", bar = 21, beat = 2, sixteenth = 4 },  # struck in the piano part in this bar alone, and neither arrangement has it
+  { note = "E4", bar = 21, beat = 2, sixteenth = 4 },  # the piano part can not show it, and only one arrangement has it
+  { note = "A3", bar = 21, beat = 3, sixteenth = 1 },  # struck in the piano part in this bar alone, and neither arrangement has it
+  { note = "B4", bar = 21, beat = 3, sixteenth = 1 },  # struck in the piano part in this bar alone, and neither arrangement has it
+  { note = "A4", bar = 21, beat = 3, sixteenth = 2 },  # the piano part can not show it, and only one arrangement has it
+  { note = "A2", bar = 21, beat = 3, sixteenth = 3 },  # the key still rings from the 16th before, and it rises little
+  { note = "A3", bar = 21, beat = 3, sixteenth = 3 },  # struck in the piano part in this bar alone, and neither arrangement has it
+  { note = "E5", bar = 21, beat = 3, sixteenth = 4 },  # the piano part can not show it, and only one arrangement has it
+  { note = "A2", bar = 21, beat = 4, sixteenth = 1 },  # struck in the piano part in this bar alone, and neither arrangement has it
+  { note = "A3", bar = 21, beat = 4, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "D#4", bar = 21, beat = 4, sixteenth = 1 },  # outside the key
+  { note = "C6", bar = 21, beat = 4, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "A2", bar = 21, beat = 4, sixteenth = 2 },  # struck in the piano part in this bar alone, and neither arrangement has it
+  { note = "B6", bar = 21, beat = 4, sixteenth = 2 },  # the piano part can not show it, and only one arrangement has it
+  { note = "A3", bar = 21, beat = 4, sixteenth = 3 },  # struck in the piano part in this bar alone, and neither arrangement has it
+  { note = "E4", bar = 21, beat = 4, sixteenth = 3 },  # struck in the piano part in this bar alone, and neither arrangement has it
+  { note = "C6", bar = 21, beat = 4, sixteenth = 3 },  # the piano part can not show it, and only one arrangement has it
+  { note = "C7", bar = 21, beat = 4, sixteenth = 3 },  # the piano part can not show it, and only one arrangement has it
+  { note = "D7", bar = 21, beat = 4, sixteenth = 4 },  # the piano part can not show it, and only one arrangement has it
+  { note = "D5", bar = 22, beat = 1, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "D5", bar = 22, beat = 1, sixteenth = 3 },  # the piano part can not show it, and only one arrangement has it
+  { note = "C5", bar = 22, beat = 1, sixteenth = 4 },  # on the record (only B4)
+  { note = "D#4", bar = 22, beat = 2, sixteenth = 1 },  # outside the key
+  { note = "C6", bar = 22, beat = 2, sixteenth = 3 },  # the piano part can not show it, and only one arrangement has it
+  { note = "C7", bar = 22, beat = 2, sixteenth = 3 },  # the piano part can not show it, and only one arrangement has it
+  { note = "B4", bar = 22, beat = 3, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "D5", bar = 22, beat = 3, sixteenth = 1 },  # not in the full chorus, G bar figure, and not a departure the piano part and both arrangements agree on
+  { note = "C6", bar = 22, beat = 3, sixteenth = 2 },  # the piano part can not show it, and only one arrangement has it
+  { note = "C7", bar = 22, beat = 3, sixteenth = 2 },  # the piano part can not show it, and only one arrangement has it
+  { note = "B5", bar = 22, beat = 3, sixteenth = 3 },  # the piano part can not show it, and only one arrangement has it
+  { note = "B6", bar = 22, beat = 3, sixteenth = 3 },  # the piano part can not show it, and only one arrangement has it
+  { note = "G1", bar = 22, beat = 4, sixteenth = 1 },  # struck in the piano part in this bar alone, and neither arrangement has it
+  { note = "B4", bar = 22, beat = 4, sixteenth = 1 },  # struck in the piano part in this bar alone, and neither arrangement has it
+  { note = "C7", bar = 22, beat = 4, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "C6", bar = 22, beat = 4, sixteenth = 3 },  # the piano part can not show it, and only one arrangement has it
+  { note = "G6", bar = 22, beat = 4, sixteenth = 3 },  # the piano part can not show it, and only one arrangement has it
+  { note = "C7", bar = 22, beat = 4, sixteenth = 3 },  # the piano part can not show it, and only one arrangement has it
+  { note = "F1", bar = 23, beat = 1, sixteenth = 1 },  # the instrumental's piano part shows no clear strike
+  { note = "B6", bar = 23, beat = 1, sixteenth = 2 },  # the piano part can not show it, and only one arrangement has it
+  { note = "F5", bar = 23, beat = 1, sixteenth = 3 },  # the piano part can not show it, and only one arrangement has it
+  { note = "F7", bar = 23, beat = 1, sixteenth = 3 },  # the piano part can not show it, and only one arrangement has it
+  { note = "C5", bar = 23, beat = 1, sixteenth = 4 },  # on the record (only B4)
+  { note = "B5", bar = 23, beat = 2, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "B6", bar = 23, beat = 2, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "F5", bar = 23, beat = 2, sixteenth = 2 },  # the piano part can not show it, and only one arrangement has it
+  { note = "F7", bar = 23, beat = 2, sixteenth = 2 },  # the piano part can not show it, and only one arrangement has it
+  { note = "C7", bar = 23, beat = 2, sixteenth = 3 },  # the piano part can not show it, and only one arrangement has it
+  { note = "B5", bar = 23, beat = 2, sixteenth = 4 },  # the piano part can not show it, and only one arrangement has it
+  { note = "B4", bar = 23, beat = 3, sixteenth = 1 },  # struck in the piano part in this bar alone, and neither arrangement has it
+  { note = "C6", bar = 23, beat = 3, sixteenth = 2 },  # the piano part can not show it, and only one arrangement has it
+  { note = "B5", bar = 23, beat = 3, sixteenth = 3 },  # the piano part can not show it, and only one arrangement has it
+  { note = "B6", bar = 23, beat = 3, sixteenth = 3 },  # the piano part can not show it, and only one arrangement has it
+  { note = "F5", bar = 23, beat = 3, sixteenth = 4 },  # the piano part can not show it, and only one arrangement has it
+  { note = "F6", bar = 23, beat = 3, sixteenth = 4 },  # the piano part can not show it, and only one arrangement has it
+  { note = "D#4", bar = 23, beat = 4, sixteenth = 1 },  # outside the key
+  { note = "C6", bar = 23, beat = 4, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "C7", bar = 23, beat = 4, sixteenth = 1 },  # the piano part sounds it 25 dB below its loudest key there
+  { note = "B5", bar = 23, beat = 4, sixteenth = 2 },  # the piano part can not show it, and only one arrangement has it
+  { note = "B6", bar = 23, beat = 4, sixteenth = 2 },  # the piano part can not show it, and only one arrangement has it
+  { note = "F1", bar = 23, beat = 4, sixteenth = 3 },  # struck in the piano part in this bar alone, and neither arrangement has it
+  { note = "C6", bar = 23, beat = 4, sixteenth = 3 },  # the piano part can not show it, and only one arrangement has it
+  { note = "D6", bar = 23, beat = 4, sixteenth = 4 },  # the piano part can not show it, and only one arrangement has it
+  { note = "D7", bar = 23, beat = 4, sixteenth = 4 },  # the piano part can not show it, and only one arrangement has it
+  { note = "E4", bar = 24, beat = 1, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "A5", bar = 24, beat = 1, sixteenth = 2 },  # the piano part can not show it, and only one arrangement has it
+  { note = "A6", bar = 24, beat = 1, sixteenth = 2 },  # the piano part can not show it, and only one arrangement has it
+  { note = "E5", bar = 24, beat = 1, sixteenth = 3 },  # the piano part can not show it, and only one arrangement has it
+  { note = "E7", bar = 24, beat = 1, sixteenth = 3 },  # the piano part can not show it, and only one arrangement has it
+  { note = "A5", bar = 24, beat = 2, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "E5", bar = 24, beat = 2, sixteenth = 2 },  # the piano part can not show it, and only one arrangement has it
+  { note = "E7", bar = 24, beat = 2, sixteenth = 2 },  # the piano part can not show it, and only one arrangement has it
+  { note = "F#6", bar = 24, beat = 2, sixteenth = 3 },  # outside the key
+  { note = "F#7", bar = 24, beat = 2, sixteenth = 3 },  # outside the key
+  { note = "A5", bar = 24, beat = 2, sixteenth = 4 },  # the piano part can not show it, and only one arrangement has it
+  { note = "A6", bar = 24, beat = 2, sixteenth = 4 },  # the piano part sounds it 25 dB below its loudest key there
+  { note = "C7", bar = 24, beat = 2, sixteenth = 4 },  # the piano part can not show it, and only one arrangement has it
+  { note = "D5", bar = 24, beat = 3, sixteenth = 4 },  # struck in the piano part in this bar alone, and neither arrangement has it
+  { note = "B6", bar = 24, beat = 3, sixteenth = 4 },  # the piano part can not show it, and only one arrangement has it
+  { note = "B4", bar = 24, beat = 4, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "E5", bar = 24, beat = 4, sixteenth = 2 },  # the piano part can not show it, and only one arrangement has it
+  { note = "B5", bar = 24, beat = 4, sixteenth = 3 },  # the piano part can not show it, and only one arrangement has it
+  { note = "F#6", bar = 24, beat = 4, sixteenth = 3 },  # outside the key
+  { note = "B6", bar = 24, beat = 4, sixteenth = 3 },  # the piano part can not show it, and only one arrangement has it
+  { note = "F#7", bar = 24, beat = 4, sixteenth = 3 },  # outside the key
+  { note = "E4", bar = 24, beat = 4, sixteenth = 4 },  # struck in the piano part in this bar alone, and neither arrangement has it
+  { note = "B4", bar = 24, beat = 4, sixteenth = 4 },  # the piano part can not show it, and only one arrangement has it
+  { note = "C6", bar = 25, beat = 1, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "C7", bar = 25, beat = 1, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "E5", bar = 25, beat = 1, sixteenth = 3 },  # the piano part can not show it, and only one arrangement has it
+  { note = "C5", bar = 25, beat = 1, sixteenth = 4 },  # on the record (only B4)
+  { note = "E5", bar = 25, beat = 1, sixteenth = 4 },  # the piano part can not show it, and only one arrangement has it
+  { note = "C6", bar = 25, beat = 1, sixteenth = 4 },  # the piano part can not show it, and only one arrangement has it
+  { note = "C7", bar = 25, beat = 1, sixteenth = 4 },  # the piano part can not show it, and only one arrangement has it
+  { note = "C7", bar = 25, beat = 2, sixteenth = 3 },  # the piano part can not show it, and only one arrangement has it
+  { note = "B6", bar = 25, beat = 2, sixteenth = 4 },  # the piano part can not show it, and only one arrangement has it
+  { note = "B4", bar = 25, beat = 3, sixteenth = 1 },  # struck in the piano part in this bar alone, and neither arrangement has it
+  { note = "E5", bar = 25, beat = 3, sixteenth = 1 },  # not in the full chorus, A bar figure, and not a departure the piano part and both arrangements agree on
+  { note = "A4", bar = 25, beat = 3, sixteenth = 2 },  # struck in the piano part in this bar alone, and neither arrangement has it
+  { note = "A6", bar = 25, beat = 3, sixteenth = 2 },  # the piano part can not show it, and only one arrangement has it
+  { note = "C7", bar = 25, beat = 3, sixteenth = 2 },  # the piano part can not show it, and only one arrangement has it
+  { note = "E7", bar = 25, beat = 3, sixteenth = 2 },  # the piano part can not show it, and only one arrangement has it
+  { note = "B6", bar = 25, beat = 3, sixteenth = 3 },  # the piano part can not show it, and only one arrangement has it
+  { note = "B3", bar = 25, beat = 3, sixteenth = 4 },  # struck in the piano part in this bar alone, and neither arrangement has it
+  { note = "E5", bar = 25, beat = 3, sixteenth = 4 },  # the piano part can not show it, and only one arrangement has it
+  { note = "E6", bar = 25, beat = 3, sixteenth = 4 },  # the piano part can not show it, and only one arrangement has it
+  { note = "A3", bar = 25, beat = 4, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "D#4", bar = 25, beat = 4, sixteenth = 1 },  # outside the key
+  { note = "E4", bar = 25, beat = 4, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "C6", bar = 25, beat = 4, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "C7", bar = 25, beat = 4, sixteenth = 1 },  # the piano part sounds it 25 dB below its loudest key there
+  { note = "B5", bar = 25, beat = 4, sixteenth = 2 },  # the piano part can not show it, and only one arrangement has it
+  { note = "A6", bar = 25, beat = 4, sixteenth = 2 },  # the piano part sounds it 25 dB below its loudest key there
+  { note = "B6", bar = 25, beat = 4, sixteenth = 2 },  # the piano part can not show it, and only one arrangement has it
+  { note = "A3", bar = 25, beat = 4, sixteenth = 3 },  # the piano part can not show it, and only one arrangement has it
+  { note = "A6", bar = 25, beat = 4, sixteenth = 3 },  # the piano part can not show it, and only one arrangement has it
+  { note = "C7", bar = 25, beat = 4, sixteenth = 3 },  # the piano part can not show it, and only one arrangement has it
+  { note = "E7", bar = 25, beat = 4, sixteenth = 3 },  # struck in the piano part in this bar alone, and neither arrangement has it
+  { note = "D6", bar = 25, beat = 4, sixteenth = 4 },  # the piano part can not show it, and only one arrangement has it
+  { note = "D7", bar = 25, beat = 4, sixteenth = 4 },  # the piano part can not show it, and only one arrangement has it
+  { note = "G6", bar = 26, beat = 1, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "C5", bar = 26, beat = 1, sixteenth = 4 },  # on the record (only B4)
+  { note = "C5", bar = 26, beat = 2, sixteenth = 1 },  # struck in the piano part in this bar alone, and neither arrangement has it
+  { note = "D5", bar = 26, beat = 2, sixteenth = 2 },  # the piano part can not show it, and only one arrangement has it
+  { note = "C7", bar = 26, beat = 2, sixteenth = 3 },  # the piano part can not show it, and only one arrangement has it
+  { note = "B4", bar = 26, beat = 3, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "C7", bar = 26, beat = 3, sixteenth = 2 },  # the piano part can not show it, and only one arrangement has it
+  { note = "B3", bar = 26, beat = 3, sixteenth = 4 },  # struck in the piano part in this bar alone, and neither arrangement has it
+  { note = "F1", bar = 27, beat = 1, sixteenth = 1 },  # the instrumental's piano part shows no clear strike
+  { note = "D5", bar = 27, beat = 1, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "F#6", bar = 27, beat = 1, sixteenth = 2 },  # outside the key
+  { note = "F7", bar = 27, beat = 1, sixteenth = 3 },  # the piano part sounds it 25 dB below its loudest key there
+  { note = "C5", bar = 27, beat = 1, sixteenth = 4 },  # on the record (only B4)
+  { note = "G6", bar = 27, beat = 1, sixteenth = 4 },  # the piano part can not show it, and only one arrangement has it
+  { note = "B5", bar = 27, beat = 2, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "F7", bar = 27, beat = 2, sixteenth = 2 },  # the piano part can not show it, and only one arrangement has it
+  { note = "C7", bar = 27, beat = 2, sixteenth = 3 },  # the piano part can not show it, and only one arrangement has it
+  { note = "B4", bar = 27, beat = 3, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "C7", bar = 27, beat = 3, sixteenth = 2 },  # the piano part can not show it, and only one arrangement has it
+  { note = "F5", bar = 27, beat = 3, sixteenth = 4 },  # the piano part can not show it, and only one arrangement has it
+  { note = "F7", bar = 27, beat = 3, sixteenth = 4 },  # the piano part can not show it, and only one arrangement has it
+  { note = "A4", bar = 27, beat = 4, sixteenth = 3 },  # struck in the piano part in this bar alone, and neither arrangement has it
+  { note = "C6", bar = 27, beat = 4, sixteenth = 3 },  # the piano part can not show it, and only one arrangement has it
+  { note = "D7", bar = 27, beat = 4, sixteenth = 4 },  # the piano part can not show it, and only one arrangement has it
+  { note = "E5", bar = 28, beat = 1, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "E3", bar = 28, beat = 1, sixteenth = 3 },  # struck in the piano part in this bar alone, and neither arrangement has it
+  { note = "E5", bar = 28, beat = 1, sixteenth = 3 },  # the piano part can not show it, and only one arrangement has it
+  { note = "F#6", bar = 28, beat = 1, sixteenth = 4 },  # outside the key
+  { note = "A1", bar = 30, beat = 1, sixteenth = 1 },  # not in the verse, A bar figure, and not a departure the piano part and both arrangements agree on
+  { note = "A3", bar = 30, beat = 1, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "A2", bar = 30, beat = 1, sixteenth = 3 },  # struck in the piano part in this bar alone, and neither arrangement has it
+  { note = "B3", bar = 30, beat = 1, sixteenth = 3 },  # struck in the piano part in this bar alone, and neither arrangement has it
+  { note = "C4", bar = 30, beat = 1, sixteenth = 3 },  # struck in the piano part in this bar alone, and neither arrangement has it
+  { note = "A2", bar = 30, beat = 2, sixteenth = 1 },  # struck in the piano part in this bar alone, and neither arrangement has it
+  { note = "A3", bar = 30, beat = 2, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "A2", bar = 30, beat = 2, sixteenth = 3 },  # struck in the piano part in this bar alone, and neither arrangement has it
+  { note = "A2", bar = 30, beat = 3, sixteenth = 1 },  # not in the verse, A bar figure, and not a departure the piano part and both arrangements agree on
+  { note = "A2", bar = 30, beat = 3, sixteenth = 3 },  # not in the verse, A bar figure, and not a departure the piano part and both arrangements agree on
+  { note = "C4", bar = 30, beat = 3, sixteenth = 3 },  # the piano part can not show it, and only one arrangement has it
+  { note = "E4", bar = 30, beat = 3, sixteenth = 3 },  # the piano part can not show it, and only one arrangement has it
+  { note = "A3", bar = 30, beat = 3, sixteenth = 4 },  # struck in the piano part in this bar alone, and neither arrangement has it
+  { note = "A2", bar = 30, beat = 4, sixteenth = 1 },  # struck in the piano part in this bar alone, and neither arrangement has it
+  { note = "A3", bar = 30, beat = 4, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "A3", bar = 30, beat = 4, sixteenth = 3 },  # the piano part can not show it, and only one arrangement has it
+  { note = "C4", bar = 30, beat = 4, sixteenth = 3 },  # the piano part can not show it, and only one arrangement has it
+  { note = "G3", bar = 31, beat = 1, sixteenth = 1 },  # not in the verse, G bar figure, and not a departure the piano part and both arrangements agree on
+  { note = "G4", bar = 31, beat = 1, sixteenth = 1 },  # struck in the piano part in this bar alone, and neither arrangement has it
+  { note = "G2", bar = 31, beat = 1, sixteenth = 3 },  # the instrumental's piano part shows no clear strike
+  { note = "B3", bar = 31, beat = 1, sixteenth = 3 },  # the piano part can not show it, and only one arrangement has it
+  { note = "D4", bar = 31, beat = 1, sixteenth = 3 },  # the piano part can not show it, and only one arrangement has it
+  { note = "G1", bar = 31, beat = 2, sixteenth = 1 },  # struck in the piano part in this bar alone, and neither arrangement has it
+  { note = "G2", bar = 31, beat = 2, sixteenth = 1 },  # not in the verse, G bar figure, and not a departure the piano part and both arrangements agree on
+  { note = "G4", bar = 31, beat = 2, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "B4", bar = 31, beat = 2, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "B4", bar = 31, beat = 2, sixteenth = 3 },  # the piano part can not show it, and only one arrangement has it
+  { note = "G3", bar = 31, beat = 2, sixteenth = 4 },  # struck in the piano part in this bar alone, and neither arrangement has it
+  { note = "B3", bar = 31, beat = 2, sixteenth = 4 },  # the piano part can not show it, and only one arrangement has it
+  { note = "D4", bar = 31, beat = 2, sixteenth = 4 },  # the piano part can not show it, and only one arrangement has it
+  { note = "G4", bar = 31, beat = 2, sixteenth = 4 },  # the piano part can not show it, and only one arrangement has it
+  { note = "G3", bar = 31, beat = 3, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "G4", bar = 31, beat = 3, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "B4", bar = 31, beat = 3, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "B3", bar = 31, beat = 3, sixteenth = 3 },  # the piano part can not show it, and only one arrangement has it
+  { note = "G3", bar = 31, beat = 3, sixteenth = 4 },  # the piano part can not show it, and only one arrangement has it
+  { note = "G3", bar = 31, beat = 4, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "B3", bar = 31, beat = 4, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "D4", bar = 31, beat = 4, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "G4", bar = 31, beat = 4, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "A#3", bar = 31, beat = 4, sixteenth = 3 },  # outside the key
+  { note = "D4", bar = 31, beat = 4, sixteenth = 3 },  # struck in the piano part in this bar alone, and neither arrangement has it
+  { note = "F1", bar = 32, beat = 1, sixteenth = 1 },  # struck in the piano part in this bar alone, and neither arrangement has it
+  { note = "F4", bar = 32, beat = 1, sixteenth = 1 },  # struck in the piano part in this bar alone, and neither arrangement has it
+  { note = "F2", bar = 32, beat = 1, sixteenth = 3 },  # the piano part can not show it, and only one arrangement has it
+  { note = "A3", bar = 32, beat = 1, sixteenth = 3 },  # the piano part shows no strike here
+  { note = "A3", bar = 32, beat = 1, sixteenth = 4 },  # the piano part can not show it, and only one arrangement has it
+  { note = "F2", bar = 32, beat = 2, sixteenth = 1 },  # struck in the piano part in this bar alone, and neither arrangement has it
+  { note = "A4", bar = 32, beat = 2, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "A3", bar = 32, beat = 2, sixteenth = 2 },  # the piano part can not show it, and only one arrangement has it
+  { note = "F2", bar = 32, beat = 2, sixteenth = 3 },  # struck in the piano part in this bar alone, and neither arrangement has it
+  { note = "A3", bar = 32, beat = 2, sixteenth = 3 },  # the piano part can not show it, and only one arrangement has it
+  { note = "C4", bar = 32, beat = 2, sixteenth = 3 },  # the piano part can not show it, and only one arrangement has it
+  { note = "F2", bar = 32, beat = 2, sixteenth = 4 },  # struck in the piano part in this bar alone, and neither arrangement has it
+  { note = "A3", bar = 32, beat = 2, sixteenth = 4 },  # the piano part can not show it, and only one arrangement has it
+  { note = "F2", bar = 32, beat = 3, sixteenth = 1 },  # not in the verse, F bar figure, and not a departure the piano part and both arrangements agree on
+  { note = "F3", bar = 32, beat = 3, sixteenth = 1 },  # not in the verse, F bar figure, and not a departure the piano part and both arrangements agree on
+  { note = "A3", bar = 32, beat = 3, sixteenth = 3 },  # the piano part can not show it, and only one arrangement has it
+  { note = "C4", bar = 32, beat = 3, sixteenth = 3 },  # the piano part can not show it, and only one arrangement has it
+  { note = "F4", bar = 32, beat = 3, sixteenth = 4 },  # the piano part can not show it, and only one arrangement has it
+  { note = "F1", bar = 32, beat = 4, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "F3", bar = 32, beat = 4, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "A3", bar = 32, beat = 4, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "D4", bar = 32, beat = 4, sixteenth = 1 },  # struck in the piano part in this bar alone, and neither arrangement has it
+  { note = "F2", bar = 32, beat = 4, sixteenth = 2 },  # struck in the piano part in this bar alone, and neither arrangement has it
+  { note = "F3", bar = 32, beat = 4, sixteenth = 2 },  # struck in the piano part in this bar alone, and neither arrangement has it
+  { note = "A3", bar = 32, beat = 4, sixteenth = 2 },  # struck in the piano part in this bar alone, and neither arrangement has it
+  { note = "C4", bar = 32, beat = 4, sixteenth = 2 },  # struck in the piano part in this bar alone, and neither arrangement has it
+  { note = "F2", bar = 32, beat = 4, sixteenth = 4 },  # struck in the piano part in this bar alone, and neither arrangement has it
+  { note = "F3", bar = 32, beat = 4, sixteenth = 4 },  # the piano part can not show it, and only one arrangement has it
+  { note = "E3", bar = 33, beat = 1, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "G4", bar = 33, beat = 1, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "G3", bar = 33, beat = 1, sixteenth = 3 },  # not in the verse, E turnaround figure, and not a departure the piano part and both arrangements agree on
+  { note = "B4", bar = 33, beat = 1, sixteenth = 3 },  # the piano part can not show it, and only one arrangement has it
+  { note = "G4", bar = 33, beat = 2, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "B4", bar = 33, beat = 2, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "E2", bar = 33, beat = 2, sixteenth = 4 },  # struck in the piano part in this bar alone, and neither arrangement has it
+  { note = "E3", bar = 33, beat = 2, sixteenth = 4 },  # not in the verse, E turnaround figure, and not a departure the piano part and both arrangements agree on
+  { note = "G3", bar = 33, beat = 2, sixteenth = 4 },  # not in the verse, E turnaround figure, and not a departure the piano part and both arrangements agree on
+  { note = "G3", bar = 33, beat = 3, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "G4", bar = 33, beat = 3, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "G3", bar = 33, beat = 3, sixteenth = 3 },  # the piano part can not show it, and only one arrangement has it
+  { note = "D4", bar = 33, beat = 3, sixteenth = 3 },  # the piano part can not show it, and only one arrangement has it
+  { note = "A3", bar = 33, beat = 3, sixteenth = 4 },  # the piano part can not show it, and only one arrangement has it
+  { note = "C5", bar = 33, beat = 3, sixteenth = 4 },  # the piano part can not show it, and only one arrangement has it
+  { note = "G3", bar = 33, beat = 4, sixteenth = 1 },  # struck in the piano part in this bar alone, and neither arrangement has it
+  { note = "B3", bar = 33, beat = 4, sixteenth = 1 },  # struck in the piano part in this bar alone, and neither arrangement has it
+  { note = "G4", bar = 33, beat = 4, sixteenth = 2 },  # the piano part can not show it, and only one arrangement has it
+  { note = "B4", bar = 33, beat = 4, sixteenth = 2 },  # the piano part can not show it, and only one arrangement has it
+  { note = "A1", bar = 34, beat = 1, sixteenth = 1 },  # not in the verse, A bar with the early ending figure, and not a departure the piano part and both arrangements agree on
+  { note = "A3", bar = 34, beat = 1, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "B3", bar = 34, beat = 1, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "B4", bar = 34, beat = 1, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "A4", bar = 34, beat = 1, sixteenth = 3 },  # the piano part can not show it, and only one arrangement has it
+  { note = "A2", bar = 34, beat = 2, sixteenth = 1 },  # struck in the piano part in this bar alone, and neither arrangement has it
+  { note = "A3", bar = 34, beat = 2, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "B4", bar = 34, beat = 2, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "A2", bar = 34, beat = 2, sixteenth = 3 },  # unclear on the record, so the roll decides: bars 5-8 repeat bars 1-4
+  { note = "A3", bar = 34, beat = 2, sixteenth = 4 },  # the piano part can not show it, and only one arrangement has it
+  { note = "A2", bar = 34, beat = 3, sixteenth = 1 },  # the instrumental's piano part shows no clear strike
+  { note = "B4", bar = 34, beat = 3, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "A2", bar = 34, beat = 3, sixteenth = 3 },  # not in the verse, A bar with the early ending figure, and not a departure the piano part and both arrangements agree on
+  { note = "C4", bar = 34, beat = 3, sixteenth = 3 },  # struck in the piano part in this bar alone, and neither arrangement has it
+  { note = "E4", bar = 34, beat = 3, sixteenth = 3 },  # the piano part can not show it, and only one arrangement has it
+  { note = "A4", bar = 34, beat = 3, sixteenth = 3 },  # the piano part can not show it, and only one arrangement has it
+  { note = "F5", bar = 34, beat = 3, sixteenth = 4 },  # the piano part can not show it, and only one arrangement has it
+  { note = "A2", bar = 34, beat = 4, sixteenth = 2 },  # struck in the piano part in this bar alone, and neither arrangement has it
+  { note = "A3", bar = 34, beat = 4, sixteenth = 2 },  # the piano part can not show it, and only one arrangement has it
+  { note = "C4", bar = 34, beat = 4, sixteenth = 2 },  # struck in the piano part in this bar alone, and neither arrangement has it
+  { note = "G4", bar = 34, beat = 4, sixteenth = 4 },  # the piano part can not show it, and only one arrangement has it
+  { note = "B4", bar = 34, beat = 4, sixteenth = 4 },  # the piano part can not show it, and only one arrangement has it
+  { note = "G3", bar = 35, beat = 1, sixteenth = 2 },  # the piano part can not show it, and only one arrangement has it
+  { note = "B3", bar = 35, beat = 1, sixteenth = 2 },  # the piano part can not show it, and only one arrangement has it
+  { note = "G2", bar = 35, beat = 1, sixteenth = 3 },  # struck in the piano part in this bar alone, and neither arrangement has it
+  { note = "G2", bar = 35, beat = 2, sixteenth = 1 },  # not in the verse, G bar after it figure, and not a departure the piano part and both arrangements agree on
+  { note = "G3", bar = 35, beat = 2, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "B4", bar = 35, beat = 2, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "G3", bar = 35, beat = 2, sixteenth = 4 },  # struck in the piano part in this bar alone, and neither arrangement has it
+  { note = "B3", bar = 35, beat = 2, sixteenth = 4 },  # the piano part can not show it, and only one arrangement has it
+  { note = "D4", bar = 35, beat = 2, sixteenth = 4 },  # the piano part can not show it, and only one arrangement has it
+  { note = "G3", bar = 35, beat = 3, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "B4", bar = 35, beat = 3, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "D4", bar = 35, beat = 3, sixteenth = 2 },  # struck in the piano part in this bar alone, and neither arrangement has it
+  { note = "B3", bar = 35, beat = 3, sixteenth = 3 },  # the piano part can not show it, and only one arrangement has it
+  { note = "D4", bar = 35, beat = 3, sixteenth = 3 },  # the piano part can not show it, and only one arrangement has it
+  { note = "G4", bar = 35, beat = 3, sixteenth = 3 },  # struck in the piano part in this bar alone, and neither arrangement has it
+  { note = "B3", bar = 35, beat = 3, sixteenth = 4 },  # the piano part can not show it, and only one arrangement has it
+  { note = "G3", bar = 35, beat = 4, sixteenth = 1 },  # the piano part sounds it 25 dB below its loudest key there
+  { note = "A3", bar = 35, beat = 4, sixteenth = 1 },  # struck in the piano part in this bar alone, and neither arrangement has it
+  { note = "D#4", bar = 35, beat = 4, sixteenth = 1 },  # outside the key
+  { note = "F4", bar = 35, beat = 4, sixteenth = 1 },  # the key still rings from the 16th before, and it rises little
+  { note = "G4", bar = 35, beat = 4, sixteenth = 1 },  # struck in the piano part in this bar alone, and neither arrangement has it
+  { note = "G2", bar = 35, beat = 4, sixteenth = 2 },  # struck in the piano part in this bar alone, and neither arrangement has it
+  { note = "C4", bar = 35, beat = 4, sixteenth = 2 },  # struck in the piano part in this bar alone, and neither arrangement has it
+  { note = "F2", bar = 35, beat = 4, sixteenth = 4 },  # struck in the piano part in this bar alone, and neither arrangement has it
+  { note = "C3", bar = 35, beat = 4, sixteenth = 4 },  # the piano part can not show it, and only one arrangement has it
+  { note = "F4", bar = 36, beat = 1, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "F2", bar = 36, beat = 1, sixteenth = 3 },  # struck in the piano part in this bar alone, and neither arrangement has it
+  { note = "C4", bar = 36, beat = 1, sixteenth = 3 },  # struck in the piano part in this bar alone, and neither arrangement has it
+  { note = "A3", bar = 36, beat = 1, sixteenth = 4 },  # the piano part can not show it, and only one arrangement has it
+  { note = "F4", bar = 36, beat = 1, sixteenth = 4 },  # the piano part can not show it, and only one arrangement has it
+  { note = "A4", bar = 36, beat = 2, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "C5", bar = 36, beat = 2, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "F2", bar = 36, beat = 2, sixteenth = 3 },  # struck in the piano part in this bar alone, and neither arrangement has it
+  { note = "A3", bar = 36, beat = 2, sixteenth = 3 },  # struck in the piano part in this bar alone, and neither arrangement has it
+  { note = "F2", bar = 36, beat = 2, sixteenth = 4 },  # struck in the piano part in this bar alone, and neither arrangement has it
+  { note = "F3", bar = 36, beat = 2, sixteenth = 4 },  # struck in the piano part in this bar alone, and neither arrangement has it
+  { note = "A3", bar = 36, beat = 2, sixteenth = 4 },  # struck in the piano part in this bar alone, and neither arrangement has it
+  { note = "C4", bar = 36, beat = 2, sixteenth = 4 },  # the piano part can not show it, and only one arrangement has it
+  { note = "F2", bar = 36, beat = 3, sixteenth = 2 },  # the piano part can not show it, and only one arrangement has it
+  { note = "F3", bar = 36, beat = 3, sixteenth = 2 },  # the piano part can not show it, and only one arrangement has it
+  { note = "A3", bar = 36, beat = 3, sixteenth = 3 },  # the piano part shows no strike here
+  { note = "C4", bar = 36, beat = 3, sixteenth = 3 },  # struck in the piano part in this bar alone, and neither arrangement has it
+  { note = "D5", bar = 36, beat = 3, sixteenth = 4 },  # the piano part can not show it, and only one arrangement has it
+  { note = "A3", bar = 36, beat = 4, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "F1", bar = 36, beat = 4, sixteenth = 4 },  # struck in the piano part in this bar alone, and neither arrangement has it
+  { note = "F2", bar = 36, beat = 4, sixteenth = 4 },  # struck in the piano part in this bar alone, and neither arrangement has it
+  { note = "F3", bar = 36, beat = 4, sixteenth = 4 },  # not in the verse, F bar before the run figure, and not a departure the piano part and both arrangements agree on
+  { note = "A3", bar = 36, beat = 4, sixteenth = 4 },  # struck in the piano part in this bar alone, and neither arrangement has it
+  { note = "E1", bar = 37, beat = 1, sixteenth = 1 },  # struck in the piano part in this bar alone, and neither arrangement has it
+  { note = "G3", bar = 37, beat = 1, sixteenth = 3 },  # not in the verse, E bar with the run down figure, and not a departure the piano part and both arrangements agree on
+  { note = "B3", bar = 37, beat = 1, sixteenth = 3 },  # the piano part can not show it, and only one arrangement has it
+  { note = "G4", bar = 37, beat = 1, sixteenth = 3 },  # the piano part can not show it, and only one arrangement has it
+  { note = "D5", bar = 37, beat = 1, sixteenth = 3 },  # the piano part can not show it, and only one arrangement has it
+  { note = "B3", bar = 37, beat = 2, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "B4", bar = 37, beat = 2, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "B3", bar = 37, beat = 2, sixteenth = 3 },  # the piano part can not show it, and only one arrangement has it
+  { note = "G4", bar = 37, beat = 2, sixteenth = 3 },  # the piano part can not show it, and only one arrangement has it
+  { note = "B4", bar = 37, beat = 2, sixteenth = 3 },  # the piano part can not show it, and only one arrangement has it
+  { note = "G4", bar = 37, beat = 3, sixteenth = 1 },  # not in the verse, E bar with the run down figure, and not a departure the piano part and both arrangements agree on
+  { note = "B4", bar = 37, beat = 3, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "B3", bar = 37, beat = 3, sixteenth = 3 },  # the piano part can not show it, and only one arrangement has it
+  { note = "E3", bar = 37, beat = 3, sixteenth = 4 },  # struck in the piano part in this bar alone, and neither arrangement has it
+  { note = "C6", bar = 37, beat = 4, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "C7", bar = 37, beat = 4, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "E3", bar = 37, beat = 4, sixteenth = 4 },  # struck in the piano part in this bar alone, and neither arrangement has it
+  { note = "A4", bar = 38, beat = 1, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "B3", bar = 38, beat = 1, sixteenth = 2 },  # the piano part sounds it 25 dB below its loudest key there
+  { note = "A3", bar = 38, beat = 1, sixteenth = 3 },  # the piano part can not show it, and only one arrangement has it
+  { note = "C6", bar = 38, beat = 1, sixteenth = 4 },  # the piano part can not show it, and only one arrangement has it
+  { note = "A3", bar = 38, beat = 2, sixteenth = 2 },  # struck in the piano part in this bar alone, and neither arrangement has it
+  { note = "C7", bar = 38, beat = 2, sixteenth = 3 },  # the piano part can not show it, and only one arrangement has it
+  { note = "G6", bar = 38, beat = 3, sixteenth = 2 },  # the piano part can not show it, and only one arrangement has it
+  { note = "E4", bar = 38, beat = 3, sixteenth = 3 },  # struck in the piano part in this bar alone, and neither arrangement has it
+  { note = "B4", bar = 38, beat = 3, sixteenth = 4 },  # struck in the piano part in this bar alone, and neither arrangement has it
+  { note = "E5", bar = 38, beat = 3, sixteenth = 4 },  # the piano part can not show it, and only one arrangement has it
+  { note = "A4", bar = 38, beat = 4, sixteenth = 1 },  # not in the chorus, A bar figure, and not a departure the piano part and both arrangements agree on
+  { note = "C6", bar = 38, beat = 4, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "C7", bar = 38, beat = 4, sixteenth = 1 },  # the piano part sounds it 25 dB below its loudest key there
+  { note = "E7", bar = 38, beat = 4, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "B6", bar = 38, beat = 4, sixteenth = 2 },  # the piano part can not show it, and only one arrangement has it
+  { note = "E4", bar = 38, beat = 4, sixteenth = 3 },  # the key still rings from the 16th before, and it rises little
+  { note = "E7", bar = 38, beat = 4, sixteenth = 3 },  # struck in the piano part in this bar alone, and neither arrangement has it
+  { note = "D6", bar = 38, beat = 4, sixteenth = 4 },  # the piano part can not show it, and only one arrangement has it
+  { note = "G4", bar = 39, beat = 1, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "B3", bar = 39, beat = 1, sixteenth = 2 },  # struck in the piano part in this bar alone, and neither arrangement has it
+  { note = "B6", bar = 39, beat = 1, sixteenth = 2 },  # the piano part can not show it, and only one arrangement has it
+  { note = "D5", bar = 39, beat = 1, sixteenth = 3 },  # the piano part can not show it, and only one arrangement has it
+  { note = "C6", bar = 39, beat = 1, sixteenth = 4 },  # the piano part can not show it, and only one arrangement has it
+  { note = "G6", bar = 39, beat = 1, sixteenth = 4 },  # the piano part can not show it, and only one arrangement has it
+  { note = "C7", bar = 39, beat = 1, sixteenth = 4 },  # the piano part can not show it, and only one arrangement has it
+  { note = "B4", bar = 39, beat = 2, sixteenth = 2 },  # struck in the piano part in this bar alone, and neither arrangement has it
+  { note = "D5", bar = 39, beat = 2, sixteenth = 2 },  # the piano part can not show it, and only one arrangement has it
+  { note = "C6", bar = 39, beat = 2, sixteenth = 3 },  # the piano part can not show it, and only one arrangement has it
+  { note = "G6", bar = 39, beat = 2, sixteenth = 3 },  # the piano part can not show it, and only one arrangement has it
+  { note = "C7", bar = 39, beat = 2, sixteenth = 3 },  # the piano part can not show it, and only one arrangement has it
+  { note = "B5", bar = 39, beat = 2, sixteenth = 4 },  # the piano part can not show it, and only one arrangement has it
+  { note = "B6", bar = 39, beat = 2, sixteenth = 4 },  # the piano part can not show it, and only one arrangement has it
+  { note = "G2", bar = 39, beat = 3, sixteenth = 1 },  # struck in the piano part in this bar alone, and neither arrangement has it
+  { note = "C6", bar = 39, beat = 3, sixteenth = 2 },  # the piano part can not show it, and only one arrangement has it
+  { note = "G6", bar = 39, beat = 3, sixteenth = 2 },  # the piano part can not show it, and only one arrangement has it
+  { note = "C7", bar = 39, beat = 3, sixteenth = 2 },  # the piano part can not show it, and only one arrangement has it
+  { note = "B5", bar = 39, beat = 3, sixteenth = 3 },  # the piano part can not show it, and only one arrangement has it
+  { note = "B6", bar = 39, beat = 3, sixteenth = 3 },  # the piano part can not show it, and only one arrangement has it
+  { note = "D5", bar = 39, beat = 3, sixteenth = 4 },  # the piano part can not show it, and only one arrangement has it
+  { note = "G2", bar = 39, beat = 4, sixteenth = 1 },  # the instrumental's piano part shows no clear strike
+  { note = "G3", bar = 39, beat = 4, sixteenth = 1 },  # struck in the piano part in this bar alone, and neither arrangement has it
+  { note = "G4", bar = 39, beat = 4, sixteenth = 1 },  # struck in the piano part in this bar alone, and neither arrangement has it
+  { note = "C7", bar = 39, beat = 4, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "G4", bar = 39, beat = 4, sixteenth = 2 },  # struck in the piano part in this bar alone, and neither arrangement has it
+  { note = "B6", bar = 39, beat = 4, sixteenth = 2 },  # the piano part can not show it, and only one arrangement has it
+  { note = "G2", bar = 39, beat = 4, sixteenth = 3 },  # struck in the piano part in this bar alone, and neither arrangement has it
+  { note = "G3", bar = 39, beat = 4, sixteenth = 3 },  # the piano part can not show it, and only one arrangement has it
+  { note = "G4", bar = 39, beat = 4, sixteenth = 3 },  # struck in the piano part in this bar alone, and neither arrangement has it
+  { note = "G6", bar = 39, beat = 4, sixteenth = 3 },  # the piano part can not show it, and only one arrangement has it
+  { note = "C7", bar = 39, beat = 4, sixteenth = 3 },  # the piano part can not show it, and only one arrangement has it
+  { note = "D6", bar = 39, beat = 4, sixteenth = 4 },  # the piano part can not show it, and only one arrangement has it
+  { note = "D7", bar = 39, beat = 4, sixteenth = 4 },  # the piano part can not show it, and only one arrangement has it
+  { note = "C3", bar = 40, beat = 1, sixteenth = 1 },  # not in the chorus, F bar figure, and not a departure the piano part and both arrangements agree on
+  { note = "D5", bar = 40, beat = 1, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "D6", bar = 40, beat = 1, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "B5", bar = 40, beat = 1, sixteenth = 2 },  # the piano part can not show it, and only one arrangement has it
+  { note = "B6", bar = 40, beat = 1, sixteenth = 2 },  # the piano part can not show it, and only one arrangement has it
+  { note = "F5", bar = 40, beat = 1, sixteenth = 3 },  # the piano part can not show it, and only one arrangement has it
+  { note = "F6", bar = 40, beat = 1, sixteenth = 3 },  # the piano part can not show it, and only one arrangement has it
+  { note = "C6", bar = 40, beat = 1, sixteenth = 4 },  # the piano part can not show it, and only one arrangement has it
+  { note = "B5", bar = 40, beat = 2, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "B6", bar = 40, beat = 2, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "F5", bar = 40, beat = 2, sixteenth = 2 },  # the piano part can not show it, and only one arrangement has it
+  { note = "F6", bar = 40, beat = 2, sixteenth = 2 },  # the piano part can not show it, and only one arrangement has it
+  { note = "F7", bar = 40, beat = 2, sixteenth = 2 },  # the piano part can not show it, and only one arrangement has it
+  { note = "C6", bar = 40, beat = 2, sixteenth = 3 },  # the piano part can not show it, and only one arrangement has it
+  { note = "G6", bar = 40, beat = 2, sixteenth = 3 },  # the piano part can not show it, and only one arrangement has it
+  { note = "C7", bar = 40, beat = 2, sixteenth = 3 },  # the piano part can not show it, and only one arrangement has it
+  { note = "F5", bar = 40, beat = 3, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "F6", bar = 40, beat = 3, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "C6", bar = 40, beat = 3, sixteenth = 2 },  # the piano part can not show it, and only one arrangement has it
+  { note = "C7", bar = 40, beat = 3, sixteenth = 2 },  # the piano part can not show it, and only one arrangement has it
+  { note = "F#6", bar = 40, beat = 3, sixteenth = 3 },  # outside the key
+  { note = "F7", bar = 40, beat = 3, sixteenth = 4 },  # the piano part sounds it 25 dB below its loudest key there
+  { note = "F1", bar = 40, beat = 4, sixteenth = 1 },  # the instrumental's piano part shows no clear strike
+  { note = "F2", bar = 40, beat = 4, sixteenth = 1 },  # the instrumental's piano part shows no clear strike
+  { note = "G6", bar = 40, beat = 4, sixteenth = 3 },  # the piano part can not show it, and only one arrangement has it
+  { note = "C7", bar = 40, beat = 4, sixteenth = 3 },  # the piano part can not show it, and only one arrangement has it
+  { note = "D7", bar = 40, beat = 4, sixteenth = 4 },  # the piano part can not show it, and only one arrangement has it
+  { note = "A1", bar = 42, beat = 1, sixteenth = 1 },  # not in the chorus, A bar figure, and not a departure the piano part and both arrangements agree on
+  { note = "A4", bar = 42, beat = 1, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "A3", bar = 42, beat = 1, sixteenth = 2 },  # struck in the piano part in this bar alone, and neither arrangement has it
+  { note = "E5", bar = 42, beat = 1, sixteenth = 3 },  # the piano part can not show it, and only one arrangement has it
+  { note = "A3", bar = 42, beat = 2, sixteenth = 2 },  # struck in the piano part in this bar alone, and neither arrangement has it
+  { note = "E4", bar = 42, beat = 2, sixteenth = 3 },  # struck in the piano part in this bar alone, and neither arrangement has it
+  { note = "C7", bar = 42, beat = 2, sixteenth = 3 },  # the piano part can not show it, and only one arrangement has it
+  { note = "A4", bar = 42, beat = 2, sixteenth = 4 },  # struck in the piano part in this bar alone, and neither arrangement has it
+  { note = "B4", bar = 42, beat = 3, sixteenth = 1 },  # struck in the piano part in this bar alone, and neither arrangement has it
+  { note = "E5", bar = 42, beat = 3, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "C6", bar = 42, beat = 3, sixteenth = 2 },  # the piano part can not show it, and only one arrangement has it
+  { note = "G6", bar = 42, beat = 3, sixteenth = 2 },  # the piano part can not show it, and only one arrangement has it
+  { note = "E4", bar = 42, beat = 3, sixteenth = 3 },  # the piano part can not show it, and only one arrangement has it
+  { note = "B5", bar = 42, beat = 3, sixteenth = 3 },  # the piano part can not show it, and only one arrangement has it
+  { note = "B6", bar = 42, beat = 3, sixteenth = 3 },  # the piano part sounds it 25 dB below its loudest key there
+  { note = "E5", bar = 42, beat = 3, sixteenth = 4 },  # the piano part can not show it, and only one arrangement has it
+  { note = "A2", bar = 42, beat = 4, sixteenth = 1 },  # struck in the piano part in this bar alone, and neither arrangement has it
+  { note = "D#4", bar = 42, beat = 4, sixteenth = 1 },  # outside the key
+  { note = "C7", bar = 42, beat = 4, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "B5", bar = 42, beat = 4, sixteenth = 2 },  # the piano part can not show it, and only one arrangement has it
+  { note = "E6", bar = 42, beat = 4, sixteenth = 2 },  # the piano part can not show it, and only one arrangement has it
+  { note = "B6", bar = 42, beat = 4, sixteenth = 2 },  # the piano part can not show it, and only one arrangement has it
+  { note = "A3", bar = 42, beat = 4, sixteenth = 3 },  # the piano part can not show it, and only one arrangement has it
+  { note = "E4", bar = 42, beat = 4, sixteenth = 3 },  # not in the chorus, A bar figure, and not a departure the piano part and both arrangements agree on
+  { note = "A6", bar = 42, beat = 4, sixteenth = 3 },  # the piano part can not show it, and only one arrangement has it
+  { note = "C7", bar = 42, beat = 4, sixteenth = 3 },  # the piano part can not show it, and only one arrangement has it
+  { note = "E7", bar = 42, beat = 4, sixteenth = 3 },  # the piano part can not show it, and only one arrangement has it
+  { note = "D6", bar = 42, beat = 4, sixteenth = 4 },  # the piano part can not show it, and only one arrangement has it
+  { note = "G4", bar = 43, beat = 1, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "C7", bar = 43, beat = 1, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "B5", bar = 43, beat = 1, sixteenth = 2 },  # the piano part can not show it, and only one arrangement has it
+  { note = "B6", bar = 43, beat = 1, sixteenth = 2 },  # the piano part can not show it, and only one arrangement has it
+  { note = "D4", bar = 43, beat = 1, sixteenth = 3 },  # the instrumental's piano part shows no clear strike
+  { note = "G6", bar = 43, beat = 1, sixteenth = 4 },  # the piano part can not show it, and only one arrangement has it
+  { note = "C7", bar = 43, beat = 1, sixteenth = 4 },  # the piano part can not show it, and only one arrangement has it
+  { note = "C6", bar = 43, beat = 2, sixteenth = 3 },  # the piano part can not show it, and only one arrangement has it
+  { note = "G6", bar = 43, beat = 2, sixteenth = 3 },  # the piano part can not show it, and only one arrangement has it
+  { note = "G6", bar = 43, beat = 3, sixteenth = 2 },  # the piano part can not show it, and only one arrangement has it
+  { note = "F#6", bar = 43, beat = 3, sixteenth = 3 },  # outside the key
+  { note = "B6", bar = 43, beat = 3, sixteenth = 3 },  # the piano part can not show it, and only one arrangement has it
+  { note = "G2", bar = 43, beat = 4, sixteenth = 1 },  # the instrumental's piano part shows no clear strike
+  { note = "G3", bar = 43, beat = 4, sixteenth = 1 },  # not in the chorus, G bar figure, and not a departure the piano part and both arrangements agree on
+  { note = "C6", bar = 43, beat = 4, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "C7", bar = 43, beat = 4, sixteenth = 1 },  # the piano part sounds it 25 dB below its loudest key there
+  { note = "B5", bar = 43, beat = 4, sixteenth = 2 },  # the piano part can not show it, and only one arrangement has it
+  { note = "F#6", bar = 43, beat = 4, sixteenth = 2 },  # outside the key
+  { note = "B6", bar = 43, beat = 4, sixteenth = 2 },  # the piano part can not show it, and only one arrangement has it
+  { note = "G2", bar = 43, beat = 4, sixteenth = 3 },  # struck in the piano part in this bar alone, and neither arrangement has it
+  { note = "G4", bar = 43, beat = 4, sixteenth = 3 },  # struck in the piano part in this bar alone, and neither arrangement has it
+  { note = "C6", bar = 43, beat = 4, sixteenth = 3 },  # the piano part can not show it, and only one arrangement has it
+  { note = "G6", bar = 43, beat = 4, sixteenth = 3 },  # the piano part can not show it, and only one arrangement has it
+  { note = "D6", bar = 43, beat = 4, sixteenth = 4 },  # the piano part can not show it, and only one arrangement has it
+  { note = "F1", bar = 44, beat = 1, sixteenth = 1 },  # not in the chorus, F bar figure, and not a departure the piano part and both arrangements agree on
+  { note = "C6", bar = 44, beat = 1, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "B5", bar = 44, beat = 1, sixteenth = 2 },  # the piano part can not show it, and only one arrangement has it
+  { note = "B6", bar = 44, beat = 1, sixteenth = 2 },  # the piano part can not show it, and only one arrangement has it
+  { note = "F6", bar = 44, beat = 1, sixteenth = 3 },  # the piano part can not show it, and only one arrangement has it
+  { note = "F7", bar = 44, beat = 1, sixteenth = 3 },  # the piano part can not show it, and only one arrangement has it
+  { note = "C6", bar = 44, beat = 1, sixteenth = 4 },  # the piano part can not show it, and only one arrangement has it
+  { note = "C7", bar = 44, beat = 1, sixteenth = 4 },  # the piano part can not show it, and only one arrangement has it
+  { note = "B5", bar = 44, beat = 2, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "B6", bar = 44, beat = 2, sixteenth = 1 },  # the piano part sounds it 25 dB below its loudest key there
+  { note = "B4", bar = 44, beat = 2, sixteenth = 2 },  # struck in the piano part in this bar alone, and neither arrangement has it
+  { note = "F5", bar = 44, beat = 2, sixteenth = 2 },  # the piano part can not show it, and only one arrangement has it
+  { note = "F7", bar = 44, beat = 2, sixteenth = 2 },  # the piano part can not show it, and only one arrangement has it
+  { note = "C6", bar = 44, beat = 2, sixteenth = 3 },  # the piano part can not show it, and only one arrangement has it
+  { note = "G6", bar = 44, beat = 2, sixteenth = 3 },  # the piano part can not show it, and only one arrangement has it
+  { note = "C7", bar = 44, beat = 2, sixteenth = 3 },  # the piano part can not show it, and only one arrangement has it
+  { note = "B5", bar = 44, beat = 2, sixteenth = 4 },  # the piano part can not show it, and only one arrangement has it
+  { note = "B6", bar = 44, beat = 2, sixteenth = 4 },  # the piano part can not show it, and only one arrangement has it
+  { note = "F7", bar = 44, beat = 3, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "G6", bar = 44, beat = 3, sixteenth = 2 },  # the piano part can not show it, and only one arrangement has it
+  { note = "B5", bar = 44, beat = 3, sixteenth = 3 },  # the piano part can not show it, and only one arrangement has it
+  { note = "B6", bar = 44, beat = 3, sixteenth = 3 },  # the piano part can not show it, and only one arrangement has it
+  { note = "A4", bar = 44, beat = 3, sixteenth = 4 },  # struck in the piano part in this bar alone, and neither arrangement has it
+  { note = "F1", bar = 44, beat = 4, sixteenth = 1 },  # the instrumental's piano part shows no clear strike
+  { note = "F2", bar = 44, beat = 4, sixteenth = 1 },  # the instrumental's piano part shows no clear strike
+  { note = "B6", bar = 44, beat = 4, sixteenth = 2 },  # the piano part can not show it, and only one arrangement has it
+  { note = "G6", bar = 44, beat = 4, sixteenth = 3 },  # the piano part can not show it, and only one arrangement has it
+  { note = "C7", bar = 44, beat = 4, sixteenth = 3 },  # the piano part can not show it, and only one arrangement has it
+  { note = "D6", bar = 44, beat = 4, sixteenth = 4 },  # the piano part can not show it, and only one arrangement has it
+  { note = "D7", bar = 44, beat = 4, sixteenth = 4 },  # the piano part can not show it, and only one arrangement has it
+  { note = "C5", bar = 45, beat = 1, sixteenth = 1 },  # struck in the piano part in this bar alone, and neither arrangement has it
+  { note = "A2", bar = 46, beat = 1, sixteenth = 2 },  # struck in the piano part in this bar alone, and neither arrangement has it
+  { note = "A3", bar = 46, beat = 1, sixteenth = 2 },  # struck in the piano part in this bar alone, and neither arrangement has it
+  { note = "C5", bar = 46, beat = 1, sixteenth = 4 },  # on the record (only B4)
+  { note = "C6", bar = 46, beat = 1, sixteenth = 4 },  # the piano part can not show it, and only one arrangement has it
+  { note = "C5", bar = 46, beat = 2, sixteenth = 2 },  # struck in the piano part in this bar alone, and neither arrangement has it
+  { note = "B4", bar = 46, beat = 2, sixteenth = 3 },  # struck in the piano part in this bar alone, and neither arrangement has it
+  { note = "A2", bar = 46, beat = 2, sixteenth = 4 },  # struck in the piano part in this bar alone, and neither arrangement has it
+  { note = "A4", bar = 46, beat = 3, sixteenth = 2 },  # not in the full chorus, A bar figure, and not a departure the piano part and both arrangements agree on
+  { note = "A2", bar = 46, beat = 3, sixteenth = 3 },  # the key still rings from the 16th before, and it rises little
+  { note = "A3", bar = 46, beat = 3, sixteenth = 3 },  # the piano part can not show it, and only one arrangement has it
+  { note = "E5", bar = 46, beat = 3, sixteenth = 4 },  # the piano part can not show it, and only one arrangement has it
+  { note = "C6", bar = 46, beat = 4, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "A3", bar = 46, beat = 4, sixteenth = 3 },  # the piano part can not show it, and only one arrangement has it
+  { note = "D5", bar = 47, beat = 1, sixteenth = 3 },  # the piano part can not show it, and only one arrangement has it
+  { note = "C5", bar = 47, beat = 1, sixteenth = 4 },  # on the record (only B4)
+  { note = "D5", bar = 47, beat = 2, sixteenth = 2 },  # the piano part can not show it, and only one arrangement has it
+  { note = "D4", bar = 47, beat = 2, sixteenth = 4 },  # the piano part can not show it, and only one arrangement has it
+  { note = "B4", bar = 47, beat = 3, sixteenth = 1 },  # struck in the piano part in this bar alone, and neither arrangement has it
+  { note = "G4", bar = 47, beat = 3, sixteenth = 2 },  # struck in the piano part in this bar alone, and neither arrangement has it
+  { note = "G4", bar = 47, beat = 3, sixteenth = 3 },  # the piano part can not show it, and only one arrangement has it
+  { note = "G1", bar = 47, beat = 4, sixteenth = 1 },  # struck in the piano part in this bar alone, and neither arrangement has it
+  { note = "C6", bar = 47, beat = 4, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "C7", bar = 47, beat = 4, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "G4", bar = 47, beat = 4, sixteenth = 2 },  # the piano part can not show it, and only one arrangement has it
+  { note = "B6", bar = 47, beat = 4, sixteenth = 2 },  # the piano part can not show it, and only one arrangement has it
+  { note = "C6", bar = 47, beat = 4, sixteenth = 3 },  # the piano part can not show it, and only one arrangement has it
+  { note = "C7", bar = 47, beat = 4, sixteenth = 3 },  # the piano part can not show it, and only one arrangement has it
+  { note = "D6", bar = 47, beat = 4, sixteenth = 4 },  # the piano part can not show it, and only one arrangement has it
+  { note = "D7", bar = 47, beat = 4, sixteenth = 4 },  # the piano part can not show it, and only one arrangement has it
+  { note = "F1", bar = 48, beat = 1, sixteenth = 1 },  # the instrumental's piano part shows no clear strike
+  { note = "C6", bar = 48, beat = 1, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "C7", bar = 48, beat = 1, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "F4", bar = 48, beat = 1, sixteenth = 2 },  # struck in the piano part in this bar alone, and neither arrangement has it
+  { note = "F6", bar = 48, beat = 1, sixteenth = 2 },  # the piano part can not show it, and only one arrangement has it
+  { note = "F5", bar = 48, beat = 1, sixteenth = 3 },  # the piano part can not show it, and only one arrangement has it
+  { note = "F6", bar = 48, beat = 1, sixteenth = 3 },  # the piano part can not show it, and only one arrangement has it
+  { note = "A6", bar = 48, beat = 1, sixteenth = 3 },  # the piano part can not show it, and only one arrangement has it
+  { note = "C7", bar = 48, beat = 1, sixteenth = 3 },  # the piano part can not show it, and only one arrangement has it
+  { note = "F7", bar = 48, beat = 1, sixteenth = 3 },  # the piano part can not show it, and only one arrangement has it
+  { note = "C5", bar = 48, beat = 1, sixteenth = 4 },  # on the record (only B4)
+  { note = "C6", bar = 48, beat = 1, sixteenth = 4 },  # the piano part can not show it, and only one arrangement has it
+  { note = "G6", bar = 48, beat = 1, sixteenth = 4 },  # the piano part can not show it, and only one arrangement has it
+  { note = "C7", bar = 48, beat = 1, sixteenth = 4 },  # the piano part can not show it, and only one arrangement has it
+  { note = "A5", bar = 48, beat = 2, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "B5", bar = 48, beat = 2, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "A6", bar = 48, beat = 2, sixteenth = 1 },  # the piano part sounds it 25 dB below its loudest key there
+  { note = "F3", bar = 48, beat = 2, sixteenth = 2 },  # struck in the piano part in this bar alone, and neither arrangement has it
+  { note = "C5", bar = 48, beat = 2, sixteenth = 2 },  # struck in the piano part in this bar alone, and neither arrangement has it
+  { note = "F5", bar = 48, beat = 2, sixteenth = 2 },  # the piano part can not show it, and only one arrangement has it
+  { note = "F6", bar = 48, beat = 2, sixteenth = 2 },  # the piano part can not show it, and only one arrangement has it
+  { note = "F7", bar = 48, beat = 2, sixteenth = 2 },  # the piano part can not show it, and only one arrangement has it
+  { note = "C6", bar = 48, beat = 2, sixteenth = 3 },  # the piano part can not show it, and only one arrangement has it
+  { note = "C7", bar = 48, beat = 2, sixteenth = 3 },  # the piano part can not show it, and only one arrangement has it
+  { note = "B6", bar = 48, beat = 2, sixteenth = 4 },  # the piano part sounds it 25 dB below its loudest key there
+  { note = "F5", bar = 48, beat = 3, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "F6", bar = 48, beat = 3, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "F7", bar = 48, beat = 3, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "C6", bar = 48, beat = 3, sixteenth = 2 },  # the piano part can not show it, and only one arrangement has it
+  { note = "C7", bar = 48, beat = 3, sixteenth = 2 },  # the piano part can not show it, and only one arrangement has it
+  { note = "B5", bar = 48, beat = 3, sixteenth = 3 },  # the piano part can not show it, and only one arrangement has it
+  { note = "B6", bar = 48, beat = 3, sixteenth = 3 },  # the piano part can not show it, and only one arrangement has it
+  { note = "F5", bar = 48, beat = 3, sixteenth = 4 },  # the piano part can not show it, and only one arrangement has it
+  { note = "F6", bar = 48, beat = 3, sixteenth = 4 },  # the piano part can not show it, and only one arrangement has it
+  { note = "F7", bar = 48, beat = 3, sixteenth = 4 },  # the piano part can not show it, and only one arrangement has it
+  { note = "C6", bar = 48, beat = 4, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "C7", bar = 48, beat = 4, sixteenth = 1 },  # the piano part sounds it 25 dB below its loudest key there
+  { note = "B5", bar = 48, beat = 4, sixteenth = 2 },  # the piano part can not show it, and only one arrangement has it
+  { note = "B6", bar = 48, beat = 4, sixteenth = 2 },  # the piano part can not show it, and only one arrangement has it
+  { note = "F1", bar = 48, beat = 4, sixteenth = 3 },  # struck in the piano part in this bar alone, and neither arrangement has it
+  { note = "C6", bar = 48, beat = 4, sixteenth = 3 },  # the piano part can not show it, and only one arrangement has it
+  { note = "A6", bar = 48, beat = 4, sixteenth = 3 },  # the piano part can not show it, and only one arrangement has it
+  { note = "F7", bar = 48, beat = 4, sixteenth = 3 },  # the piano part sounds it 25 dB below its loudest key there
+  { note = "D7", bar = 48, beat = 4, sixteenth = 4 },  # the piano part can not show it, and only one arrangement has it
+  { note = "E4", bar = 49, beat = 1, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "F#6", bar = 49, beat = 1, sixteenth = 1 },  # outside the key
+  { note = "B4", bar = 49, beat = 1, sixteenth = 2 },  # struck in the piano part in this bar alone, and neither arrangement has it
+  { note = "A6", bar = 49, beat = 1, sixteenth = 2 },  # the piano part can not show it, and only one arrangement has it
+  { note = "A4", bar = 49, beat = 1, sixteenth = 3 },  # struck in the piano part in this bar alone, and neither arrangement has it
+  { note = "E5", bar = 49, beat = 1, sixteenth = 3 },  # the piano part can not show it, and only one arrangement has it
+  { note = "E7", bar = 49, beat = 1, sixteenth = 3 },  # the piano part can not show it, and only one arrangement has it
+  { note = "B5", bar = 49, beat = 1, sixteenth = 4 },  # the piano part can not show it, and only one arrangement has it
+  { note = "B6", bar = 49, beat = 1, sixteenth = 4 },  # the piano part can not show it, and only one arrangement has it
+  { note = "A5", bar = 49, beat = 2, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "A6", bar = 49, beat = 2, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "D4", bar = 49, beat = 2, sixteenth = 2 },  # the piano part can not show it, and only one arrangement has it
+  { note = "B4", bar = 49, beat = 2, sixteenth = 2 },  # struck in the piano part in this bar alone, and neither arrangement has it
+  { note = "E5", bar = 49, beat = 2, sixteenth = 2 },  # the piano part can not show it, and only one arrangement has it
+  { note = "E6", bar = 49, beat = 2, sixteenth = 2 },  # the piano part can not show it, and only one arrangement has it
+  { note = "E7", bar = 49, beat = 2, sixteenth = 2 },  # the piano part sounds it 25 dB below its loudest key there
+  { note = "B5", bar = 49, beat = 2, sixteenth = 3 },  # the piano part can not show it, and only one arrangement has it
+  { note = "B6", bar = 49, beat = 2, sixteenth = 3 },  # the piano part can not show it, and only one arrangement has it
+  { note = "A5", bar = 49, beat = 2, sixteenth = 4 },  # the piano part can not show it, and only one arrangement has it
+  { note = "A6", bar = 49, beat = 2, sixteenth = 4 },  # the piano part can not show it, and only one arrangement has it
+  { note = "E4", bar = 49, beat = 3, sixteenth = 1 },  # struck in the piano part in this bar alone, and neither arrangement has it
+  { note = "E3", bar = 49, beat = 3, sixteenth = 2 },  # struck in the piano part in this bar alone, and neither arrangement has it
+  { note = "B4", bar = 49, beat = 3, sixteenth = 3 },  # struck in the piano part in this bar alone, and neither arrangement has it
+  { note = "B5", bar = 49, beat = 3, sixteenth = 4 },  # the piano part can not show it, and only one arrangement has it
+  { note = "B6", bar = 49, beat = 3, sixteenth = 4 },  # the piano part can not show it, and only one arrangement has it
+  { note = "B4", bar = 49, beat = 4, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "E5", bar = 49, beat = 4, sixteenth = 2 },  # the piano part can not show it, and only one arrangement has it
+  { note = "E7", bar = 49, beat = 4, sixteenth = 2 },  # the piano part can not show it, and only one arrangement has it
+  { note = "B5", bar = 49, beat = 4, sixteenth = 3 },  # the piano part can not show it, and only one arrangement has it
+  { note = "B6", bar = 49, beat = 4, sixteenth = 3 },  # the piano part can not show it, and only one arrangement has it
+  { note = "B4", bar = 49, beat = 4, sixteenth = 4 },  # struck in the piano part in this bar alone, and neither arrangement has it
+  { note = "B6", bar = 49, beat = 4, sixteenth = 4 },  # the piano part can not show it, and only one arrangement has it
+  { note = "A5", bar = 50, beat = 1, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "C6", bar = 50, beat = 1, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "A6", bar = 50, beat = 1, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "C7", bar = 50, beat = 1, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "B6", bar = 50, beat = 1, sixteenth = 2 },  # the piano part can not show it, and only one arrangement has it
+  { note = "E5", bar = 50, beat = 1, sixteenth = 3 },  # the piano part can not show it, and only one arrangement has it
+  { note = "E6", bar = 50, beat = 1, sixteenth = 3 },  # the piano part can not show it, and only one arrangement has it
+  { note = "B6", bar = 50, beat = 1, sixteenth = 3 },  # the piano part can not show it, and only one arrangement has it
+  { note = "E7", bar = 50, beat = 1, sixteenth = 3 },  # the piano part can not show it, and only one arrangement has it
+  { note = "C7", bar = 50, beat = 1, sixteenth = 4 },  # the piano part can not show it, and only one arrangement has it
+  { note = "A3", bar = 50, beat = 2, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "B4", bar = 50, beat = 2, sixteenth = 2 },  # struck in the piano part in this bar alone, and neither arrangement has it
+  { note = "E5", bar = 50, beat = 2, sixteenth = 2 },  # the piano part can not show it, and only one arrangement has it
+  { note = "E6", bar = 50, beat = 2, sixteenth = 2 },  # the piano part can not show it, and only one arrangement has it
+  { note = "B6", bar = 50, beat = 2, sixteenth = 2 },  # the piano part can not show it, and only one arrangement has it
+  { note = "C7", bar = 50, beat = 2, sixteenth = 3 },  # the piano part can not show it, and only one arrangement has it
+  { note = "B6", bar = 50, beat = 2, sixteenth = 4 },  # the piano part can not show it, and only one arrangement has it
+  { note = "E5", bar = 50, beat = 3, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "E6", bar = 50, beat = 3, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "E7", bar = 50, beat = 3, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "A2", bar = 50, beat = 3, sixteenth = 2 },  # struck in the piano part in this bar alone, and neither arrangement has it
+  { note = "A3", bar = 50, beat = 3, sixteenth = 2 },  # the piano part can not show it, and only one arrangement has it
+  { note = "A6", bar = 50, beat = 3, sixteenth = 2 },  # the piano part can not show it, and only one arrangement has it
+  { note = "C7", bar = 50, beat = 3, sixteenth = 2 },  # the piano part can not show it, and only one arrangement has it
+  { note = "E7", bar = 50, beat = 3, sixteenth = 2 },  # the piano part can not show it, and only one arrangement has it
+  { note = "B6", bar = 50, beat = 3, sixteenth = 3 },  # the piano part can not show it, and only one arrangement has it
+  { note = "E5", bar = 50, beat = 3, sixteenth = 4 },  # the piano part can not show it, and only one arrangement has it
+  { note = "E6", bar = 50, beat = 3, sixteenth = 4 },  # the piano part can not show it, and only one arrangement has it
+  { note = "B6", bar = 50, beat = 3, sixteenth = 4 },  # the piano part can not show it, and only one arrangement has it
+  { note = "E4", bar = 50, beat = 4, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "C7", bar = 50, beat = 4, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "B6", bar = 50, beat = 4, sixteenth = 2 },  # the piano part can not show it, and only one arrangement has it
+  { note = "A6", bar = 50, beat = 4, sixteenth = 3 },  # the piano part can not show it, and only one arrangement has it
+  { note = "C7", bar = 50, beat = 4, sixteenth = 3 },  # the piano part can not show it, and only one arrangement has it
+  { note = "G4", bar = 51, beat = 1, sixteenth = 1 },  # out of reach of both hands with the rest of its chord
+  { note = "C5", bar = 51, beat = 1, sixteenth = 1 },  # it rises little where the rest of its chord is struck hard: it only rings
+  { note = "G5", bar = 51, beat = 1, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "G6", bar = 51, beat = 1, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "B6", bar = 51, beat = 1, sixteenth = 2 },  # the piano part can not show it, and only one arrangement has it
+  { note = "B4", bar = 51, beat = 1, sixteenth = 3 },  # struck in the piano part in this bar alone, and neither arrangement has it
+  { note = "D5", bar = 51, beat = 1, sixteenth = 3 },  # the piano part can not show it, and only one arrangement has it
+  { note = "D6", bar = 51, beat = 1, sixteenth = 3 },  # the piano part can not show it, and only one arrangement has it
+  { note = "G6", bar = 51, beat = 1, sixteenth = 4 },  # the piano part can not show it, and only one arrangement has it
+  { note = "C7", bar = 51, beat = 1, sixteenth = 4 },  # the piano part can not show it, and only one arrangement has it
+  { note = "B6", bar = 51, beat = 2, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "B4", bar = 51, beat = 2, sixteenth = 2 },  # struck in the piano part in this bar alone, and neither arrangement has it
+  { note = "D5", bar = 51, beat = 2, sixteenth = 2 },  # the piano part can not show it, and only one arrangement has it
+  { note = "D6", bar = 51, beat = 2, sixteenth = 2 },  # the piano part can not show it, and only one arrangement has it
+  { note = "G6", bar = 51, beat = 2, sixteenth = 3 },  # the piano part can not show it, and only one arrangement has it
+  { note = "C7", bar = 51, beat = 2, sixteenth = 3 },  # the piano part can not show it, and only one arrangement has it
+  { note = "D4", bar = 51, beat = 2, sixteenth = 4 },  # the piano part can not show it, and only one arrangement has it
+  { note = "B6", bar = 51, beat = 2, sixteenth = 4 },  # the piano part can not show it, and only one arrangement has it
+  { note = "C7", bar = 51, beat = 3, sixteenth = 2 },  # the piano part can not show it, and only one arrangement has it
+  { note = "G4", bar = 51, beat = 3, sixteenth = 3 },  # struck in the piano part in this bar alone, and neither arrangement has it
+  { note = "B6", bar = 51, beat = 3, sixteenth = 3 },  # the piano part can not show it, and only one arrangement has it
+  { note = "G4", bar = 51, beat = 3, sixteenth = 4 },  # struck in the piano part in this bar alone, and neither arrangement has it
+  { note = "D6", bar = 51, beat = 3, sixteenth = 4 },  # the piano part can not show it, and only one arrangement has it
+  { note = "G5", bar = 51, beat = 4, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "G6", bar = 51, beat = 4, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "C7", bar = 51, beat = 4, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "B6", bar = 51, beat = 4, sixteenth = 2 },  # the piano part can not show it, and only one arrangement has it
+  { note = "G4", bar = 51, beat = 4, sixteenth = 3 },  # the piano part can not show it, and only one arrangement has it
+  { note = "G6", bar = 51, beat = 4, sixteenth = 3 },  # the piano part can not show it, and only one arrangement has it
+  { note = "C7", bar = 51, beat = 4, sixteenth = 3 },  # the piano part can not show it, and only one arrangement has it
+  { note = "B6", bar = 51, beat = 4, sixteenth = 4 },  # the piano part can not show it, and only one arrangement has it
+  { note = "D7", bar = 51, beat = 4, sixteenth = 4 },  # the piano part can not show it, and only one arrangement has it
+  { note = "C6", bar = 52, beat = 1, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "C7", bar = 52, beat = 1, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "B6", bar = 52, beat = 1, sixteenth = 2 },  # the piano part can not show it, and only one arrangement has it
+  { note = "F6", bar = 52, beat = 1, sixteenth = 3 },  # the piano part can not show it, and only one arrangement has it
+  { note = "F7", bar = 52, beat = 1, sixteenth = 3 },  # the piano part can not show it, and only one arrangement has it
+  { note = "G6", bar = 52, beat = 1, sixteenth = 4 },  # the piano part can not show it, and only one arrangement has it
+  { note = "C7", bar = 52, beat = 1, sixteenth = 4 },  # the piano part can not show it, and only one arrangement has it
+  { note = "E7", bar = 52, beat = 1, sixteenth = 4 },  # the piano part can not show it, and only one arrangement has it
+  { note = "C5", bar = 52, beat = 2, sixteenth = 1 },  # struck in the piano part in this bar alone, and neither arrangement has it
+  { note = "B6", bar = 52, beat = 2, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "F6", bar = 52, beat = 2, sixteenth = 2 },  # the piano part can not show it, and only one arrangement has it
+  { note = "F7", bar = 52, beat = 2, sixteenth = 2 },  # the piano part can not show it, and only one arrangement has it
+  { note = "C7", bar = 52, beat = 2, sixteenth = 3 },  # the piano part can not show it, and only one arrangement has it
+  { note = "F4", bar = 52, beat = 2, sixteenth = 4 },  # the piano part can not show it, and only one arrangement has it
+  { note = "B6", bar = 52, beat = 2, sixteenth = 4 },  # the piano part can not show it, and only one arrangement has it
+  { note = "F6", bar = 52, beat = 3, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "C7", bar = 52, beat = 3, sixteenth = 2 },  # the piano part can not show it, and only one arrangement has it
+  { note = "B6", bar = 52, beat = 3, sixteenth = 3 },  # the piano part can not show it, and only one arrangement has it
+  { note = "F6", bar = 52, beat = 3, sixteenth = 4 },  # the piano part can not show it, and only one arrangement has it
+  { note = "F7", bar = 52, beat = 3, sixteenth = 4 },  # the piano part can not show it, and only one arrangement has it
+  { note = "D#4", bar = 52, beat = 4, sixteenth = 1 },  # outside the key
+  { note = "B5", bar = 52, beat = 4, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "B6", bar = 52, beat = 4, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "C7", bar = 52, beat = 4, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "B6", bar = 52, beat = 4, sixteenth = 2 },  # the piano part can not show it, and only one arrangement has it
+  { note = "F2", bar = 52, beat = 4, sixteenth = 3 },  # struck in the piano part in this bar alone, and neither arrangement has it
+  { note = "F6", bar = 52, beat = 4, sixteenth = 3 },  # the piano part can not show it, and only one arrangement has it
+  { note = "C7", bar = 52, beat = 4, sixteenth = 3 },  # the piano part can not show it, and only one arrangement has it
+  { note = "B5", bar = 52, beat = 4, sixteenth = 4 },  # the piano part can not show it, and only one arrangement has it
+  { note = "B6", bar = 52, beat = 4, sixteenth = 4 },  # the piano part can not show it, and only one arrangement has it
+  { note = "E3", bar = 53, beat = 1, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "B6", bar = 53, beat = 1, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "E6", bar = 53, beat = 1, sixteenth = 2 },  # the piano part can not show it, and only one arrangement has it
+  { note = "A6", bar = 53, beat = 1, sixteenth = 2 },  # the piano part can not show it, and only one arrangement has it
+  { note = "E4", bar = 53, beat = 1, sixteenth = 3 },  # the instrumental's piano part shows no clear strike
+  { note = "E6", bar = 53, beat = 1, sixteenth = 3 },  # the piano part can not show it, and only one arrangement has it
+  { note = "E7", bar = 53, beat = 1, sixteenth = 3 },  # the piano part can not show it, and only one arrangement has it
+  { note = "E6", bar = 53, beat = 1, sixteenth = 4 },  # the piano part can not show it, and only one arrangement has it
+  { note = "B6", bar = 53, beat = 1, sixteenth = 4 },  # the piano part can not show it, and only one arrangement has it
+  { note = "E6", bar = 53, beat = 2, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "A6", bar = 53, beat = 2, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "B4", bar = 53, beat = 2, sixteenth = 2 },  # struck in the piano part in this bar alone, and neither arrangement has it
+  { note = "E6", bar = 53, beat = 2, sixteenth = 2 },  # the piano part can not show it, and only one arrangement has it
+  { note = "B6", bar = 53, beat = 2, sixteenth = 3 },  # the piano part can not show it, and only one arrangement has it
+  { note = "A6", bar = 53, beat = 2, sixteenth = 4 },  # the piano part can not show it, and only one arrangement has it
+  { note = "E2", bar = 53, beat = 3, sixteenth = 1 },  # the instrumental's piano part shows no clear strike
+  { note = "E3", bar = 53, beat = 3, sixteenth = 1 },  # struck in the piano part in this bar alone, and neither arrangement has it
+  { note = "E4", bar = 53, beat = 3, sixteenth = 1 },  # struck in the piano part in this bar alone, and neither arrangement has it
+  { note = "B6", bar = 53, beat = 3, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "B4", bar = 53, beat = 3, sixteenth = 2 },  # struck in the piano part in this bar alone, and neither arrangement has it
+  { note = "G6", bar = 53, beat = 3, sixteenth = 2 },  # the piano part can not show it, and only one arrangement has it
+  { note = "G5", bar = 53, beat = 3, sixteenth = 3 },  # the piano part can not show it, and only one arrangement has it
+  { note = "E6", bar = 53, beat = 3, sixteenth = 3 },  # the piano part can not show it, and only one arrangement has it
+  { note = "E7", bar = 53, beat = 3, sixteenth = 3 },  # the piano part can not show it, and only one arrangement has it
+  { note = "F#6", bar = 53, beat = 3, sixteenth = 4 },  # outside the key
+  { note = "B6", bar = 53, beat = 3, sixteenth = 4 },  # the piano part can not show it, and only one arrangement has it
+  { note = "E5", bar = 53, beat = 4, sixteenth = 1 },  # struck in the piano part in this bar alone, and neither arrangement has it
+  { note = "G5", bar = 53, beat = 4, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "G6", bar = 53, beat = 4, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "E6", bar = 53, beat = 4, sixteenth = 2 },  # the piano part can not show it, and only one arrangement has it
+  { note = "E7", bar = 53, beat = 4, sixteenth = 2 },  # the piano part can not show it, and only one arrangement has it
+  { note = "B6", bar = 53, beat = 4, sixteenth = 3 },  # the piano part can not show it, and only one arrangement has it
+  { note = "E4", bar = 53, beat = 4, sixteenth = 4 },  # struck in the piano part in this bar alone, and neither arrangement has it
+  { note = "E5", bar = 53, beat = 4, sixteenth = 4 },  # the piano part can not show it, and only one arrangement has it
+  { note = "E6", bar = 53, beat = 4, sixteenth = 4 },  # the piano part can not show it, and only one arrangement has it
+  { note = "E7", bar = 53, beat = 4, sixteenth = 4 },  # the piano part can not show it, and only one arrangement has it
+  { note = "E5", bar = 54, beat = 1, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "C6", bar = 54, beat = 1, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "E5", bar = 54, beat = 1, sixteenth = 3 },  # the piano part can not show it, and only one arrangement has it
+  { note = "E4", bar = 54, beat = 1, sixteenth = 4 },  # struck in the piano part in this bar alone, and neither arrangement has it
+  { note = "C6", bar = 54, beat = 1, sixteenth = 4 },  # the piano part can not show it, and only one arrangement has it
+  { note = "C7", bar = 54, beat = 1, sixteenth = 4 },  # the piano part can not show it, and only one arrangement has it
+  { note = "E7", bar = 54, beat = 1, sixteenth = 4 },  # the piano part can not show it, and only one arrangement has it
+  { note = "E4", bar = 54, beat = 2, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "B5", bar = 54, beat = 2, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "B6", bar = 54, beat = 2, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "C6", bar = 54, beat = 2, sixteenth = 3 },  # the piano part can not show it, and only one arrangement has it
+  { note = "G6", bar = 54, beat = 2, sixteenth = 3 },  # the piano part can not show it, and only one arrangement has it
+  { note = "C7", bar = 54, beat = 2, sixteenth = 3 },  # the piano part can not show it, and only one arrangement has it
+  { note = "C6", bar = 54, beat = 3, sixteenth = 2 },  # the piano part can not show it, and only one arrangement has it
+  { note = "G6", bar = 54, beat = 3, sixteenth = 2 },  # the piano part can not show it, and only one arrangement has it
+  { note = "B5", bar = 54, beat = 3, sixteenth = 3 },  # the piano part can not show it, and only one arrangement has it
+  { note = "C6", bar = 54, beat = 3, sixteenth = 3 },  # the piano part can not show it, and only one arrangement has it
+  { note = "B6", bar = 54, beat = 3, sixteenth = 3 },  # the piano part can not show it, and only one arrangement has it
+  { note = "E4", bar = 54, beat = 4, sixteenth = 1 },  # struck in the piano part in this bar alone, and neither arrangement has it
+  { note = "B4", bar = 54, beat = 4, sixteenth = 1 },  # struck in the piano part in this bar alone, and neither arrangement has it
+  { note = "C6", bar = 54, beat = 4, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "E7", bar = 54, beat = 4, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "B5", bar = 54, beat = 4, sixteenth = 2 },  # the piano part can not show it, and only one arrangement has it
+  { note = "F#6", bar = 54, beat = 4, sixteenth = 2 },  # outside the key
+  { note = "B6", bar = 54, beat = 4, sixteenth = 2 },  # the piano part sounds it 25 dB below its loudest key there
+  { note = "E4", bar = 54, beat = 4, sixteenth = 3 },  # the key still rings from the 16th before, and it rises little
+  { note = "C7", bar = 54, beat = 4, sixteenth = 3 },  # the piano part can not show it, and only one arrangement has it
+  { note = "E7", bar = 54, beat = 4, sixteenth = 3 },  # the piano part can not show it, and only one arrangement has it
+  { note = "D7", bar = 54, beat = 4, sixteenth = 4 },  # the piano part can not show it, and only one arrangement has it
+  { note = "E7", bar = 54, beat = 4, sixteenth = 4 },  # the piano part sounds it 25 dB below its loudest key there
+  { note = "G4", bar = 55, beat = 1, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "G4", bar = 55, beat = 1, sixteenth = 3 },  # the piano part can not show it, and only one arrangement has it
+  { note = "D5", bar = 55, beat = 1, sixteenth = 3 },  # the piano part can not show it, and only one arrangement has it
+  { note = "G4", bar = 55, beat = 1, sixteenth = 4 },  # struck in the piano part in this bar alone, and neither arrangement has it
+  { note = "D4", bar = 55, beat = 2, sixteenth = 1 },  # struck in the piano part in this bar alone, and neither arrangement has it
+  { note = "B5", bar = 55, beat = 2, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "B6", bar = 55, beat = 2, sixteenth = 1 },  # the piano part can not show it, and only one arrangement has it
+  { note = "B4", bar = 55, beat = 2, sixteenth = 2 },  # the piano part can not show it, and only one arrangement has it
+  { note = "D5", bar = 55, beat = 2, sixteenth = 2 },  # the piano part can not show it, and only one arrangement has it
+]
+# Notes the transcription missed.
+add = [
+  { note = "G3", bar = 4, beat = 2, sixteenth = 1 },  # in the verse, E turnaround figure
+  { note = "E3", bar = 4, beat = 4, sixteenth = 3 },  # in the verse, E turnaround figure
+  { note = "C4", bar = 5, beat = 1, sixteenth = 1 },  # in the verse, A bar with the early ending figure
+  { note = "A2", bar = 5, beat = 3, sixteenth = 4 },  # unclear on the record, so the roll decides: bars 5-8 repeat bars 1-4
+  { note = "G2", bar = 6, beat = 1, sixteenth = 1 },  # in the verse, G bar after it figure
+  { note = "B3", bar = 6, beat = 1, sixteenth = 1 },  # in the verse, G bar after it figure
+  { note = "D4", bar = 6, beat = 1, sixteenth = 1 },  # in the verse, G bar after it figure
+  { note = "G2", bar = 6, beat = 3, sixteenth = 3 },  # unclear on the record, so the roll decides: bars 5-8 repeat bars 1-4
+  { note = "C4", bar = 7, beat = 1, sixteenth = 1 },  # in the verse, F bar before the run figure
+  { note = "D4", bar = 8, beat = 1, sixteenth = 1 },  # in the verse, E bar with the run down figure
+  { note = "G3", bar = 8, beat = 2, sixteenth = 1 },  # in the verse, E bar with the run down figure
+  { note = "G3", bar = 8, beat = 3, sixteenth = 1 },  # in the verse, E bar with the run down figure
+  { note = "G3", bar = 12, beat = 2, sixteenth = 1 },  # in the verse, E turnaround figure
+  { note = "C4", bar = 13, beat = 1, sixteenth = 1 },  # in the verse, A bar with the early ending figure
+  { note = "A2", bar = 13, beat = 3, sixteenth = 1 },  # in the verse, A bar with the early ending figure
+  { note = "A2", bar = 13, beat = 3, sixteenth = 4 },  # unclear on the record, so the roll decides: bars 5-8 repeat bars 1-4
+  { note = "B3", bar = 14, beat = 1, sixteenth = 1 },  # in the verse, G bar after it figure
+  { note = "D4", bar = 14, beat = 1, sixteenth = 1 },  # in the verse, G bar after it figure
+  { note = "G2", bar = 14, beat = 3, sixteenth = 3 },  # unclear on the record, so the roll decides: bars 5-8 repeat bars 1-4
+  { note = "B3", bar = 16, beat = 1, sixteenth = 1 },  # in the verse, E bar with the run down figure
+  { note = "D4", bar = 16, beat = 1, sixteenth = 1 },  # in the verse, E bar with the run down figure
+  { note = "G4", bar = 16, beat = 1, sixteenth = 1 },  # in the verse, E bar with the run down figure
+  { note = "E3", bar = 17, beat = 1, sixteenth = 1 },  # the instrumental's piano part sounds it
+  { note = "A3", bar = 17, beat = 2, sixteenth = 1 },  # in the chorus, A bar figure
+  { note = "G4", bar = 17, beat = 3, sixteenth = 1 },  # in the chorus, A bar figure
+  { note = "G4", bar = 17, beat = 3, sixteenth = 4 },  # in the chorus, A bar figure
+  { note = "G3", bar = 18, beat = 2, sixteenth = 1 },  # the instrumental's piano part sounds it
+  { note = "G4", bar = 18, beat = 2, sixteenth = 2 },  # in the chorus, G bar figure
+  { note = "G4", bar = 18, beat = 3, sixteenth = 4 },  # in the chorus, G bar figure
+  { note = "F3", bar = 19, beat = 2, sixteenth = 1 },  # in the chorus, F bar figure
+  { note = "C5", bar = 19, beat = 4, sixteenth = 1 },  # in the chorus, F bar figure
+  { note = "E2", bar = 20, beat = 1, sixteenth = 1 },  # the record's bass on beat 1, from the bass stem
+  { note = "G3", bar = 20, beat = 1, sixteenth = 1 },  # struck in the piano part, and the roll has it
+  { note = "B3", bar = 20, beat = 1, sixteenth = 1 },  # struck in the piano part, and the roll has it
+  { note = "E3", bar = 21, beat = 1, sixteenth = 1 },  # in the full chorus, A bar figure
+  { note = "C4", bar = 21, beat = 1, sixteenth = 1 },  # in the full chorus, A bar figure
+  { note = "C4", bar = 21, beat = 1, sixteenth = 3 },  # in the full chorus, A bar figure
+  { note = "C4", bar = 21, beat = 3, sixteenth = 2 },  # in the full chorus, A bar figure
+  { note = "E3", bar = 21, beat = 4, sixteenth = 1 },  # in the full chorus, A bar figure
+  { note = "D4", bar = 22, beat = 1, sixteenth = 1 },  # in the full chorus, G bar figure
+  { note = "G4", bar = 22, beat = 1, sixteenth = 1 },  # in the full chorus, G bar figure
+  { note = "G4", bar = 22, beat = 1, sixteenth = 4 },  # in the full chorus, G bar figure
+  { note = "G4", bar = 22, beat = 2, sixteenth = 2 },  # in the full chorus, G bar figure
+  { note = "B3", bar = 22, beat = 2, sixteenth = 3 },  # in the full chorus, G bar figure
+  { note = "D4", bar = 22, beat = 2, sixteenth = 3 },  # in the full chorus, G bar figure
+  { note = "B3", bar = 22, beat = 3, sixteenth = 2 },  # in the full chorus, G bar figure
+  { note = "G3", bar = 22, beat = 4, sixteenth = 1 },  # in the full chorus, G bar figure
+  { note = "G4", bar = 22, beat = 4, sixteenth = 1 },  # the instrumental's piano part sounds it
+  { note = "F3", bar = 23, beat = 1, sixteenth = 1 },  # the instrumental's piano part sounds it
+  { note = "C4", bar = 23, beat = 1, sixteenth = 1 },  # in the full chorus, F bar figure
+  { note = "C4", bar = 23, beat = 1, sixteenth = 3 },  # in the full chorus, F bar figure
+  { note = "C5", bar = 23, beat = 1, sixteenth = 3 },  # in the full chorus, F bar figure
+  { note = "F3", bar = 23, beat = 2, sixteenth = 1 },  # in the full chorus, F bar figure
+  { note = "C4", bar = 23, beat = 2, sixteenth = 2 },  # in the full chorus, F bar figure
+  { note = "C4", bar = 23, beat = 2, sixteenth = 3 },  # in the full chorus, F bar figure
+  { note = "F4", bar = 23, beat = 2, sixteenth = 3 },  # in the full chorus, F bar figure
+  { note = "F4", bar = 23, beat = 3, sixteenth = 1 },  # in the full chorus, F bar figure
+  { note = "E2", bar = 24, beat = 1, sixteenth = 1 },  # the pitch the record's bass sounds on beat 1, from the bass stem
+  { note = "C5", bar = 24, beat = 2, sixteenth = 4 },  # in the full chorus, E bar figure
+  { note = "G4", bar = 24, beat = 4, sixteenth = 3 },  # the instrumental's piano part sounds it
+  { note = "E3", bar = 25, beat = 1, sixteenth = 1 },  # in the full chorus, A bar figure
+  { note = "C4", bar = 25, beat = 1, sixteenth = 1 },  # in the full chorus, A bar figure
+  { note = "E4", bar = 25, beat = 1, sixteenth = 1 },  # in the full chorus, A bar figure
+  { note = "C4", bar = 25, beat = 1, sixteenth = 3 },  # in the full chorus, A bar figure
+  { note = "B4", bar = 25, beat = 1, sixteenth = 4 },  # on the record (only B4)
+  { note = "E4", bar = 25, beat = 2, sixteenth = 3 },  # in the full chorus, A bar figure
+  { note = "E4", bar = 25, beat = 3, sixteenth = 1 },  # in the full chorus, A bar figure
+  { note = "C4", bar = 25, beat = 3, sixteenth = 2 },  # in the full chorus, A bar figure
+  { note = "E3", bar = 25, beat = 4, sixteenth = 1 },  # in the full chorus, A bar figure
+  { note = "G2", bar = 26, beat = 1, sixteenth = 1 },  # in the full chorus, G bar figure
+  { note = "G3", bar = 26, beat = 1, sixteenth = 1 },  # in the full chorus, G bar figure
+  { note = "D4", bar = 26, beat = 1, sixteenth = 1 },  # in the full chorus, G bar figure
+  { note = "G4", bar = 26, beat = 1, sixteenth = 1 },  # in the full chorus, G bar figure
+  { note = "C5", bar = 26, beat = 1, sixteenth = 1 },  # in the full chorus, G bar figure
+  { note = "C5", bar = 26, beat = 1, sixteenth = 3 },  # in the full chorus, G bar figure
+  { note = "G4", bar = 26, beat = 1, sixteenth = 4 },  # in the full chorus, G bar figure
+  { note = "B4", bar = 26, beat = 1, sixteenth = 4 },  # on the record (only B4)
+  { note = "G4", bar = 26, beat = 2, sixteenth = 2 },  # in the full chorus, G bar figure
+  { note = "B3", bar = 26, beat = 2, sixteenth = 3 },  # in the full chorus, G bar figure
+  { note = "D4", bar = 26, beat = 2, sixteenth = 3 },  # in the full chorus, G bar figure
+  { note = "B3", bar = 26, beat = 3, sixteenth = 2 },  # in the full chorus, G bar figure
+  { note = "C4", bar = 27, beat = 1, sixteenth = 1 },  # in the full chorus, F bar figure
+  { note = "F4", bar = 27, beat = 1, sixteenth = 1 },  # in the full chorus, F bar figure
+  { note = "C4", bar = 27, beat = 1, sixteenth = 3 },  # in the full chorus, F bar figure
+  { note = "C5", bar = 27, beat = 1, sixteenth = 3 },  # in the full chorus, F bar figure
+  { note = "F3", bar = 27, beat = 2, sixteenth = 1 },  # in the full chorus, F bar figure
+  { note = "C4", bar = 27, beat = 2, sixteenth = 2 },  # in the full chorus, F bar figure
+  { note = "B4", bar = 27, beat = 2, sixteenth = 2 },  # in the full chorus, F bar figure
+  { note = "C4", bar = 27, beat = 2, sixteenth = 3 },  # in the full chorus, F bar figure
+  { note = "F4", bar = 27, beat = 2, sixteenth = 3 },  # in the full chorus, F bar figure
+  { note = "E2", bar = 28, beat = 1, sixteenth = 1 },  # the record's bass on beat 1, from the bass stem
+  { note = "B3", bar = 28, beat = 1, sixteenth = 1 },  # struck in the piano part, and the roll has it
+  { note = "B4", bar = 28, beat = 1, sixteenth = 1 },  # both arrangements have it, before the piano stops
+  { note = "F2", bar = 32, beat = 4, sixteenth = 3 },  # in the verse, F bar figure
+  { note = "E2", bar = 33, beat = 4, sixteenth = 3 },  # in the verse, E turnaround figure
+  { note = "E3", bar = 33, beat = 4, sixteenth = 3 },  # in the verse, E turnaround figure
+  { note = "C4", bar = 34, beat = 1, sixteenth = 1 },  # in the verse, A bar with the early ending figure
+  { note = "A2", bar = 34, beat = 4, sixteenth = 3 },  # in the verse, A bar with the early ending figure
+  { note = "B3", bar = 35, beat = 1, sixteenth = 1 },  # in the verse, G bar after it figure
+  { note = "D4", bar = 35, beat = 1, sixteenth = 1 },  # in the verse, G bar after it figure
+  { note = "G2", bar = 35, beat = 3, sixteenth = 3 },  # unclear on the record, so the roll decides: bars 5-8 repeat bars 1-4
+  { note = "G2", bar = 35, beat = 4, sixteenth = 1 },  # in the verse, G bar after it figure
+  { note = "F2", bar = 36, beat = 4, sixteenth = 1 },  # in the verse, F bar before the run figure
+  { note = "D4", bar = 37, beat = 1, sixteenth = 1 },  # in the verse, E bar with the run down figure
+  { note = "G4", bar = 37, beat = 1, sixteenth = 1 },  # in the verse, E bar with the run down figure
+  { note = "G3", bar = 37, beat = 2, sixteenth = 1 },  # in the verse, E bar with the run down figure
+  { note = "E2", bar = 37, beat = 3, sixteenth = 4 },  # in the verse, E bar with the run down figure
+  { note = "A3", bar = 38, beat = 2, sixteenth = 1 },  # in the chorus, A bar figure
+  { note = "G4", bar = 38, beat = 3, sixteenth = 1 },  # in the chorus, A bar figure
+  { note = "G4", bar = 38, beat = 3, sixteenth = 4 },  # in the chorus, A bar figure
+  { note = "G4", bar = 39, beat = 2, sixteenth = 2 },  # in the chorus, G bar figure
+  { note = "G4", bar = 39, beat = 3, sixteenth = 1 },  # in the chorus, G bar figure
+  { note = "F3", bar = 40, beat = 2, sixteenth = 1 },  # in the chorus, F bar figure
+  { note = "F3", bar = 40, beat = 4, sixteenth = 1 },  # the instrumental's piano part sounds it
+  { note = "E2", bar = 41, beat = 1, sixteenth = 1 },  # the pitch the record's bass sounds on beat 1, from the bass stem
+  { note = "G3", bar = 41, beat = 1, sixteenth = 1 },  # struck in the piano part, and the roll has it
+  { note = "B3", bar = 41, beat = 1, sixteenth = 1 },  # struck in the piano part, and the roll has it
+  { note = "A3", bar = 42, beat = 2, sixteenth = 1 },  # in the chorus, A bar figure
+  { note = "G4", bar = 42, beat = 3, sixteenth = 1 },  # in the chorus, A bar figure
+  { note = "G4", bar = 42, beat = 3, sixteenth = 4 },  # in the chorus, A bar figure
+  { note = "G4", bar = 43, beat = 2, sixteenth = 2 },  # in the chorus, G bar figure
+  { note = "G4", bar = 43, beat = 3, sixteenth = 4 },  # in the chorus, G bar figure
+  { note = "F3", bar = 44, beat = 1, sixteenth = 1 },  # in the chorus, F bar figure
+  { note = "F3", bar = 44, beat = 2, sixteenth = 1 },  # in the chorus, F bar figure
+  { note = "F3", bar = 44, beat = 4, sixteenth = 1 },  # the instrumental's piano part sounds it
+  { note = "E2", bar = 45, beat = 1, sixteenth = 1 },  # the pitch the record's bass sounds on beat 1, from the bass stem
+  { note = "G3", bar = 45, beat = 1, sixteenth = 1 },  # struck in the piano part, and the roll has it
+  { note = "B3", bar = 45, beat = 1, sixteenth = 1 },  # struck in the piano part, and the roll has it
+  { note = "A2", bar = 46, beat = 1, sixteenth = 1 },  # in the full chorus, A bar figure
+  { note = "E3", bar = 46, beat = 1, sixteenth = 1 },  # in the full chorus, A bar figure
+  { note = "A3", bar = 46, beat = 1, sixteenth = 1 },  # in the full chorus, A bar figure
+  { note = "C4", bar = 46, beat = 1, sixteenth = 1 },  # in the full chorus, A bar figure
+  { note = "E4", bar = 46, beat = 1, sixteenth = 1 },  # in the full chorus, A bar figure
+  { note = "C5", bar = 46, beat = 1, sixteenth = 1 },  # in the full chorus, A bar figure
+  { note = "C4", bar = 46, beat = 1, sixteenth = 3 },  # in the full chorus, A bar figure
+  { note = "E4", bar = 46, beat = 2, sixteenth = 3 },  # in the full chorus, A bar figure
+  { note = "C4", bar = 46, beat = 3, sixteenth = 2 },  # in the full chorus, A bar figure
+  { note = "E4", bar = 46, beat = 3, sixteenth = 2 },  # in the full chorus, A bar figure
+  { note = "E3", bar = 46, beat = 4, sixteenth = 1 },  # in the full chorus, A bar figure
+  { note = "D4", bar = 47, beat = 1, sixteenth = 1 },  # in the full chorus, G bar figure
+  { note = "C5", bar = 47, beat = 1, sixteenth = 3 },  # in the full chorus, G bar figure
+  { note = "G4", bar = 47, beat = 1, sixteenth = 4 },  # in the full chorus, G bar figure
+  { note = "G4", bar = 47, beat = 2, sixteenth = 2 },  # in the full chorus, G bar figure
+  { note = "B3", bar = 47, beat = 2, sixteenth = 3 },  # in the full chorus, G bar figure
+  { note = "D4", bar = 47, beat = 2, sixteenth = 3 },  # in the full chorus, G bar figure
+  { note = "B3", bar = 47, beat = 3, sixteenth = 2 },  # in the full chorus, G bar figure
+  { note = "G3", bar = 47, beat = 4, sixteenth = 1 },  # in the full chorus, G bar figure
+  { note = "G4", bar = 47, beat = 4, sixteenth = 1 },  # the instrumental's piano part sounds it
+  { note = "C4", bar = 48, beat = 1, sixteenth = 1 },  # in the full chorus, F bar figure
+  { note = "F4", bar = 48, beat = 1, sixteenth = 1 },  # in the full chorus, F bar figure
+  { note = "C4", bar = 48, beat = 1, sixteenth = 3 },  # in the full chorus, F bar figure
+  { note = "B4", bar = 48, beat = 1, sixteenth = 4 },  # on the record (only B4)
+  { note = "F3", bar = 48, beat = 2, sixteenth = 1 },  # in the full chorus, F bar figure
+  { note = "C4", bar = 48, beat = 2, sixteenth = 2 },  # in the full chorus, F bar figure
+  { note = "C4", bar = 48, beat = 2, sixteenth = 3 },  # in the full chorus, F bar figure
+  { note = "F4", bar = 48, beat = 2, sixteenth = 3 },  # in the full chorus, F bar figure
+  { note = "F4", bar = 48, beat = 3, sixteenth = 2 },  # in the full chorus, F bar figure
+  { note = "F4", bar = 48, beat = 4, sixteenth = 3 },  # the instrumental's piano part sounds it
+  { note = "E2", bar = 49, beat = 1, sixteenth = 1 },  # the pitch the record's bass sounds on beat 1, from the bass stem
+  { note = "C5", bar = 49, beat = 2, sixteenth = 4 },  # in the full chorus, E bar figure
+  { note = "D5", bar = 49, beat = 3, sixteenth = 1 },  # in the full chorus, E bar figure
+  { note = "G4", bar = 49, beat = 4, sixteenth = 3 },  # the instrumental's piano part sounds it
+  { note = "E4", bar = 50, beat = 1, sixteenth = 1 },  # struck in the piano part, and the roll has it
+  { note = "A4", bar = 50, beat = 1, sixteenth = 1 },  # struck in the piano part, and the roll has it
+  { note = "E3", bar = 50, beat = 2, sixteenth = 1 },  # struck in the piano part, and the note-store arrangement has it
+  { note = "B5", bar = 50, beat = 2, sixteenth = 1 },  # the piano part can not show it, and both arrangements have it
+  { note = "A3", bar = 50, beat = 4, sixteenth = 1 },  # the piano part can not show it, and both arrangements have it
+  { note = "D5", bar = 51, beat = 1, sixteenth = 1 },  # struck in the piano part, and the roll has it
+  { note = "D4", bar = 51, beat = 3, sixteenth = 1 },  # struck in the piano part, and the roll has it
+  { note = "F2", bar = 52, beat = 1, sixteenth = 1 },  # the record's bass on beat 1, from the bass stem
+  { note = "C4", bar = 52, beat = 1, sixteenth = 1 },  # struck in the piano part, and the roll has it
+  { note = "F3", bar = 52, beat = 3, sixteenth = 2 },  # struck in the piano part, and the roll has it
+  { note = "F4", bar = 52, beat = 3, sixteenth = 2 },  # struck in the piano part, and the roll has it
+  { note = "C4", bar = 52, beat = 4, sixteenth = 3 },  # struck in the piano part, and the roll has it
+  { note = "E4", bar = 53, beat = 4, sixteenth = 1 },  # struck in the piano part, and the roll has it
+  { note = "G5", bar = 53, beat = 4, sixteenth = 4 },  # the instrumental's piano part sounds it
+  { note = "G4", bar = 54, beat = 3, sixteenth = 1 },  # in the chorus, A bar figure
+  { note = "E4", bar = 54, beat = 3, sixteenth = 4 },  # in the chorus, A bar figure
+  { note = "G4", bar = 54, beat = 3, sixteenth = 4 },  # in the chorus, A bar figure
+  { note = "G4", bar = 55, beat = 2, sixteenth = 2 },  # in the chorus, G bar figure
+  { note = "D4", bar = 55, beat = 3, sixteenth = 1 },  # in the chorus, G bar figure
+  { note = "G4", bar = 55, beat = 3, sixteenth = 1 },  # in the chorus, G bar figure
+  { note = "C5", bar = 55, beat = 3, sixteenth = 2 },  # in the chorus, G bar figure
+  { note = "B4", bar = 55, beat = 3, sixteenth = 3 },  # in the chorus, G bar figure
+  { note = "B4", bar = 55, beat = 4, sixteenth = 2 },  # in the chorus, G bar figure
+]
+# Notes the piano stops before the hand plays again.
+release = [
+  { note = "E2", bar = 20, beat = 1, sixteenth = 1, sixteenths = 2 },  # the piano part's sound of it has faded by then, in a break
+  { note = "G3", bar = 20, beat = 1, sixteenth = 1, sixteenths = 2 },  # the piano part's sound of it has faded by then, in a break
+  { note = "B3", bar = 20, beat = 1, sixteenth = 1, sixteenths = 2 },  # the piano part's sound of it has faded by then, in a break
+  { note = "E2", bar = 28, beat = 1, sixteenth = 1, sixteenths = 4 },  # the piano part's sound of it has faded by then, in a break
+  { note = "B3", bar = 28, beat = 1, sixteenth = 1, sixteenths = 3 },  # the piano part's sound of it has faded by then, in a break
+  { note = "B4", bar = 28, beat = 1, sixteenth = 1, sixteenths = 3 },  # the piano part's sound of it has faded by then, in a break
+  { note = "A4", bar = 28, beat = 1, sixteenth = 2, sixteenths = 2 },  # the piano part's sound of it has faded by then, in a break
+  { note = "E4", bar = 28, beat = 1, sixteenth = 3, sixteenths = 2 },  # the piano part's sound of it has faded by then, in a break
+  { note = "A4", bar = 28, beat = 2, sixteenth = 1, sixteenths = 2 },  # the piano part's sound of it has faded by then, in a break
+  { note = "E2", bar = 41, beat = 1, sixteenth = 1, sixteenths = 2 },  # the piano part's sound of it has faded by then, in a break
+  { note = "G3", bar = 41, beat = 1, sixteenth = 1, sixteenths = 2 },  # the piano part's sound of it has faded by then, in a break
+  { note = "B3", bar = 41, beat = 1, sixteenth = 1, sixteenths = 1 },  # the piano part's sound of it has faded by then, in a break
+  { note = "E2", bar = 45, beat = 1, sixteenth = 1, sixteenths = 2 },  # the piano part's sound of it has faded by then, in a break
+  { note = "E3", bar = 45, beat = 1, sixteenth = 1, sixteenths = 1 },  # the piano part's sound of it has faded by then, in a break
+  { note = "G3", bar = 45, beat = 1, sixteenth = 1, sixteenths = 1 },  # the piano part's sound of it has faded by then, in a break
+  { note = "B3", bar = 45, beat = 1, sixteenth = 1, sixteenths = 2 },  # the piano part's sound of it has faded by then, in a break
+]
+
+[player]
+# Seconds from the start of the recording to the first note, so the player
+# stays in step with the recording when one is loaded.
+recording_lead_in = 0.129
