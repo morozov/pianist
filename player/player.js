@@ -3,12 +3,13 @@
 // without it, the first song listed in songs/index.json plays.
 (async () => {
 const params = new URLSearchParams(location.search);
-// A single-file build carries its song in window.PIANIST_SONG.
-const song = window.PIANIST_SONG || await (async () => {
-  const id = params.get("song") || (await (await fetch("songs/index.json")).json())[0].id;
-  return (await fetch(`songs/${id}/song.json`)).json();
-})();
-document.title = `${song.title} · Pianist`;
+// A single-file build carries its song in window.PIANIST_SONG and lists no others.
+const LISTING = window.PIANIST_SONG ? [] : await (await fetch("songs/index.json")).json();
+const SONG_ID = params.get("song") || (LISTING[0] && LISTING[0].id);
+const song = window.PIANIST_SONG || await (await fetch(`songs/${SONG_ID}/song.json`)).json();
+// A song is named as "Artist – Track" everywhere it is shown.
+const songName = s => [s.artist, s.title].filter(Boolean).join(" – ");
+document.title = `${songName(song)} · Pianist`;
 const DATA = song;
 const NOTES = DATA.notes.map(([s, e, p, v, h, f]) => ({ s, e, p, v, h, f }));
 // Where each hand sits: the keys it covers and the finger on each, per stretch of bars.
@@ -41,8 +42,57 @@ const FIRST_LOW = LOW;
 const nameOf = p => NAMES[p % 12] + (Math.floor(p / 12) - 1);
 
 const $ = id => document.getElementById(id);
-$("title").textContent = song.title;
-$("subtitle").textContent = [song.artist, song.key, song.subtitle].filter(Boolean).join(" · ");
+$("title").textContent = songName(song);
+$("subtitle").textContent = [song.key, song.subtitle].filter(Boolean).join(" · ");
+
+// ---------- song picker: the title opens the site's songs; picking one loads its address ----------
+if (LISTING.length > 1) {
+  const pick = $("songPick"), list = $("songList");
+  pick.disabled = false;
+  pick.setAttribute("aria-label", `Song: ${songName(song)}`);
+  const byName = (a, b) => a.artist.localeCompare(b.artist) || a.title.localeCompare(b.title);
+  for (const s of [...LISTING].sort(byName)) {
+    const li = document.createElement("li"), title = document.createElement("span"), artist = document.createElement("span");
+    li.id = "song-" + s.id; li.dataset.id = s.id;
+    li.setAttribute("role", "option"); li.setAttribute("aria-selected", String(s.id === SONG_ID));
+    artist.className = "artist"; artist.textContent = s.artist + " – ";
+    title.className = "title"; title.textContent = s.title;
+    li.append(artist, title); list.append(li);
+  }
+  const options = [...list.children];
+  let active = 0;
+  const mark = i => {
+    active = (i + options.length) % options.length;
+    options.forEach((o, k) => o.classList.toggle("active", k === active));
+    list.setAttribute("aria-activedescendant", options[active].id);
+    options[active].scrollIntoView({ block: "nearest" });
+  };
+  const open = () => {
+    list.hidden = false; pick.setAttribute("aria-expanded", "true");
+    mark(Math.max(0, options.findIndex(o => o.dataset.id === SONG_ID))); list.focus();
+  };
+  const close = refocus => { list.hidden = true; pick.setAttribute("aria-expanded", "false"); if (refocus) pick.focus(); };
+  const choose = id => {
+    if (id === SONG_ID) return close(true);
+    // closed first, so Back finds the page as it was
+    close(false);
+    const url = new URL(location.href); url.searchParams.set("song", id); location.assign(url.href);
+  };
+  pick.addEventListener("click", () => list.hidden ? open() : close(true));
+  pick.addEventListener("keydown", e => { if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); open(); } });
+  list.addEventListener("keydown", e => {
+    if (e.key === "ArrowDown") { e.preventDefault(); mark(active + 1); }
+    else if (e.key === "ArrowUp") { e.preventDefault(); mark(active - 1); }
+    else if (e.key === "Home") { e.preventDefault(); mark(0); }
+    else if (e.key === "End") { e.preventDefault(); mark(options.length - 1); }
+    else if (e.key === "Enter" || e.key === " ") { e.preventDefault(); choose(options[active].dataset.id); }
+    else if (e.key === "Escape") close(true);
+    else if (e.key === "Tab") close(false);
+  });
+  list.addEventListener("click", e => { const o = e.target.closest("li"); if (o) choose(o.dataset.id); });
+  list.addEventListener("pointermove", e => { const o = e.target.closest("li"); if (o) mark(options.indexOf(o)); });
+  document.addEventListener("pointerdown", e => { if (!list.hidden && !e.target.closest(".song")) close(false); });
+}
 const canvas = $("roll"), ctx2d = canvas.getContext("2d");
 
 // ---------- chords: each a roman numeral and a chord symbol, from its time until the next ----------
@@ -578,7 +628,8 @@ $("file").onchange = e => {
   $("source").textContent = "your recording (" + f.name + ")";
 };
 window.addEventListener("keydown", e => {
-  if (e.target.tagName === "SELECT" || e.target.tagName === "INPUT") return;
+  // the song picker takes its own keys
+  if (e.target.tagName === "SELECT" || e.target.tagName === "INPUT" || e.target.closest(".song")) return;
   if (e.code === "Space") { e.preventDefault(); $("play").click(); }
   if (e.code === "ArrowLeft") seek(now() - 2);
   if (e.code === "ArrowRight") seek(now() + 2);

@@ -92,14 +92,32 @@ button.hand-R[aria-pressed="true"] { background: var(--right-soft); }
 canvas { display: block; width: 100%; height: 100%; touch-action: none; }
 .hint { font-size: 0.8rem; color: var(--muted); }
 .hint kbd { font-family: var(--font-mono); font-size: 0.75rem; border: 1px solid var(--line); border-radius: 4px; padding: 0 4px; background: var(--panel); }
+/* the title opens the list of the site's songs, over the page */
+.song { position: relative; }
+.song-pick { font: inherit; color: inherit; background: none; border: 0; border-radius: 6px; padding: 0; margin: 0; display: inline-flex; align-items: center; gap: 0.4em; text-align: left; }
+.song-pick:disabled { cursor: default; }
+.song-pick .chev { width: 0.32em; height: 0.32em; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: translateY(-0.12em) rotate(45deg); }
+.song-pick:disabled .chev { display: none; }
+.song-pick:not(:disabled):hover .chev { border-color: var(--fg); }
+.song-list {
+  position: absolute; top: 100%; left: 0; z-index: 10; margin: 6px 0 0; padding: 4px; list-style: none;
+  min-width: 280px; max-height: 60vh; overflow: auto; outline: none;
+  background: var(--panel); border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 8px 28px #0003;
+}
+.song-list li { white-space: nowrap; padding: 7px 12px 7px 28px; border-radius: 7px; cursor: pointer; position: relative; }
+.song-list li.active { background: var(--bg); }
+.song-list li[aria-selected="true"]::before { content: "✓"; position: absolute; left: 10px; }
+.song-list .title { font-weight: 600; }
+.song-list .artist { color: var(--muted); }
 @media (max-width: 560px) { h1 { font-size: 1.25rem; } }
 </style>
 </head>
 <body>
 
 <header>
-  <div>
-    <h1 id="title"></h1>
+  <div class="song">
+    <h1><button id="songPick" type="button" class="song-pick" aria-haspopup="listbox" aria-expanded="false" aria-controls="songList" disabled><span id="title"></span><span class="chev" aria-hidden="true"></span></button></h1>
+    <ul id="songList" class="song-list" role="listbox" aria-label="Songs" tabindex="-1" hidden></ul>
     <div class="sub" id="subtitle"></div>
   </div>
   <div class="legend" id="legendFinger">
