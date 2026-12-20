@@ -131,9 +131,10 @@ def thumb_over(left: list[Any], right: list[Any], hold: float, together: float =
 def on_grid(song: Song, notes: list[Any]) -> list[Any]:
     """Keep the notes that fall on the recording's steady grid, within the bars published so far.
 
-    A note is dropped when it is quieter than `min_velocity`, when it starts
-    more than `max_offset` seconds off a grid step, or when it starts after the
-    last bar that [score] bars publishes.
+    A note is dropped when it is quieter than `min_velocity`, when it sounds
+    for less than `min_length` seconds, if the recording sets one, when it
+    starts more than `max_offset` seconds off a grid step, or when it starts
+    after the last bar that [score] bars publishes.
     """
     from .quantize import position, step_time
 
@@ -143,6 +144,8 @@ def on_grid(song: Song, notes: list[Any]) -> list[Any]:
     for n in notes:
         k = round(position(n.start, stretches))
         if n.velocity < recording["min_velocity"] or abs(n.start - step_time(k, stretches)) > recording["max_offset"]:
+            continue
+        if n.end - n.start < recording.get("min_length", 0):
             continue
         if k < 0 or (bars is not None and k >= bars * song.grid):
             continue

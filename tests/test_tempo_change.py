@@ -70,6 +70,11 @@ def test_the_midi_changes_tempo_at_the_bar_the_score_names(tmp_path: Path) -> No
     assert tempos == [(0, 120), (2 * 4 * 480, 150)]
 
 
+def test_a_note_shorter_than_the_recordings_minimum_is_no_strike() -> None:
+    kept = on_grid(song(), [note(1.0, BB3, length=0.01), note(1.25, DB4)])
+    assert [n.pitch for n in kept] == [DB4]
+
+
 def test_a_note_off_the_step_of_the_next_tempo_is_no_strike() -> None:
     # 4.96 s is near where the old tempo would put bar 3, but bar 3 starts at 5.1 s
     kept = on_grid(song(), [note(4.96, BB3), note(5.1, DB4)])
