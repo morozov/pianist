@@ -1,0 +1,426 @@
+[song]
+title = "Lithium"
+artist = "Evanescence"
+subtitle = "The keys part of the official multitrack, transcribed. Hands split by reach, fingers from PianoPlayer."
+
+[recording]
+# The intro is played freely, close to this tempo. Bar 1 starts this many
+# seconds into the keys part.
+start = 9.336
+bpm = 110.692
+# A transcribed note is kept only if it is at least this loud, sounds for at
+# least this many seconds and starts at most this many seconds off a grid step.
+# The transcription's notes shorter than 15 ms are no strikes.
+min_velocity = 35
+min_length = 0.05
+max_offset = 0.07
+
+# From bar 17 the band plays to a click at this exact tempo.
+[[recording.change]]
+bar = 17
+start = 44.128
+bpm = 117.993
+
+[score]
+bpm = 111
+key = "Bbm"
+held = ["L", "R"]
+
+# Sections by the keys' figures: A the rising arpeggio, B the riff on B flat,
+# C the riff on G flat, D the broken chords, E the bridge.
+section = [
+  { bar = 1, name = "A" },
+  { bar = 17, name = "B" },
+  { bar = 23, name = "C" },
+  { bar = 27, name = "B" },
+  { bar = 31, name = "C" },
+  { bar = 35, name = "D" },
+  { bar = 39, name = "A" },
+  { bar = 55, name = "E" },
+  { bar = 69, name = "B" },
+  { bar = 75, name = "C" },
+  { bar = 79, name = "B" },
+  { bar = 83, name = "C" },
+  { bar = 87, name = "D" },
+  { bar = 91, name = "A" },
+]
+
+# Bars where the right hand takes every note from a key up. In the arpeggio,
+# the left hand plays the notes below A3: the figure's first three in bars 1
+# and 2. In the riff, the right hand plays everything above the bass octaves.
+# In the broken chords and the bridge, the left hand plays the broken chord up
+# to B3 and the right hand the rest. In bar 59 the left hand keeps its D flat
+# octaves, so the right hand is free for the melody's leaps.
+hands = [
+  { first = 1, last = 16, right_from = "A3" },
+  { first = 17, last = 34, right_from = "Gb3" },
+  { first = 35, last = 38, right_from = "C4" },
+  { first = 39, last = 54, right_from = "A3" },
+  { first = 55, last = 58, right_from = "C4" },
+  { first = 59, last = 59, right_from = "Eb4" },
+  { first = 60, last = 68, right_from = "C4" },
+  { first = 69, last = 86, right_from = "Gb3" },
+  { first = 87, last = 90, right_from = "C4" },
+  { first = 91, last = 105, right_from = "A3" },
+]
+
+# The harmony where it changes, by bar and beat (1 when left out), as roman
+# numerals in B flat minor. Each holds until the next.
+# - In the arpeggio, E flat minor holds for two bars: the pedal keeps its E flat.
+# - In the riff on G flat, G flat 3 is the riff's pedal tone, so the A flat
+#   under it is a plain A flat, not a seventh chord.
+# - In the bridge, the bass falls B flat, A flat, G flat: the A flat passes under
+#   B flat minor on its way to G flat.
+# - Passing tones get no symbol of their own.
+chord = [
+  { bar = 1, numeral = "i" },
+  { bar = 2, numeral = "VII" },
+  { bar = 3, numeral = "iv" },
+  { bar = 5, numeral = "i" },
+  { bar = 6, numeral = "VII" },
+  { bar = 7, numeral = "iv" },
+  { bar = 9, numeral = "i" },
+  { bar = 10, numeral = "VII" },
+  { bar = 11, numeral = "iv" },
+  { bar = 13, numeral = "i" },
+  { bar = 14, numeral = "VII" },
+  { bar = 15, numeral = "iv" },
+  { bar = 17, numeral = "i" },
+  { bar = 23, numeral = "VI" },
+  { bar = 26, numeral = "iv" },
+  { bar = 26, beat = 3, numeral = "VII" },
+  { bar = 27, numeral = "i" },
+  { bar = 31, numeral = "VI" },
+  { bar = 34, numeral = "iv" },
+  { bar = 34, beat = 3, numeral = "VII" },
+  { bar = 35, numeral = "i" },
+  { bar = 36, numeral = "VI" },
+  { bar = 37, numeral = "i" },
+  { bar = 38, numeral = "iv" },
+  { bar = 39, numeral = "i" },
+  { bar = 40, numeral = "VII" },
+  { bar = 41, numeral = "iv" },
+  { bar = 43, numeral = "i" },
+  { bar = 44, numeral = "VII" },
+  { bar = 45, numeral = "iv" },
+  { bar = 47, numeral = "i" },
+  { bar = 48, numeral = "VII" },
+  { bar = 49, numeral = "iv" },
+  { bar = 51, numeral = "i" },
+  { bar = 52, numeral = "VII" },
+  { bar = 53, numeral = "iv" },
+  { bar = 55, numeral = "VI" },
+  { bar = 56, numeral = "VII" },
+  { bar = 57, numeral = "i" },
+  { bar = 58, beat = 3, numeral = "i/7" },
+  { bar = 59, numeral = "VI" },
+  { bar = 60, numeral = "iv" },
+  { bar = 60, beat = 3, numeral = "VII" },
+  { bar = 61, numeral = "i" },
+  { bar = 62, beat = 3, numeral = "i/7" },
+  { bar = 63, numeral = "VI" },
+  { bar = 64, numeral = "V7" },
+  { bar = 65, numeral = "i" },
+  { bar = 66, beat = 3, numeral = "i/7" },
+  { bar = 67, numeral = "VI" },
+  { bar = 68, numeral = "iv" },
+  { bar = 68, beat = 3, numeral = "VII" },
+  { bar = 69, numeral = "i" },
+  { bar = 75, numeral = "VI" },
+  { bar = 78, numeral = "iv" },
+  { bar = 78, beat = 3, numeral = "VII" },
+  { bar = 79, numeral = "i" },
+  { bar = 83, numeral = "VI" },
+  { bar = 86, numeral = "iv" },
+  { bar = 86, beat = 3, numeral = "VII" },
+  { bar = 87, numeral = "i" },
+  { bar = 88, numeral = "VI" },
+  { bar = 89, numeral = "i" },
+  { bar = 90, numeral = "iv" },
+  { bar = 91, numeral = "i" },
+  { bar = 92, numeral = "VII" },
+  { bar = 93, numeral = "iv" },
+  { bar = 95, numeral = "i" },
+  { bar = 96, numeral = "VII" },
+  { bar = 97, numeral = "iv" },
+  { bar = 99, numeral = "i" },
+  { bar = 100, numeral = "VII" },
+  { bar = 101, numeral = "iv" },
+  { bar = 103, numeral = "i" },
+  { bar = 104, numeral = "VII" },
+  { bar = 105, numeral = "iv" },
+]
+
+[[score.change]]
+bar = 17
+bpm = 118
+
+[corrections]
+# The arpeggio's upper octaves that sound no louder than the harmonic of the note an
+# octave below, in one repeat of the figure only.
+drop = [
+  { note = "Eb5", bar = 7, beat = 2 },
+  { note = "Eb5", bar = 7, beat = 3 },
+  { note = "Bb4", bar = 8, beat = 1 },
+  { note = "Bb5", bar = 40, beat = 4, sixteenth = 3 },
+  { note = "Bb4", bar = 41, beat = 1, sixteenth = 3 },
+  { note = "Bb4", bar = 46, beat = 3 },
+  { note = "C5", bar = 46, beat = 3, sixteenth = 3 },
+  { note = "Bb3", bar = 47, beat = 1, sixteenth = 3 },
+  { note = "Bb3", bar = 91, beat = 1, sixteenth = 3 },
+  { note = "Bb3", bar = 95, beat = 1, sixteenth = 3 },
+  { note = "Ab4", bar = 100, beat = 2 },
+  { note = "C5", bar = 100, beat = 2, sixteenth = 3 },
+  { note = "Bb4", bar = 102, beat = 3 },
+# In the riff on G flat the left hand strikes its octave on the downbeat only:
+# the stem shows no attack on these restrikes. E flat 3 is the harmonic of the
+# E flat 2 below it.
+  { note = "Gb2", bar = 23, beat = 1, sixteenth = 3 },
+  { note = "Gb2", bar = 23, beat = 3, sixteenth = 3 },
+  { note = "Gb2", bar = 23, beat = 4 },
+  { note = "Gb2", bar = 23, beat = 4, sixteenth = 3 },
+  { note = "Gb2", bar = 24, beat = 1, sixteenth = 3 },
+  { note = "Gb2", bar = 24, beat = 2, sixteenth = 3 },
+  { note = "Gb2", bar = 24, beat = 4, sixteenth = 3 },
+  { note = "Gb2", bar = 31, beat = 1, sixteenth = 3 },
+  { note = "Gb2", bar = 31, beat = 2, sixteenth = 3 },
+  { note = "Gb2", bar = 31, beat = 3, sixteenth = 3 },
+  { note = "Gb2", bar = 31, beat = 4, sixteenth = 3 },
+  { note = "Gb2", bar = 32, beat = 1, sixteenth = 3 },
+  { note = "Gb2", bar = 32, beat = 2, sixteenth = 3 },
+  { note = "Gb2", bar = 32, beat = 3, sixteenth = 3 },
+  { note = "Gb1", bar = 32, beat = 4, sixteenth = 3 },
+  { note = "Gb2", bar = 32, beat = 4, sixteenth = 3 },
+  { note = "Gb2", bar = 33, beat = 1, sixteenth = 3 },
+  { note = "Gb2", bar = 33, beat = 2, sixteenth = 3 },
+  { note = "Gb2", bar = 33, beat = 3, sixteenth = 3 },
+  { note = "Gb2", bar = 33, beat = 4, sixteenth = 3 },
+  { note = "Eb3", bar = 34, beat = 1 },
+  { note = "Gb1", bar = 75, beat = 1, sixteenth = 3 },
+  { note = "Gb2", bar = 75, beat = 1, sixteenth = 3 },
+  { note = "Gb2", bar = 75, beat = 3, sixteenth = 3 },
+  { note = "Gb2", bar = 77, beat = 1, sixteenth = 3 },
+  { note = "Gb2", bar = 77, beat = 3, sixteenth = 3 },
+  { note = "Eb3", bar = 78, beat = 1 },
+  { note = "Gb2", bar = 83, beat = 1, sixteenth = 3 },
+  { note = "Gb2", bar = 83, beat = 2, sixteenth = 3 },
+  { note = "Gb2", bar = 84, beat = 4, sixteenth = 3 },
+  { note = "Gb2", bar = 85, beat = 4, sixteenth = 3 },
+  { note = "Eb3", bar = 86, beat = 1 },
+# Octaves above the riff in one repeat only, quieter than the note below them.
+  { note = "Bb4", bar = 17, beat = 3 },
+  { note = "Bb4", bar = 30, beat = 1, sixteenth = 3 },
+  { note = "Bb4", bar = 30, beat = 2, sixteenth = 3 },
+  { note = "Bb4", bar = 30, beat = 3, sixteenth = 3 },
+  { note = "Bb4", bar = 70, beat = 1, sixteenth = 3 },
+  { note = "Bb5", bar = 70, beat = 4 },
+  { note = "Bb4", bar = 71, beat = 4, sixteenth = 3 },
+  { note = "Bb4", bar = 76, beat = 1 },
+# B flat 2 under a B flat 3 in one repeat only; the stem shows no attack.
+  { note = "Bb2", bar = 27, beat = 2, sixteenth = 3 },
+  { note = "Bb2", bar = 37, beat = 2 },
+  { note = "Bb2", bar = 73, beat = 1, sixteenth = 3 },
+  { note = "Bb2", bar = 87, beat = 3 },
+# Notes that stay flat while the note struck with them attacks, or that
+# repeat a note still ringing from the step before.
+  { note = "Db4", bar = 36, beat = 1, sixteenth = 3 },
+  { note = "Db4", bar = 36, beat = 3, sixteenth = 3 },
+  { note = "Bb4", bar = 58, beat = 2, sixteenth = 3 },
+  { note = "Bb4", bar = 87, beat = 4 },
+  { note = "Bb4", bar = 89, beat = 2, sixteenth = 3 },
+  { note = "Db4", bar = 59, beat = 1, sixteenth = 3 },
+]
+
+[fingering]
+clear_margin = 0.6
+
+# Fingers set by hand, by bar (from 1), grid step within the bar (from 0), hand and
+# note. Each figure's first occurrence is pinned; its repeats play like it.
+pins = [
+# The arpeggio: the left hand's first three notes, then the right hand from its thumb.
+  { bar = 1, step = 0, hand = "L", note = "Bb1", finger = 5 },
+  { bar = 1, step = 1, hand = "L", note = "Bb2", finger = 2 },
+  { bar = 1, step = 2, hand = "L", note = "F3", finger = 1 },
+  { bar = 1, step = 3, hand = "R", note = "Bb3", finger = 1 },
+  { bar = 1, step = 4, hand = "R", note = "Db4", finger = 2 },
+  { bar = 1, step = 5, hand = "R", note = "F4", finger = 3 },
+  { bar = 1, step = 6, hand = "R", note = "Bb4", finger = 5 },
+  { bar = 1, step = 7, hand = "R", note = "Ab4", finger = 4 },
+  { bar = 2, step = 0, hand = "L", note = "Ab2", finger = 5 },
+  { bar = 2, step = 1, hand = "L", note = "Eb3", finger = 2 },
+  { bar = 2, step = 2, hand = "L", note = "Ab3", finger = 1 },
+  { bar = 2, step = 3, hand = "R", note = "C4", finger = 1 },
+  { bar = 2, step = 4, hand = "R", note = "Eb4", finger = 2 },
+  { bar = 2, step = 5, hand = "R", note = "Ab4", finger = 3 },
+  { bar = 2, step = 6, hand = "R", note = "C5", finger = 5 },
+  { bar = 2, step = 7, hand = "R", note = "Bb4", finger = 4 },
+  { bar = 3, step = 0, hand = "L", note = "Eb3", finger = 5 },
+  { bar = 3, step = 1, hand = "R", note = "Bb3", finger = 1 },
+  { bar = 3, step = 2, hand = "R", note = "Eb4", finger = 3 },
+  { bar = 3, step = 3, hand = "R", note = "Bb3", finger = 1 },
+  { bar = 3, step = 4, hand = "R", note = "Eb4", finger = 3 },
+  { bar = 3, step = 5, hand = "R", note = "F4", finger = 4 },
+  { bar = 3, step = 6, hand = "R", note = "Eb4", finger = 3 },
+  { bar = 3, step = 7, hand = "R", note = "Gb4", finger = 5 },
+  { bar = 4, step = 0, hand = "R", note = "Bb3", finger = 1 },
+  { bar = 4, step = 1, hand = "R", note = "F4", finger = 4 },
+  { bar = 4, step = 2, hand = "R", note = "Bb3", finger = 1 },
+  { bar = 4, step = 3, hand = "R", note = "Eb4", finger = 3 },
+  { bar = 4, step = 4, hand = "R", note = "Bb3", finger = 1 },
+  { bar = 4, step = 5, hand = "R", note = "Db4", finger = 2 },
+  { bar = 4, step = 6, hand = "R", note = "F4", finger = 4 },
+  { bar = 4, step = 7, hand = "R", note = "Bb3", finger = 1 },
+  { bar = 8, step = 0, hand = "R", note = "Bb3", finger = 1 },
+  { bar = 8, step = 1, hand = "R", note = "F4", finger = 4 },
+  { bar = 8, step = 2, hand = "R", note = "Bb3", finger = 1 },
+  { bar = 8, step = 3, hand = "R", note = "F4", finger = 4 },
+  { bar = 8, step = 4, hand = "R", note = "Bb3", finger = 1 },
+  { bar = 8, step = 5, hand = "R", note = "C4", finger = 2 },
+  { bar = 8, step = 6, hand = "R", note = "Db4", finger = 3 },
+  { bar = 8, step = 7, hand = "R", note = "Bb3", finger = 1 },
+  { bar = 13, step = 3, hand = "R", note = "Bb3", finger = 1 },
+  { bar = 13, step = 4, hand = "R", note = "Db4", finger = 2 },
+  { bar = 13, step = 5, hand = "R", note = "F4", finger = 3 },
+  { bar = 13, step = 6, hand = "R", note = "Bb4", finger = 4 },
+  { bar = 13, step = 7, hand = "R", note = "C5", finger = 5 },
+  { bar = 14, step = 3, hand = "R", note = "C4", finger = 1 },
+  { bar = 14, step = 4, hand = "R", note = "Db5", finger = 5 },
+  { bar = 14, step = 5, hand = "R", note = "C5", finger = 4 },
+  { bar = 14, step = 6, hand = "R", note = "Ab4", finger = 2 },
+  { bar = 14, step = 7, hand = "R", note = "Bb4", finger = 3 },
+  { bar = 15, step = 0, hand = "L", note = "Eb3", finger = 5 },
+  { bar = 15, step = 7, hand = "L", note = "Eb3", finger = 5 },
+  { bar = 15, step = 1, hand = "R", note = "Bb3", finger = 1 },
+  { bar = 15, step = 2, hand = "R", note = "Eb4", finger = 3 },
+  { bar = 15, step = 3, hand = "R", note = "Bb3", finger = 1 },
+  { bar = 15, step = 4, hand = "R", note = "Eb4", finger = 3 },
+  { bar = 15, step = 5, hand = "R", note = "F4", finger = 4 },
+  { bar = 15, step = 6, hand = "R", note = "Eb4", finger = 3 },
+  { bar = 15, step = 7, hand = "R", note = "Bb3", finger = 1 },
+  { bar = 15, step = 7, hand = "R", note = "Gb4", finger = 5 },
+  { bar = 91, step = 0, hand = "R", note = "F4", finger = 1 },
+  { bar = 91, step = 0, hand = "R", note = "F5", finger = 5 },
+  { bar = 91, step = 3, hand = "R", note = "Bb3", finger = 1 },
+  { bar = 91, step = 4, hand = "R", note = "Db4", finger = 2 },
+  { bar = 91, step = 5, hand = "R", note = "F4", finger = 3 },
+  { bar = 91, step = 6, hand = "R", note = "Bb4", finger = 5 },
+  { bar = 91, step = 7, hand = "R", note = "Ab4", finger = 4 },
+# The riff on B flat: the thumb on the B flat 3 pedal, the little finger on B flat 4.
+  { bar = 17, step = 0, hand = "L", note = "Bb1", finger = 5 },
+  { bar = 17, step = 0, hand = "L", note = "Bb2", finger = 1 },
+  { bar = 17, step = 1, hand = "R", note = "Bb3", finger = 1 },
+  { bar = 17, step = 2, hand = "R", note = "Bb4", finger = 5 },
+  { bar = 17, step = 3, hand = "R", note = "Bb3", finger = 1 },
+  { bar = 17, step = 4, hand = "R", note = "Ab4", finger = 4 },
+  { bar = 17, step = 5, hand = "R", note = "Bb3", finger = 1 },
+  { bar = 17, step = 6, hand = "R", note = "Bb4", finger = 5 },
+  { bar = 17, step = 7, hand = "R", note = "Bb3", finger = 1 },
+  { bar = 18, step = 0, hand = "R", note = "Gb4", finger = 4 },
+  { bar = 18, step = 1, hand = "R", note = "Bb3", finger = 1 },
+  { bar = 18, step = 2, hand = "R", note = "Bb4", finger = 5 },
+  { bar = 18, step = 3, hand = "R", note = "Bb3", finger = 1 },
+  { bar = 18, step = 4, hand = "R", note = "F4", finger = 3 },
+  { bar = 18, step = 5, hand = "R", note = "Bb3", finger = 1 },
+  { bar = 18, step = 6, hand = "R", note = "Bb4", finger = 5 },
+  { bar = 18, step = 7, hand = "R", note = "Bb3", finger = 1 },
+# The riff on G flat: the thumb on the G flat 3 pedal, a finger for each key above it.
+  { bar = 23, step = 0, hand = "L", note = "Gb1", finger = 5 },
+  { bar = 23, step = 0, hand = "L", note = "Gb2", finger = 1 },
+  { bar = 23, step = 1, hand = "R", note = "Gb3", finger = 1 },
+  { bar = 23, step = 2, hand = "R", note = "Bb3", finger = 2 },
+  { bar = 23, step = 3, hand = "R", note = "Gb3", finger = 1 },
+  { bar = 23, step = 4, hand = "R", note = "Eb4", finger = 5 },
+  { bar = 23, step = 5, hand = "R", note = "Gb3", finger = 1 },
+  { bar = 23, step = 6, hand = "R", note = "Bb3", finger = 2 },
+  { bar = 23, step = 7, hand = "R", note = "Gb3", finger = 1 },
+  { bar = 24, step = 0, hand = "R", note = "Db4", finger = 4 },
+  { bar = 24, step = 1, hand = "R", note = "Gb3", finger = 1 },
+  { bar = 24, step = 2, hand = "R", note = "Bb3", finger = 2 },
+  { bar = 24, step = 3, hand = "R", note = "Gb3", finger = 1 },
+  { bar = 24, step = 4, hand = "R", note = "C4", finger = 3 },
+  { bar = 24, step = 5, hand = "R", note = "Gb3", finger = 1 },
+  { bar = 24, step = 6, hand = "R", note = "Db4", finger = 4 },
+  { bar = 24, step = 7, hand = "R", note = "Gb3", finger = 1 },
+  { bar = 25, step = 1, hand = "R", note = "Gb3", finger = 1 },
+  { bar = 25, step = 2, hand = "R", note = "Bb3", finger = 2 },
+  { bar = 25, step = 3, hand = "R", note = "Gb3", finger = 1 },
+  { bar = 25, step = 4, hand = "R", note = "Db4", finger = 4 },
+  { bar = 25, step = 5, hand = "R", note = "Gb3", finger = 1 },
+  { bar = 25, step = 6, hand = "R", note = "C4", finger = 3 },
+  { bar = 25, step = 7, hand = "R", note = "Gb3", finger = 1 },
+  { bar = 26, step = 0, hand = "L", note = "Eb1", finger = 5 },
+  { bar = 26, step = 0, hand = "L", note = "Eb2", finger = 1 },
+  { bar = 26, step = 4, hand = "L", note = "Ab1", finger = 5 },
+  { bar = 26, step = 4, hand = "L", note = "Ab2", finger = 1 },
+# The broken chords.
+  { bar = 35, step = 0, hand = "L", note = "Bb2", finger = 5 },
+  { bar = 35, step = 1, hand = "L", note = "F3", finger = 2 },
+  { bar = 35, step = 2, hand = "L", note = "Bb3", finger = 1 },
+  { bar = 35, step = 4, hand = "L", note = "Bb3", finger = 1 },
+  { bar = 35, step = 5, hand = "L", note = "F3", finger = 2 },
+  { bar = 35, step = 7, hand = "L", note = "Bb2", finger = 3 },
+  { bar = 35, step = 0, hand = "R", note = "F4", finger = 4 },
+  { bar = 35, step = 3, hand = "R", note = "Db4", finger = 2 },
+  { bar = 35, step = 6, hand = "R", note = "C4", finger = 1 },
+  { bar = 36, step = 0, hand = "L", note = "Gb2", finger = 5 },
+  { bar = 36, step = 1, hand = "L", note = "Db3", finger = 2 },
+  { bar = 36, step = 2, hand = "L", note = "Gb3", finger = 1 },
+  { bar = 36, step = 4, hand = "L", note = "Gb3", finger = 1 },
+  { bar = 36, step = 5, hand = "L", note = "Db3", finger = 2 },
+  { bar = 36, step = 7, hand = "L", note = "Gb3", finger = 1 },
+  { bar = 36, step = 0, hand = "R", note = "Eb4", finger = 3 },
+  { bar = 36, step = 3, hand = "R", note = "Db4", finger = 2 },
+  { bar = 36, step = 6, hand = "R", note = "Eb4", finger = 3 },
+  { bar = 38, step = 0, hand = "L", note = "Eb2", finger = 5 },
+  { bar = 38, step = 1, hand = "L", note = "Bb2", finger = 3 },
+  { bar = 38, step = 2, hand = "L", note = "Eb3", finger = 2 },
+  { bar = 38, step = 3, hand = "L", note = "F3", finger = 1 },
+  { bar = 38, step = 4, hand = "L", note = "Eb3", finger = 2 },
+  { bar = 38, step = 5, hand = "L", note = "Bb2", finger = 3 },
+  { bar = 38, step = 6, hand = "L", note = "Gb3", finger = 1 },
+  { bar = 38, step = 7, hand = "L", note = "Bb2", finger = 3 },
+# The bridge, where PianoPlayer crosses fingers or moves the hand without need.
+  { bar = 58, step = 7, hand = "R", note = "Ab4", finger = 1 },
+  { bar = 59, step = 0, hand = "R", note = "Ab5", finger = 5 },
+  { bar = 59, step = 3, hand = "R", note = "Gb4", finger = 1 },
+  { bar = 59, step = 4, hand = "R", note = "Gb5", finger = 5 },
+  { bar = 59, step = 6, hand = "L", note = "Bb3", finger = 1 },
+  { bar = 59, step = 7, hand = "L", note = "Db3", finger = 5 },
+  { bar = 67, step = 5, hand = "L", note = "Gb3", finger = 2 },
+  { bar = 67, step = 6, hand = "L", note = "Db3", finger = 3 },
+  { bar = 67, step = 7, hand = "L", note = "Gb2", finger = 5 },
+  { bar = 62, step = 0, hand = "L", note = "Bb2", finger = 5 },
+  { bar = 62, step = 1, hand = "L", note = "Bb3", finger = 1 },
+  { bar = 62, step = 2, hand = "L", note = "F3", finger = 2 },
+  { bar = 62, step = 3, hand = "L", note = "Bb2", finger = 5 },
+  { bar = 62, step = 3, hand = "L", note = "Bb3", finger = 1 },
+  { bar = 62, step = 4, hand = "L", note = "Ab2", finger = 5 },
+  { bar = 62, step = 5, hand = "L", note = "Ab3", finger = 1 },
+  { bar = 62, step = 6, hand = "L", note = "F3", finger = 2 },
+  { bar = 62, step = 7, hand = "L", note = "Ab2", finger = 5 },
+  { bar = 64, step = 0, hand = "R", note = "A3", finger = 1 },
+  { bar = 64, step = 0, hand = "R", note = "Gb4", finger = 5 },
+  { bar = 64, step = 3, hand = "R", note = "F4", finger = 4 },
+  { bar = 64, step = 6, hand = "R", note = "Eb4", finger = 3 },
+  { bar = 65, step = 0, hand = "R", note = "Db4", finger = 1 },
+  { bar = 65, step = 0, hand = "R", note = "Gb4", finger = 4 },
+  { bar = 65, step = 3, hand = "R", note = "Db4", finger = 1 },
+  { bar = 65, step = 3, hand = "R", note = "F4", finger = 3 },
+  { bar = 65, step = 6, hand = "R", note = "Db4", finger = 1 },
+  { bar = 90, step = 0, hand = "L", note = "Eb2", finger = 5 },
+  { bar = 90, step = 1, hand = "L", note = "Bb2", finger = 5 },
+  { bar = 90, step = 1, hand = "L", note = "Bb3", finger = 1 },
+  { bar = 90, step = 2, hand = "L", note = "Eb3", finger = 3 },
+  { bar = 90, step = 3, hand = "L", note = "Bb3", finger = 1 },
+  { bar = 90, step = 4, hand = "L", note = "Eb3", finger = 3 },
+  { bar = 90, step = 5, hand = "L", note = "Bb2", finger = 5 },
+  { bar = 90, step = 7, hand = "L", note = "Eb3", finger = 3 },
+  { bar = 38, step = 0, hand = "R", note = "Eb4", finger = 1 },
+  { bar = 38, step = 3, hand = "R", note = "F4", finger = 2 },
+  { bar = 38, step = 6, hand = "R", note = "Gb4", finger = 3 },
+]
+
+[player]
+# The keys part opens with 9.3 seconds of silence. The player cuts it and
+# starts this many seconds before the first note.
+recording_lead_in = 1.0

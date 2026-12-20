@@ -9,7 +9,7 @@ Pianist turns a piano performance into practice material:
 The notes come from the recording, through ByteDance's piano transcription model. A song starts from one of two sources:
 
 - a video of a solo piano performance: each note's hand and finger come from the video, through MediaPipe hand tracking, and PianoPlayer fills in the fingers the video does not show clearly;
-- a full studio recording: Demucs separates the piano part from the other instruments, the hands are split by reach, and PianoPlayer chooses every finger.
+- a studio recording: Demucs separates the piano part from the other instruments, unless the recording is the keys part of a multitrack already. The hands are split by reach, and PianoPlayer chooses every finger.
 
 ## Player
 
@@ -75,6 +75,14 @@ PATH="$PWD/.venv-demucs/bin:$PATH" .venv/bin/pianist separate aleshka recording.
 .venv/bin/pianist build aleshka
 ```
 
+A keys part from a multitrack needs no separation. Convert it to mono 44.1 kHz WAV in the song's `cache/` folder and transcribe it:
+
+```bash
+ffmpeg -i keys.mp3 -map 0:a -ac 1 -ar 44100 songs/lithium/cache/audio.wav
+.venv/bin/pianist transcribe lithium
+.venv/bin/pianist build lithium
+```
+
 Guitar Pro drops the sustain pedal when it imports MusicXML. To get a Guitar Pro file with the pedal, import `<id>.musicxml` into Guitar Pro 8, save it as a `.gp` file, and run:
 
 ```bash
@@ -94,5 +102,7 @@ This runs mypy in strict mode, Ruff lint and format checks, and the tests. One t
 "Right Back" is by Yuri Kane. The transcription in `songs/right-back/` is made from the piano cover performance at https://www.youtube.com/watch?v=82tcVr9NukQ.
 
 «Алёшка» is by Руки Вверх!. The transcription in `songs/aleshka/` is made from the piano part of the original recording.
+
+"Lithium" is by Evanescence. The transcription in `songs/lithium/` is made from the keys part of the official multitrack.
 
 The MIT license covers the code, not the songs.
