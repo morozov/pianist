@@ -153,6 +153,40 @@ def on_grid(song: Song, notes: list[Any]) -> list[Any]:
     return kept
 
 
+def split_at(song: Song, left: list[Any], right: list[Any]) -> tuple[list[Any], list[Any]]:
+    """In the bars each [[score.hands]] names, give the right hand every note from its `right_from` up.
+
+    The left hand gets the rest of the notes in those bars. Where one hand's notes on a
+    step span more than REACH, its outer notes go to the other hand. Each [[score.hands]]
+    names its bars from `first` to `last`, counted from 1.
+    """
+    from .quantize import position
+
+    ranges = [
+        (int(h["first"]), int(h["last"]), note_pitch(h["right_from"])) for h in song.config["score"].get("hands", [])
+    ]
+    if not ranges:
+        return left, right
+    stretches = song.stretches
+    out: dict[str, list[Any]] = {"L": [], "R": []}
+    chords: dict[tuple[int, str], list[Any]] = {}
+    for hand, notes in (("L", left), ("R", right)):
+        for n in notes:
+            step = round(position(n.start, stretches))
+            split = next((pitch for first, last, pitch in ranges if first <= step // song.grid + 1 <= last), None)
+            if split is None:
+                out[hand].append(n)
+            else:
+                chords.setdefault((step, "R" if n.pitch >= split else "L"), []).append(n)
+    # A chord one hand cannot span gives its outer notes to the other hand: the left hand's top, the right's bottom.
+    for (_, hand), chord in chords.items():
+        chord.sort(key=lambda n: n.pitch)
+        while chord[-1].pitch - chord[0].pitch > REACH:
+            out["R" if hand == "L" else "L"].append(chord.pop() if hand == "L" else chord.pop(0))
+        out[hand] += chord
+    return sorted(out["L"], key=lambda n: (n.start, n.pitch)), sorted(out["R"], key=lambda n: (n.start, n.pitch))
+
+
 def sheet_step(song: Song, fix: dict[str, Any]) -> int:
     """The grid step of a correction's place on the sheet: `bar`, `beat` and `sixteenth`, each from 1."""
     sixteenths = int((fix["bar"] - 1) * 16 + (fix["beat"] - 1) * 4 + fix.get("sixteenth", 1) - 1)
@@ -225,6 +259,7 @@ def assign(song: Song) -> tuple[int, int]:
             hands = split_by_reach(part, quick=1.5 * s.step, hold=beat, bar=4 * beat, together=s.step / 2)
             left += hands[0]
             right += hands[1]
+        left, right = split_at(song, left, right)
     out = pretty_midi.PrettyMIDI(resolution=midi.resolution)
     for name, part in (("Right Hand", right), ("Left Hand", left)):
         track = pretty_midi.Instrument(program=0, name=name)

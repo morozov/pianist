@@ -1,4 +1,4 @@
-"""A song whose recording changes tempo, written in a flat key, with sections it names."""
+"""A song whose recording changes tempo, written in a flat key, with sections and hand splits it names."""
 
 from pathlib import Path
 from types import SimpleNamespace
@@ -8,7 +8,7 @@ import mido
 import numpy as np
 
 from pianist.engrave import pitch_xml, section_layout
-from pianist.hands import on_grid
+from pianist.hands import on_grid, split_at
 from pianist.quantize import steady_grid, write
 from pianist.song import Song, note_pitch
 
@@ -86,6 +86,16 @@ def test_named_sections_start_lines_of_four_bars() -> None:
     assert sections == {0: "A", 6: "B"}
 
 
+def test_a_split_point_gives_the_right_hand_every_note_from_it_up_in_its_bars_only() -> None:
+    first_bar = [note(1.0, BB1), note(1.25, GB3), note(1.5, BB3)]
+    third_bar = [note(5.1, BB1), note(5.3, GB3)]
+    left, right = split_at(
+        song({"hands": [{"first": 1, "last": 1, "right_from": "Gb3"}]}), [*first_bar, *third_bar], []
+    )
+    assert [(n.start, n.pitch) for n in right] == [(1.25, GB3), (1.5, BB3)]
+    assert [(n.start, n.pitch) for n in left] == [(1.0, BB1), (5.1, BB1), (5.3, GB3)]
+
+
 def test_a_note_shorter_than_the_recordings_minimum_is_no_strike() -> None:
     kept = on_grid(song(), [note(1.0, BB3, length=0.01), note(1.25, DB4)])
     assert [n.pitch for n in kept] == [DB4]
@@ -118,6 +128,14 @@ def test_a_change_to_a_slower_tempo_is_no_held_bar(tmp_path: Path) -> None:
     tempos = [round(mido.tempo2bpm(m.tempo)) for m in mido.MidiFile(str(path)).tracks[0] if m.type == "set_tempo"]
     assert tempos == [120, 60]
     assert read_midi(str(path), 8, slower.tempos)[3] is None
+
+
+def test_a_split_point_chord_too_wide_for_the_left_hand_gives_its_top_note_to_the_right() -> None:
+    GB2, GB4 = 42, 66
+    split = song({"hands": [{"first": 1, "last": 1, "right_from": "Eb4"}]})
+    left, right = split_at(split, [note(1.0, GB2), note(1.0, GB3), note(1.0, DB4)], [note(1.0, GB4)])
+    assert [n.pitch for n in left] == [GB2, GB3]
+    assert [n.pitch for n in right] == [DB4, GB4]
 
 
 def test_a_recording_that_slows_under_a_steady_score_tempo_holds_no_bar(tmp_path: Path) -> None:
