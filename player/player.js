@@ -30,17 +30,78 @@ function barBeat(t) {
 const NAMES = DATA.flats ? ["C","D♭","D","E♭","E","F","G♭","G","A♭","A","B♭","B"]
                          : ["C","C♯","D","D♯","E","F","F♯","G","G♯","A","A♯","B"];
 const isBlack = p => [1,3,6,8,10].includes(p % 12);
-// The keyboard spans G2..E6, widened to a white key past the song's lowest and highest notes.
-const pitches = DATA.notes.map(n => n[2]);
-let LOW = Math.min(43, Math.min(...pitches) - 1), HIGH = Math.max(88, Math.max(...pitches) + 1);
+// The keyboard spans G2..E6, widened to a white key past the song's lowest and
+// highest notes. With chord labels, layout() widens it further down, as far as
+// A0, until the keys below the lowest note are as wide as the labels.
+const pitches = DATA.notes.map(n => n[2]), LOWEST = Math.min(...pitches);
+let LOW = Math.min(43, LOWEST - 1), HIGH = Math.max(88, Math.max(...pitches) + 1);
 while (isBlack(LOW)) LOW--;
 while (isBlack(HIGH)) HIGH++;
+const FIRST_LOW = LOW;
 const nameOf = p => NAMES[p % 12] + (Math.floor(p / 12) - 1);
 
 const $ = id => document.getElementById(id);
 $("title").textContent = song.title;
-$("subtitle").textContent = `${song.artist} · ${song.subtitle}`;
+$("subtitle").textContent = [song.artist, song.key, song.subtitle].filter(Boolean).join(" · ");
 const canvas = $("roll"), ctx2d = canvas.getContext("2d");
+
+// ---------- chords: each a roman numeral and a chord symbol, from its time until the next ----------
+const HARMONY = (DATA.chords || []).map(([t, numeral, name, beat]) => ({ t, numeral, name, beat }));
+const harmonyAt = t => HARMONY.findLast(h => h.t <= t + 1e-3) || null;
+// A chord's label as two columns of text runs: the roman numeral in a serif, as
+// analysis prints it, then the chord symbol, as a lead sheet prints it. Each run
+// gives its size and its raise as a share of the label's size.
+function chordRuns(h) {
+  const [, acc, roman, seventh, degree] = h.numeral.match(/^([♭♯]?)([ivIV]+)(7?)(?:\/([♭♯]?[1-7]))?$/);
+  const [, root, rootAcc, minor, sym7, bass, bassAcc] = h.name.match(/^([A-G])([♭♯]?)(m?)(7?)(?:\/([A-G])([♭♯]?))?$/);
+  const serif = (text, size, raise = 0, muted = false) => ({ text, size, raise, muted, serif: true });
+  const sans = (text, size, raise = 0, muted = false) => ({ text, size, raise, muted, serif: false });
+  const keep = runs => runs.filter(r => r && r.text);
+  return [
+    keep([acc && serif(acc, 0.8, 0.35), serif(roman, 1.25), seventh && serif(seventh, 0.7, 0.5),
+      degree && serif("/" + degree, 0.85, 0, true)]),
+    keep([sans(root, 1), rootAcc && sans(rootAcc, 0.7, 0.35), minor && sans("m", 0.85), sym7 && sans(sym7, 0.6, 0.45),
+      bass && sans("/" + bass, 0.75, -0.12, true), bassAcc && sans(bassAcc, 0.55, 0.1, true)]),
+  ];
+}
+// The labels' size: CHORD_SIZE, unless layout() shrinks them to fit below the lowest note; 0 hides them.
+const CHORD_SIZE = 24, CHORD_MIN = 10, CHORD_GAP = 8, CHORD_PAD = 5;
+let chordSize = CHORD_SIZE;
+const runFont = r => `600 ${Math.round(chordSize * r.size)}px ${r.serif ? FONT_SERIF : FONT_BODY}`;
+const runsWidth = runs => runs.reduce((w, r) => { ctx2d.font = runFont(r); return w + ctx2d.measureText(r.text).width; }, 0);
+// The width of each column: the widest numeral and the widest symbol of the
+// song, so every label lines up. Measured again once the fonts have loaded.
+let chordColumns = null;
+document.fonts.addEventListener("loadingdone", () => { chordColumns = null; layout(); });
+function columns() {
+  if (!chordColumns) {
+    chordColumns = [0, 0];
+    for (const h of HARMONY) chordRuns(h).forEach((runs, k) => { chordColumns[k] = Math.max(chordColumns[k], runsWidth(runs)); });
+  }
+  return chordColumns;
+}
+// The width the labels take at the left of the roll, over keys the song does not play; 0 without chords.
+const chordLane = () => { if (!HARMONY.length) return 0; const [numW, symW] = columns(); return CHORD_PAD * 2 + numW + CHORD_GAP + symW; };
+// Draws a chord's label in the lane with its baseline at y: the numeral
+// right-aligned against the symbol, so every symbol starts at one x. `now`
+// draws it in full color. Its backing reaches down to `bottom`, below the
+// baseline when that is lower.
+function drawChord(h, y, now, bottom = y + 4) {
+  const [numW] = columns(), top = y - chordSize * 1.35, lane = chordLane();
+  ctx2d.fillStyle = C.stage; ctx2d.fillRect(0, top - CHORD_PAD / 2, lane, Math.max(y + 4, bottom) - (top - CHORD_PAD / 2));
+  ctx2d.textAlign = "left"; ctx2d.textBaseline = "alphabetic";
+  const [numeral, symbol] = chordRuns(h);
+  let cx = CHORD_PAD + numW - runsWidth(numeral);
+  for (const [runs, start] of [[numeral, cx], [symbol, CHORD_PAD + numW + CHORD_GAP]]) {
+    cx = start;
+    for (const r of runs) {
+      ctx2d.font = runFont(r);
+      ctx2d.fillStyle = now && !r.muted ? C.fg : C.muted;
+      ctx2d.fillText(r.text, cx, y - r.raise * chordSize);
+      cx += ctx2d.measureText(r.text).width;
+    }
+  }
+}
 const state = { t: 0, playing: false, speed: 1, show: { L: true, R: true }, hear: { L: true, R: true }, color: "finger", loopA: null, loopB: null };
 
 // ---------- practice: wait for the player's keys ----------
@@ -112,6 +173,17 @@ function layout() {
   W = r.width; H = r.height;
   canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
   ctx2d.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const whitesFrom = low => { let n = 0; for (let p = low; p <= HIGH; p++) if (!isBlack(p)) n++; return n; };
+  chordSize = CHORD_SIZE; chordColumns = null;
+  const lane = chordLane();
+  LOW = FIRST_LOW;
+  // where the lowest note's key starts: a black key reaches into the white key below it
+  const lowestX = low => (whitesFrom(low) - whitesFrom(LOWEST) - (isBlack(LOWEST) ? 0.31 : 0)) * W / whitesFrom(low);
+  while (LOW > 21 && lowestX(LOW) < lane) { LOW--; while (isBlack(LOW)) LOW--; }
+  // the labels never cover a key the song plays: past A0 they shrink, and below CHORD_MIN they are hidden
+  while (HARMONY.length && chordSize && chordLane() > lowestX(LOW)) {
+    chordSize = chordSize > CHORD_MIN ? chordSize - 1 : 0; chordColumns = null;
+  }
   const whites = []; for (let p = LOW; p <= HIGH; p++) if (!isBlack(p)) whites.push(p);
   whiteW = W / whites.length;
   KB = Math.min(150, Math.max(90, whiteW * 5.2));
@@ -125,6 +197,7 @@ function layout() {
 }
 const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
 let C = {};
+const FONT_SERIF = css("--font-serif"), FONT_BODY = css("--font-body");
 function readColors() { setTimeout(drawHandIcon);  for (const k of ["stage","panel","grid","left","right","left-soft","right-soft","key-white","key-black","key-edge","hit","muted","fg","loop","pedal"]) C[k] = css("--" + k); }
 
 // ---------- drawing ----------
@@ -154,7 +227,8 @@ function draw() {
       if (b < g.lo || b >= g.hi || !inView(b + g.shift)) return;
       const y = rollH - (b + g.shift - t) * pps;
       ctx2d.fillStyle = C.muted; ctx2d.fillRect(0, y, W, 1);
-      ctx2d.fillText("Bar " + (i + 1), 4, y - 2);
+      if (HARMONY.length) { ctx2d.textAlign = "right"; ctx2d.fillText("Bar " + (i + 1), W - 4, y - 2); ctx2d.textAlign = "left"; }
+      else ctx2d.fillText("Bar " + (i + 1), 4, y - 2);
     });
   }
   // notes, black keys drawn last so they sit on top; each cut off at its loop end
@@ -175,6 +249,35 @@ function draw() {
     else { ctx2d.strokeStyle = C.stage; ctx2d.lineWidth = 1; ctx2d.stroke(); }
   }
   ctx2d.textAlign = "left";
+  // chords: each coming chord sits on its change line and falls with it; the
+  // chord sounding now is pinned to the bottom of the roll until the next one,
+  // reaching it, pushes it down under the keyboard
+  if (HARMONY.length && chordSize) {
+    const lineY = d => rollH - (d - t) * pps, lift = chordSize * 1.35 + CHORD_PAD + 4;
+    const coming = [];
+    for (const g of segs) {
+      const shown = HARMONY.filter(h => h.t >= g.lo && h.t < g.hi);
+      const first = g.shift ? harmonyAt(g.lo) : null;
+      if (first && first.t < g.lo) shown.unshift({ ...first, t: g.lo });
+      // a loop's repeat shows its first chord only if the harmony changes at the wrap
+      const before = g.shift ? harmonyAt(state.loopB - 0.01) : null;
+      if (before && shown.length && shown[0].t <= g.lo + 1e-3 && shown[0].name === before.name) shown.shift();
+      for (const h of shown) {
+        const d = h.t + g.shift;
+        if (d > t + 1e-3 && inView(d)) coming.push({ h, line: lineY(d), y: lineY(d) - 5 });
+      }
+    }
+    ctx2d.save(); ctx2d.beginPath(); ctx2d.rect(0, 0, W, rollH); ctx2d.clip();
+    for (const c of coming) {
+      // a change within a bar has no bar line, so it gets a line under its label
+      if (c.h.beat > 1) { ctx2d.fillStyle = C.muted; ctx2d.fillRect(0, c.line, chordLane(), 1); }
+      drawChord(c.h, c.y, false);
+    }
+    const now = harmonyAt(t);
+    // the backing of the chord sounding now reaches the hit line, so no line shows under it
+    if (now) drawChord(now, Math.max(rollH - 14, Math.max(-Infinity, ...coming.map(c => c.y)) + lift), true, rollH - 2);
+    ctx2d.restore();
+  }
   // hit line
   ctx2d.fillStyle = C.hit; ctx2d.fillRect(0, rollH - 2, W, 2);
   // keyboard

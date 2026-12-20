@@ -13,7 +13,7 @@ from xml.sax.saxutils import escape
 
 import mido
 
-from .song import Song
+from .song import QUALITIES, Chord, Song
 
 TREBLE_FLOOR = 57  # A3
 STEPS = ["C", "C", "D", "D", "E", "F", "F", "G", "G", "A", "A", "B"]
@@ -50,6 +50,13 @@ def fifths(key: str) -> int:
     major = (names[tonic] + (3 if minor else 0)) % 12
     count = major * 7 % 12
     return count - 12 if count > 6 else count
+
+
+def key_name(key: str) -> str:
+    """A key as a reader names it: "Bbm" is "B♭ minor", "F#" is "F♯ major"."""
+    minor = key.endswith("m")
+    tonic = (key[:-1] if minor else key).replace("b", "♭").replace("#", "♯")
+    return f"{tonic} {'minor' if minor else 'major'}"
 
 
 def key_xml(key: str) -> str:
@@ -367,6 +374,23 @@ def pieces(length: int, bar: int) -> list[int]:
     return out
 
 
+def name_xml(name: str, tag: str) -> str:
+    """The step and alter of a note name such as "Bb", as <root> or <bass> content: `tag` is "root" or "bass"."""
+    alter = {"b": -1, "#": 1}.get(name[1:], 0)
+    shown = f"<{tag}-alter>{alter}</{tag}-alter>" if alter else ""
+    return f"<{tag}-step>{name[0]}</{tag}-step>{shown}"
+
+
+def harmony_xml(chord: Chord, offset: int) -> str:
+    """A chord symbol above the right hand's staff, `offset` divisions after the cursor."""
+    bass = f"<bass>{name_xml(chord.bass, 'bass')}</bass>" if chord.bass else ""
+    shift = f"<offset>{offset}</offset>" if offset else ""
+    return (
+        f'<harmony placement="above"><root>{name_xml(chord.root, "root")}</root>'
+        f'<kind text="{chord.quality}">{QUALITIES[chord.quality]}</kind>{bass}{shift}<staff>1</staff></harmony>'
+    )
+
+
 def direction_xml(body: str, placement: str, staff: int, sound: str = "") -> str:
     return (
         f'<direction placement="{placement}"><direction-type>{body}</direction-type>'
@@ -443,6 +467,9 @@ def measure_xml(
         parts.append(f'<sound tempo="{bpm}"/>')
     if b in sections:
         parts.append(direction_xml(f"<rehearsal>{sections[b]}</rehearsal>", "above", 1))
+    for chord in song.chords:
+        if chord.step // bar == b:
+            parts.append(harmony_xml(chord, chord.step % bar))
 
     line = {} if b == held_bar else hands_line(grid, b, bar)
     if b == held_bar:
@@ -480,6 +507,9 @@ def measure_xml(
 def engrave(song: Song) -> int:
     """Write <id>.musicxml from <id>.mid."""
     grid, stops, pedal, held_bar, held_bpm, n_bars = read_midi(str(song.hands_mid), song.grid, song.tempos)
+    for chord in song.chords:
+        if chord.step // song.grid >= n_bars:
+            raise ValueError(f"chord {chord.symbol} is in bar {chord.step // song.grid + 1}, past the last bar")
     marks = pedal_marks(pedal)
     given = {int(x["bar"]) - 1: str(x["name"]) for x in song.config["score"].get("section", [])}
     lines, sections = section_layout(given, n_bars) if given else phrase_layout(grid, held_bar, n_bars, song.grid)

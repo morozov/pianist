@@ -6,7 +6,7 @@ from typing import Any, TypedDict
 
 import pretty_midi
 
-from .engrave import fifths
+from .engrave import fifths, key_name
 from .song import Song, note_pitch
 
 MAX_SPAN = 12  # semitones a hand position may cover, lowest to highest key
@@ -73,7 +73,11 @@ def hand_positions(notes: list[NoteRow], bar_seconds: float, end: float) -> list
 
 
 def write(song: Song) -> tuple[int, int]:
-    """Write song.json from <id>.mid and fingering.json."""
+    """Write song.json from <id>.mid and fingering.json.
+
+    Each chord is a row: its time in seconds, its roman numeral, its chord symbol
+    and the beat of its bar it starts on.
+    """
     midi = pretty_midi.PrettyMIDI(str(song.hands_mid))
     lead = song.config["player"]["recording_lead_in"]
     fingers = {
@@ -107,13 +111,26 @@ def write(song: Song) -> tuple[int, int]:
             pedal.append([round(down + lead, 3), round(c.time + lead, 3)])
             down = None
     bars = [round(float(b) + lead, 3) for b in midi.get_downbeats()]
+    per_step = midi.resolution * 4 // song.grid
+    chords = [
+        [
+            round(midi.tick_to_time(c.step * per_step) + lead, 3),
+            c.numeral,
+            c.symbol,
+            c.step % song.grid // (song.grid // 4) + 1,
+        ]
+        for c in song.chords
+    ]
+    key = song.config["score"]["key"]
     end = max(n[1] for n in notes)
     data: dict[str, Any] = {
         "title": song.title,
         "artist": song.artist,
         "subtitle": song.config["song"]["subtitle"],
         "bpm": song.config["score"]["bpm"],
-        "flats": fifths(song.config["score"]["key"]) < 0,
+        "key": key_name(key),
+        "flats": fifths(key) < 0,
+        "chords": chords,
         "notes": notes,
         "pedal": pedal,
         "duration": round(end + 1.0, 1),
