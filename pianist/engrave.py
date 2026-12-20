@@ -52,12 +52,15 @@ def key_xml(key: str) -> str:
     return f"<key><fifths>{fifths}</fifths><mode>{'minor' if minor else 'major'}</mode></key>"
 
 
-def read_midi(path: str, bar: int) -> tuple[Grid, Stops, list[PedalEvent], int | None, int | None, int]:
+def read_midi(
+    path: str, bar: int, tempos: dict[int, int] | None = None
+) -> tuple[Grid, Stops, list[PedalEvent], int | None, int | None, int]:
     """Return the note grid, its stops, the pedal events, the held bar, its tempo and the bar count.
 
-    `bar` is the number of grid steps per bar.
+    `bar` is the number of grid steps per bar. `tempos` gives the score's tempo by the
+    bar it starts on, from 0; without it, the opening tempo holds for the whole score.
 
-    The held bar is the first bar that a tempo slower than the opening tempo starts.
+    The held bar is the first bar that a tempo slower than the score's tempo there starts.
     """
     mid = mido.MidiFile(path)
     step = mid.ticks_per_beat * 4 // bar
@@ -73,11 +76,12 @@ def read_midi(path: str, bar: int) -> tuple[Grid, Stops, list[PedalEvent], int |
         for msg in tr:
             now += msg.time
             if msg.type == "set_tempo":
-                bpm = mido.tempo2bpm(msg.tempo)
+                bpm, at = mido.tempo2bpm(msg.tempo), now // (step * bar)
                 if opening is None:
                     opening = bpm
-                elif bpm < opening and held_bar is None:
-                    held_bar, held_bpm = now // (step * bar), round(bpm)
+                written = tempos[max(b for b in tempos if b <= at)] if tempos else round(opening)
+                if round(bpm) < written and held_bar is None:
+                    held_bar, held_bpm = at, round(bpm)
             if tr.name not in ("Right Hand", "Left Hand"):
                 continue
             hand = tr.name[0]
@@ -361,7 +365,8 @@ def measure_xml(
     sections: dict[int, str],
     song: Song,
 ) -> str:
-    bar, bpm = song.grid, song.config["score"]["bpm"]
+    bar, tempos = song.grid, song.tempos
+    bpm = tempos[max(t for t in tempos if t <= b)]
     parts = [f'<measure number="{b + 1}">']
     if b in lines and b:
         parts.append('<print new-system="yes"/>')
@@ -371,6 +376,9 @@ def measure_xml(
             "<time><beats>4</beats><beat-type>4</beat-type></time><staves>2</staves>"
             f"{clef_xml(1, 'G')}{clef_xml(2, clefs[0])}</attributes>"
         )
+    elif clefs[b] != clefs[b - 1]:
+        parts.append(f"<attributes>{clef_xml(2, clefs[b])}</attributes>")
+    if b in tempos:
         parts.append(
             direction_xml(
                 f"<metronome><beat-unit>quarter</beat-unit><per-minute>{bpm}</per-minute></metronome>",
@@ -379,8 +387,6 @@ def measure_xml(
                 f'<sound tempo="{bpm}"/>',
             )
         )
-    elif clefs[b] != clefs[b - 1]:
-        parts.append(f"<attributes>{clef_xml(2, clefs[b])}</attributes>")
     if b == held_bar:
         parts.append(f'<sound tempo="{held_bpm}"/>')
     elif held_bar is not None and b == held_bar + 1:
@@ -408,7 +414,7 @@ def measure_xml(
 
 def engrave(song: Song) -> int:
     """Write <id>.musicxml from <id>.mid."""
-    grid, stops, pedal, held_bar, held_bpm, n_bars = read_midi(str(song.hands_mid), song.grid)
+    grid, stops, pedal, held_bar, held_bpm, n_bars = read_midi(str(song.hands_mid), song.grid, song.tempos)
     marks = pedal_marks(pedal)
     lines, sections = phrase_layout(grid, held_bar, n_bars, song.grid)
     clefs = [left_clef(grid, b, song.grid) for b in range(n_bars)]

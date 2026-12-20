@@ -135,14 +135,14 @@ def on_grid(song: Song, notes: list[Any]) -> list[Any]:
     more than `max_offset` seconds off a grid step, or when it starts after the
     last bar that [score] bars publishes.
     """
-    recording = song.config["recording"]
-    step = 60 / recording["bpm"] / (song.grid // 4)
+    from .quantize import position, step_time
+
+    recording, stretches = song.config["recording"], song.stretches
     bars = song.config["score"].get("bars")
     kept = []
     for n in notes:
-        position = (n.start - recording["start"]) / step
-        k = round(position)
-        if n.velocity < recording["min_velocity"] or abs(position - k) * step > recording["max_offset"]:
+        k = round(position(n.start, stretches))
+        if n.velocity < recording["min_velocity"] or abs(n.start - step_time(k, stretches)) > recording["max_offset"]:
             continue
         if k < 0 or (bars is not None and k >= bars * song.grid):
             continue
@@ -165,8 +165,7 @@ def _grid(song: Song, notes: list[Any]) -> Any:
     onsets = {round(n.start, 3) for n in notes}
     if song.has_video:
         return bar_aligned_grid(onsets, song.grid)
-    recording = song.config["recording"]
-    return steady_grid(onsets, recording["start"], 60 / recording["bpm"] / (song.grid // 4))
+    return steady_grid(onsets, song.stretches)
 
 
 def assign(song: Song) -> tuple[int, int]:
@@ -213,9 +212,16 @@ def assign(song: Song) -> tuple[int, int]:
             to_left, to_right = nearest_fingertip(units, fps, song, n.start, n.pitch)
             (left if to_left < to_right else right).append(n)
     else:
-        beat = 60 / song.config["recording"]["bpm"]
-        step = beat / (song.grid // 4)
-        left, right = split_by_reach(on_grid(song, notes), quick=1.5 * step, hold=beat, bar=4 * beat, together=step / 2)
+        from .quantize import stretch_of
+
+        left, right = [], []
+        kept, stretches = on_grid(song, notes), song.stretches
+        for s in stretches:
+            beat = s.step * (song.grid // 4)
+            part = [n for n in kept if stretch_of(n.start, stretches) == s]
+            hands = split_by_reach(part, quick=1.5 * s.step, hold=beat, bar=4 * beat, together=s.step / 2)
+            left += hands[0]
+            right += hands[1]
     out = pretty_midi.PrettyMIDI(resolution=midi.resolution)
     for name, part in (("Right Hand", right), ("Left Hand", left)):
         track = pretty_midi.Instrument(program=0, name=name)

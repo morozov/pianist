@@ -18,6 +18,15 @@ def note_pitch(name: str) -> int:
     return NOTE_NAMES.index(letter) + 12 * (octave + 1)
 
 
+@dataclass(frozen=True)
+class Stretch:
+    """Part of a recording at one exact tempo: step `first` starts at `start` seconds, each step lasting `step`."""
+
+    first: int
+    start: float
+    step: float
+
+
 @dataclass
 class Song:
     """One song: settings from songs/<id>/song.toml and the paths of its files.
@@ -46,6 +55,26 @@ class Song:
     def grid(self) -> int:
         """Grid steps per 4/4 bar: 8 for an eighth-note grid, 16 for a sixteenth-note grid."""
         return int(self.config["score"].get("grid", 8))
+
+    @property
+    def stretches(self) -> list[Stretch]:
+        """The recording's stretches at one exact tempo, in order: [recording] and each [[recording.change]].
+
+        Each sets its tempo `bpm` and the second `start` at which its first
+        bar starts; a change also names that bar, from 1.
+        """
+        recording = self.config["recording"]
+        per_beat = self.grid // 4
+        return [
+            Stretch((int(t.get("bar", 1)) - 1) * self.grid, float(t["start"]), 60 / float(t["bpm"]) / per_beat)
+            for t in [recording, *recording.get("change", [])]
+        ]
+
+    @property
+    def tempos(self) -> dict[int, int]:
+        """The score's tempo by the bar it starts on, from 0: [score] bpm and each [[score.change]]."""
+        score = self.config["score"]
+        return {0: int(score["bpm"])} | {int(c["bar"]) - 1: int(c["bpm"]) for c in score.get("change", [])}
 
     @property
     def held_hands(self) -> str:
