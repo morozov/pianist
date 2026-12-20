@@ -267,6 +267,32 @@ def beam_marks(notes: dict[int, int], bar: int) -> dict[int, list[str]]:
     return marks
 
 
+def hands_line(grid: Grid, b: int, bar: int) -> dict[int, tuple[int, str]]:
+    """The bar's notes as one line passed between the hands, as {step: (pitch, hand)}, or {} if they are not one.
+
+    The notes are one line when every step of the bar strikes exactly one key
+    and both hands strike some of them.
+    """
+    line: dict[int, tuple[int, str]] = {}
+    for i in range(bar):
+        struck = [(p, h) for h, ps in grid.get(b * bar + i, {}).items() for p in ps]
+        if len(struck) != 1:
+            return {}
+        line[i] = struck[0]
+    return line if {h for _, h in line.values()} == {"R", "L"} else {}
+
+
+def line_xml(line: dict[int, tuple[int, str]], bar: int, flats: bool = False) -> str:
+    """A line passed between the hands as one beamed voice of one-step notes, each on its own hand's staff."""
+    beams = beam_marks(dict.fromkeys(line, 1), bar)
+    kind = shape(1, bar)[0]
+    out = []
+    for i, (pitch, hand) in sorted(line.items()):
+        staff = RIGHT[0] if hand == "R" else LEFT[0]
+        out.append(note_xml([pitch], (staff, RIGHT[1]), 1, kind, beam=beams.get(i), flats=flats))
+    return "".join(out)
+
+
 def struck_xml(notes: dict[int, list[int]], hand: StaffVoice, bar: int, flats: bool = False) -> str:
     """A hand written as struck: one-step notes, with rests filling each beat."""
     if not notes:
@@ -418,6 +444,7 @@ def measure_xml(
     if b in sections:
         parts.append(direction_xml(f"<rehearsal>{sections[b]}</rehearsal>", "above", 1))
 
+    line = {} if b == held_bar else hands_line(grid, b, bar)
     if b == held_bar:
         parts.append(
             note_xml(
@@ -429,6 +456,8 @@ def measure_xml(
                 flats=fifths(song.config["score"]["key"]) < 0,
             )
         )
+    elif line:
+        parts.append(line_xml(line, bar, fifths(song.config["score"]["key"]) < 0))
     else:
         parts.append(hand_xml(grid, stops, b, "R", song))
     parts.append(f"<backup><duration>{bar}</duration></backup>")
@@ -436,7 +465,14 @@ def measure_xml(
         if b * bar + i in marks:
             for kind in marks[b * bar + i]:
                 parts.append(pedal_xml(kind, i))
-    parts.append(hand_xml(grid, stops, b, "L", song))
+    if line:
+        staff, voice = LEFT
+        parts.append(
+            f'<note print-object="no"><rest/><duration>{bar}</duration>'
+            f"<voice>{voice}</voice><staff>{staff}</staff></note>"
+        )
+    else:
+        parts.append(hand_xml(grid, stops, b, "L", song))
     parts.append("</measure>")
     return "".join(parts)
 

@@ -121,26 +121,27 @@ def pins(song: Song, readings: dict[NoteKey, tuple[int, float]]) -> dict[NoteKey
 def _score_notes(root: ET.Element, bar: int = 8) -> Iterator[tuple[int, int, str, ET.Element]]:
     """Yield (step, pitch, hand, note element) for every struck note of a two-staff score with `bar` steps per bar.
 
+    A note's hand is its staff's, and its step counts from the start of its bar within its voice.
     A note that continues a tie is not struck, so it is not yielded.
     """
     for measure in root.iter("measure"):
         number = int(measure.get("number", "")) - 1
-        position = {"1": 0, "2": 0}
+        position: dict[str, int] = {}
         last: dict[str, int] = {}
         for note in measure.findall("note"):
-            staff, chord = _text(note, "staff"), note.find("chord") is not None
+            staff, voice, chord = _text(note, "staff"), _text(note, "voice"), note.find("chord") is not None
             if note.find("pitch") is not None:
                 pitch = (
                     12 * (int(_text(note, "pitch/octave")) + 1)
                     + _STEP[_text(note, "pitch/step")]
                     + int(note.findtext("pitch/alter") or 0)
                 )
-                step = last[staff] if chord else number * bar + position[staff]
-                last[staff] = step
+                step = last[voice] if chord else number * bar + position.get(voice, 0)
+                last[voice] = step
                 if note.find("tie[@type='stop']") is None:
                     yield step, pitch, "R" if staff == "1" else "L", note
             if not chord:
-                position[staff] += int(_text(note, "duration"))
+                position[voice] = position.get(voice, 0) + int(_text(note, "duration"))
 
 
 def unfingered_chords(
