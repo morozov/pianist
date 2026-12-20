@@ -16,6 +16,39 @@ black_keys = { 0 = -1, 2 = 1, 3 = 2, 4 = 4, 5 = 5, 6 = 6, 7 = 8, 8 = 9, 9 = 11, 
 [score]
 bpm = 130
 key = "Em"
+# The harmony where it changes, by bar (each on beat 1), as roman numerals in
+# E minor. Each holds until the next.
+# - The left hand spreads A, E, C and G as one A minor seventh, not A minor
+#   moving to C.
+# - The B over D, A and F sharp is the melody's added sixth on D, not B minor.
+# - From bar 9 to bar 17 the left hand holds E under the melody, so E minor
+#   holds, and the melody's other notes are passing tones.
+chord = [
+  { bar = 1, numeral = "i" },
+  { bar = 2, numeral = "VI" },
+  { bar = 3, numeral = "iv7" },
+  { bar = 4, numeral = "VII" },
+  { bar = 5, numeral = "i" },
+  { bar = 6, numeral = "VI" },
+  { bar = 7, numeral = "iv7" },
+  { bar = 8, numeral = "VII" },
+  { bar = 9, numeral = "i" },
+  { bar = 19, numeral = "VI" },
+  { bar = 20, numeral = "iv7" },
+  { bar = 21, numeral = "VII" },
+  { bar = 22, numeral = "i" },
+  { bar = 23, numeral = "VI" },
+  { bar = 24, numeral = "iv7" },
+  { bar = 25, numeral = "VII" },
+  { bar = 26, numeral = "i" },
+  { bar = 27, numeral = "VI" },
+  { bar = 28, numeral = "iv7" },
+  { bar = 29, numeral = "VII" },
+  { bar = 30, numeral = "i" },
+  { bar = 31, numeral = "VI" },
+  { bar = 32, numeral = "iv7" },
+  { bar = 33, numeral = "VII" },
+]
 
 # Notes the transcription got wrong, by name and place on the sheet.
 [[corrections.drop]]
