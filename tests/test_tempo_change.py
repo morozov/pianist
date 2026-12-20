@@ -1,4 +1,4 @@
-"""A song whose recording changes tempo."""
+"""A song whose recording changes tempo, written in a flat key."""
 
 from pathlib import Path
 from types import SimpleNamespace
@@ -7,9 +7,10 @@ from typing import Any
 import mido
 import numpy as np
 
+from pianist.engrave import pitch_xml
 from pianist.hands import on_grid
 from pianist.quantize import steady_grid, write
-from pianist.song import Song
+from pianist.song import Song, note_pitch
 
 BB1, GB3, BB3, DB4 = 34, 54, 58, 61
 
@@ -68,6 +69,15 @@ def test_the_midi_changes_tempo_at_the_bar_the_score_names(tmp_path: Path) -> No
         if msg.type == "set_tempo":
             tempos.append((now, round(mido.tempo2bpm(msg.tempo))))
     assert tempos == [(0, 120), (2 * 4 * 480, 150)]
+
+
+def test_a_flat_key_spells_black_keys_as_flats() -> None:
+    assert pitch_xml(BB3, flats=True) == "<pitch><step>B</step><alter>-1</alter><octave>3</octave></pitch>"
+    assert pitch_xml(BB3) == "<pitch><step>A</step><alter>1</alter><octave>3</octave></pitch>"
+
+
+def test_note_names_take_flats() -> None:
+    assert [note_pitch(n) for n in ("Bb1", "Gb3", "Db4", "A#3")] == [BB1, GB3, DB4, BB3]
 
 
 def test_a_note_shorter_than_the_recordings_minimum_is_no_strike() -> None:

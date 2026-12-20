@@ -13,8 +13,10 @@ def note_name(pitch: int) -> str:
 
 
 def note_pitch(name: str) -> int:
-    """MIDI pitch of a name such as "E4" or "F#5"."""
+    """MIDI pitch of a name such as "E4", "F#5" or "Bb3"."""
     letter, octave = name[:-1], int(name[-1])
+    if letter.endswith("b"):
+        return NOTE_NAMES.index(letter[0]) - 1 + 12 * (octave + 1)
     return NOTE_NAMES.index(letter) + 12 * (octave + 1)
 
 

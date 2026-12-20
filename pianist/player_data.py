@@ -6,6 +6,7 @@ from typing import Any, TypedDict
 
 import pretty_midi
 
+from .engrave import fifths
 from .song import Song, note_pitch
 
 MAX_SPAN = 12  # semitones a hand position may cover, lowest to highest key
@@ -112,6 +113,7 @@ def write(song: Song) -> tuple[int, int]:
         "artist": song.artist,
         "subtitle": song.config["song"]["subtitle"],
         "bpm": song.config["score"]["bpm"],
+        "flats": fifths(song.config["score"]["key"]) < 0,
         "notes": notes,
         "pedal": pedal,
         "duration": round(end + 1.0, 1),

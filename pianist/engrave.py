@@ -18,6 +18,7 @@ from .song import Song
 TREBLE_FLOOR = 57  # A3
 STEPS = ["C", "C", "D", "D", "E", "F", "F", "G", "G", "A", "A", "B"]
 ALTER = [0, 1, 0, 1, 0, 0, 1, 0, 1, 0, 1, 0]
+FLAT_STEPS = ["C", "D", "D", "E", "E", "F", "G", "G", "A", "A", "B", "B"]
 # The note or rest that shows a length, by length in sixteenths: (type, dotted).
 SHAPES: dict[int, tuple[str, bool]] = {
     1: ("16th", False),
@@ -41,15 +42,19 @@ PedalEvent = tuple[int, bool]  # grid step, pedal down
 MAJOR = ["C", "Db", "D", "Eb", "E", "F", "Gb", "G", "Ab", "A", "Bb", "B"]
 
 
-def key_xml(key: str) -> str:
-    """The <key> element for a key name such as "Em", "Am" or "F#"."""
+def fifths(key: str) -> int:
+    """The sharps (above 0) or flats (below 0) in the signature of a key name such as "Em", "Bbm" or "F#"."""
     minor = key.endswith("m")
     tonic = key[:-1] if minor else key
     names = {n: i for i, n in enumerate(MAJOR)} | {"C#": 1, "D#": 3, "F#": 6, "G#": 8, "A#": 10}
     major = (names[tonic] + (3 if minor else 0)) % 12
-    fifths = major * 7 % 12
-    fifths -= 12 if fifths > 6 else 0
-    return f"<key><fifths>{fifths}</fifths><mode>{'minor' if minor else 'major'}</mode></key>"
+    count = major * 7 % 12
+    return count - 12 if count > 6 else count
+
+
+def key_xml(key: str) -> str:
+    """The <key> element for a key name such as "Em", "Am" or "F#"."""
+    return f"<key><fifths>{fifths(key)}</fifths><mode>{'minor' if key.endswith('m') else 'major'}</mode></key>"
 
 
 def read_midi(
@@ -161,9 +166,12 @@ def left_clef(grid: Grid, b: int, bar: int) -> str:
     return "G" if pitches and min(pitches) >= TREBLE_FLOOR else "F"
 
 
-def pitch_xml(midi: int) -> str:
-    alter = f"<alter>{ALTER[midi % 12]}</alter>" if ALTER[midi % 12] else ""
-    return f"<pitch><step>{STEPS[midi % 12]}</step>{alter}<octave>{midi // 12 - 1}</octave></pitch>"
+def pitch_xml(midi: int, flats: bool = False) -> str:
+    """A <pitch>, with a black key spelled as a flat when `flats` is set and as a sharp otherwise."""
+    alter = (-1 if flats else 1) * ALTER[midi % 12]
+    shown = f"<alter>{alter}</alter>" if alter else ""
+    step = (FLAT_STEPS if flats else STEPS)[midi % 12]
+    return f"<pitch><step>{step}</step>{shown}<octave>{midi // 12 - 1}</octave></pitch>"
 
 
 def note_xml(
@@ -175,8 +183,9 @@ def note_xml(
     beam: list[str] | None = None,
     notations: str = "",
     tie: str | None = None,
+    flats: bool = False,
 ) -> str:
-    """One <note> per pitch, stacked as a chord.
+    """One <note> per pitch, stacked as a chord, black keys spelled as flats when `flats` is set.
 
     `beam` holds the beam value at each level from the first, such as ["begin"]
     or ["continue", "forward hook"]. `tie` is "start" or "stop" for a note tied
@@ -191,7 +200,7 @@ def note_xml(
         out.append(
             "<note>"
             + ("<chord/>" if i else "")
-            + pitch_xml(p)
+            + pitch_xml(p, flats)
             + f"<duration>{duration}</duration>{tied}<voice>{voice}</voice><type>{kind}</type>"
             + ("<dot/>" if dotted else "")
             + f"<staff>{staff}</staff>"
@@ -249,7 +258,7 @@ def beam_marks(notes: dict[int, int], bar: int) -> dict[int, list[str]]:
     return marks
 
 
-def struck_xml(notes: dict[int, list[int]], hand: StaffVoice, bar: int) -> str:
+def struck_xml(notes: dict[int, list[int]], hand: StaffVoice, bar: int, flats: bool = False) -> str:
     """A hand written as struck: one-step notes, with rests filling each beat."""
     if not notes:
         return rest_xml(hand, bar)
@@ -263,11 +272,16 @@ def struck_xml(notes: dict[int, list[int]], hand: StaffVoice, bar: int) -> str:
             continue
         for i in steps:
             kind = shape(1, bar)[0]
-            out.append(note_xml(notes[i], hand, 1, kind, beam=beams.get(i)) if i in notes else rest_xml(hand, 1, kind))
+            if i in notes:
+                out.append(note_xml(notes[i], hand, 1, kind, beam=beams.get(i), flats=flats))
+            else:
+                out.append(rest_xml(hand, 1, kind))
     return "".join(out)
 
 
-def held_xml(notes: dict[int, list[int]], hand: StaffVoice, bar: int, stops: dict[int, int] | None = None) -> str:
+def held_xml(
+    notes: dict[int, list[int]], hand: StaffVoice, bar: int, stops: dict[int, int] | None = None, flats: bool = False
+) -> str:
     """A hand written as held: each note lasts until the hand plays again, never past the barline.
 
     `stops` ends the notes struck on a step earlier, at the step it gives; a rest fills the time after them.
@@ -289,7 +303,8 @@ def held_xml(notes: dict[int, list[int]], hand: StaffVoice, bar: int, stops: dic
         for i, length in enumerate(parts):
             kind, dotted = shape(length, bar)
             tie = None if len(parts) == 1 else "start" if i == 0 else "stop"
-            out.append(note_xml(notes[s], hand, length, kind, dotted, beam=beams.get(s) if i == 0 else None, tie=tie))
+            beam = beams.get(s) if i == 0 else None
+            out.append(note_xml(notes[s], hand, length, kind, dotted, beam=beam, tie=tie, flats=flats))
         for length in rests(e, n):
             out.append(rest_xml(hand, length, *shape(length, bar)))
     return "".join(out)
@@ -346,11 +361,11 @@ def pedal_xml(kind: str, offset: int) -> str:
 def hand_xml(grid: Grid, stops: Stops, b: int, hand: str, song: Song) -> str:
     bar, staff = song.grid, RIGHT if hand == "R" else LEFT
     notes = hand_in_bar(grid, b, hand, bar)
+    flats = fifths(song.config["score"]["key"]) < 0
     if hand not in song.held_hands:
-        return struck_xml(notes, staff, bar)
-    return held_xml(
-        notes, staff, bar, {i: stops[b * bar + i, hand] - b * bar for i in notes if (b * bar + i, hand) in stops}
-    )
+        return struck_xml(notes, staff, bar, flats)
+    own_stops = {i: stops[b * bar + i, hand] - b * bar for i in notes if (b * bar + i, hand) in stops}
+    return held_xml(notes, staff, bar, own_stops, flats)
 
 
 def measure_xml(
@@ -397,7 +412,12 @@ def measure_xml(
     if b == held_bar:
         parts.append(
             note_xml(
-                grid[b * bar]["R"], RIGHT, bar, "whole", notations='<notations><fermata type="upright"/></notations>'
+                grid[b * bar]["R"],
+                RIGHT,
+                bar,
+                "whole",
+                notations='<notations><fermata type="upright"/></notations>',
+                flats=fifths(song.config["score"]["key"]) < 0,
             )
         )
     else:
