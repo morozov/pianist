@@ -161,6 +161,15 @@ def phrase_layout(grid: Grid, held_bar: int | None, n_bars: int, bar: int) -> tu
     return sorted(set(lines)), {s: chr(ord("A") + i) for i, s in enumerate(starts)}
 
 
+def section_layout(sections: dict[int, str], n_bars: int) -> tuple[list[int], dict[int, str]]:
+    """Return line starts (0-based bars) for sections the song names: four bars a line from each section's start."""
+    starts = sorted(sections)
+    lines: list[int] = []
+    for i, s in enumerate(starts):
+        lines += list(range(s, starts[i + 1] if i + 1 < len(starts) else n_bars, 4))
+    return lines, sections
+
+
 def left_clef(grid: Grid, b: int, bar: int) -> str:
     pitches = [p for ps in hand_in_bar(grid, b, "L", bar).values() for p in ps]
     return "G" if pitches and min(pitches) >= TREBLE_FLOOR else "F"
@@ -436,7 +445,8 @@ def engrave(song: Song) -> int:
     """Write <id>.musicxml from <id>.mid."""
     grid, stops, pedal, held_bar, held_bpm, n_bars = read_midi(str(song.hands_mid), song.grid, song.tempos)
     marks = pedal_marks(pedal)
-    lines, sections = phrase_layout(grid, held_bar, n_bars, song.grid)
+    given = {int(x["bar"]) - 1: str(x["name"]) for x in song.config["score"].get("section", [])}
+    lines, sections = section_layout(given, n_bars) if given else phrase_layout(grid, held_bar, n_bars, song.grid)
     clefs = [left_clef(grid, b, song.grid) for b in range(n_bars)]
     measures = [
         measure_xml(b, grid, stops, marks, held_bar, held_bpm, clefs, lines, sections, song) for b in range(n_bars)

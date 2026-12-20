@@ -1,4 +1,4 @@
-"""A song whose recording changes tempo, written in a flat key."""
+"""A song whose recording changes tempo, written in a flat key, with sections it names."""
 
 from pathlib import Path
 from types import SimpleNamespace
@@ -7,7 +7,7 @@ from typing import Any
 import mido
 import numpy as np
 
-from pianist.engrave import pitch_xml
+from pianist.engrave import pitch_xml, section_layout
 from pianist.hands import on_grid
 from pianist.quantize import steady_grid, write
 from pianist.song import Song, note_pitch
@@ -78,6 +78,12 @@ def test_a_flat_key_spells_black_keys_as_flats() -> None:
 
 def test_note_names_take_flats() -> None:
     assert [note_pitch(n) for n in ("Bb1", "Gb3", "Db4", "A#3")] == [BB1, GB3, DB4, BB3]
+
+
+def test_named_sections_start_lines_of_four_bars() -> None:
+    lines, sections = section_layout({0: "A", 6: "B"}, 12)
+    assert lines == [0, 4, 6, 10]
+    assert sections == {0: "A", 6: "B"}
 
 
 def test_a_note_shorter_than_the_recordings_minimum_is_no_strike() -> None:

@@ -23,7 +23,7 @@ This assembles the site into `_site/` and serves it at http://localhost:8765/. A
 
 ## Songs
 
-Each song is a folder under `songs/`. Its `song.toml` holds where the song comes from, the score's grid and key, and every correction made by hand: notes to drop or merge, and fingers to pin. For a video song it also holds the video link, the picture-to-sound offset and the keyboard map. For a recording, it holds the recording's exact tempo and where bar 1 starts, plus each bar where the tempo changes. Rerunning the pipeline keeps these corrections.
+Each song is a folder under `songs/`. Its `song.toml` holds where the song comes from, the score's grid and key, and every correction made by hand: notes to drop or merge, and fingers to pin. For a video song it also holds the video link, the picture-to-sound offset and the keyboard map. For a recording, it holds the recording's exact tempo and where bar 1 starts, plus each bar where the tempo changes. It can also name the score's sections. Rerunning the pipeline keeps these corrections.
 
 The folder also holds the files the pipeline made. They are committed so that a song can be rebuilt without the video:
 
