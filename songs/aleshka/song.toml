@@ -16,6 +16,67 @@ max_offset = 0.06
 [score]
 bpm = 69
 key = "Am"
+# The harmony where it changes, by bar (each on beat 1), as roman numerals in
+# A minor. Each holds until the next. The bass falls A, G, F, E, a bar each.
+# - Where the right hand strikes D with G and B over E, the chord is E minor
+#   seventh; where D only passes in the melody, it is E minor.
+# - The B over A minor and over F is a passing tone of the melody.
+chord = [
+  { bar = 1, numeral = "i" },
+  { bar = 2, numeral = "VII" },
+  { bar = 3, numeral = "VI" },
+  { bar = 4, numeral = "v7" },
+  { bar = 5, numeral = "i" },
+  { bar = 6, numeral = "VII" },
+  { bar = 7, numeral = "VI" },
+  { bar = 8, numeral = "v7" },
+  { bar = 9, numeral = "i" },
+  { bar = 10, numeral = "VII" },
+  { bar = 11, numeral = "VI" },
+  { bar = 12, numeral = "v7" },
+  { bar = 13, numeral = "i" },
+  { bar = 14, numeral = "VII" },
+  { bar = 15, numeral = "VI" },
+  { bar = 16, numeral = "v7" },
+  { bar = 17, numeral = "i" },
+  { bar = 18, numeral = "VII" },
+  { bar = 19, numeral = "VI" },
+  { bar = 20, numeral = "v" },
+  { bar = 21, numeral = "i" },
+  { bar = 22, numeral = "VII" },
+  { bar = 23, numeral = "VI" },
+  { bar = 24, numeral = "v" },
+  { bar = 25, numeral = "i" },
+  { bar = 26, numeral = "VII" },
+  { bar = 27, numeral = "VI" },
+  { bar = 28, numeral = "v" },
+  { bar = 30, numeral = "i" },
+  { bar = 31, numeral = "VII" },
+  { bar = 32, numeral = "VI" },
+  { bar = 33, numeral = "v7" },
+  { bar = 34, numeral = "i" },
+  { bar = 35, numeral = "VII" },
+  { bar = 36, numeral = "VI" },
+  { bar = 37, numeral = "v7" },
+  { bar = 38, numeral = "i" },
+  { bar = 39, numeral = "VII" },
+  { bar = 40, numeral = "VI" },
+  { bar = 41, numeral = "v" },
+  { bar = 42, numeral = "i" },
+  { bar = 43, numeral = "VII" },
+  { bar = 44, numeral = "VI" },
+  { bar = 45, numeral = "v" },
+  { bar = 46, numeral = "i" },
+  { bar = 47, numeral = "VII" },
+  { bar = 48, numeral = "VI" },
+  { bar = 49, numeral = "v" },
+  { bar = 50, numeral = "i" },
+  { bar = 51, numeral = "VII" },
+  { bar = 52, numeral = "VI" },
+  { bar = 53, numeral = "v" },
+  { bar = 54, numeral = "i" },
+  { bar = 55, numeral = "VII" },
+]
 grid = 16
 held = ["L", "R"]
 
